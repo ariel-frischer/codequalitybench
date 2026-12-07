@@ -2090,10 +2090,10 @@ def create_app(
             view["limitations"] = [
                 (
                     "Later stages are sealed: the agent sees each one only after "
-                    "the stage before it is saved. They are shown here for the "
-                    "operator and are left out of the public export."
+                    "the stage before it is saved. Every stage is published "
+                    "here in full so readers can see exactly what was asked."
                 ),
-                "Hidden tests and reference solutions are not served.",
+                "Hidden tests and reference solutions are not published.",
             ]
         for field in (
             "summary",

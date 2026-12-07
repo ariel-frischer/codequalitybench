@@ -9,7 +9,8 @@
 {%- elif name == "layers" %}<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>
 {%- elif name == "ruler" %}<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>
 {%- endif %}</svg>{% endif %}{% endmacro %}
-{% macro found_body(study, found, prefix) %}
+{# brief (homepage): leave out the notes under the headline; the study page shows them. #}
+{% macro found_body(study, found, prefix, brief=False) %}
       {% if study.arms %}
       <p class="tested-label" id="{{ prefix }}tested">Arms tested</p>
       <ul class="tested" aria-labelledby="{{ prefix }}tested">
@@ -60,20 +61,21 @@
         {% endfor %}
       </div>
       {% endif %}
-      {% if found.notes %}
+      {% if found.notes and not brief %}
       <div class="found-notes">
         {% for note in found.notes %}<p>{{ note }}</p>{% endfor %}
       </div>
       {% endif %}
       <p class="found-caveat">{{ study.caveat }}</p>
 {% endmacro %}
-{% macro evidence_tables(sections) %}
+{# brief (homepage): only the first sentence of each note. #}
+{% macro evidence_tables(sections, brief=False) %}
       {% for section in sections %}
       <article class="ev" id="{{ section.id }}" aria-labelledby="{{ section.id }}-heading">
         <header class="ev-head{% if section.summary %} ev-head--fig{% endif %}">
           <div class="ev-text">
             <h3 id="{{ section.id }}-heading">{{ section.heading }}</h3>
-            {% if section.note %}<p>{{ section.note }}</p>{% endif %}
+            {% if section.note %}<p>{% if brief and '. ' in section.note %}{{ section.note.split('. ')[0] }}.{% else %}{{ section.note }}{% endif %}</p>{% endif %}
             {% if section.key == "strips" %}
             <p class="scale-key">{{ strip(["p"]) }}pass {{ strip(["f"]) }}fail {{ strip(["n"]) }}not reached. One cell per stage, in order.</p>
             {% endif %}
