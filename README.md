@@ -36,6 +36,9 @@ tests, so the setups differ only in design quality, out of 100:
 - **The longer file added nothing we could measure.** At this size the two
   files cannot be told apart.
 - **Correctness did not separate the setups.** All 72 stages passed.
+- **A better first stage did not make later stages cheaper.** Later cost was
+  the same whatever the design before it, so these tasks do not yet show that
+  better design pays off.
 
 These are three small tasks, three runs per setup, each reviewed once by one
 reviewer model (Claude Fable 5.2). The size of each gap is approximate. Every
