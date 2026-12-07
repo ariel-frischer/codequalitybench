@@ -5,6 +5,8 @@ better-designed code? It gives an agent a maintenance task in a real open-source
 repository, follows up with later requirements, and scores both whether the code
 works and how well it is designed.
 
+**Results, tasks and planned pilots: <https://codequalitybench.pages.dev>**
+
 > **Experimental, built by AI agents, not reviewed by a person.** Treat every
 > number as provisional. [Scoring and limitations](docs/public/scoring.md) says
 > what that means.
