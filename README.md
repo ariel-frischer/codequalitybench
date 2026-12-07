@@ -27,8 +27,8 @@ tests, so the setups differ only in design quality, out of 100:
 | Plus a [211-word file of three design principles](benchmarks/instruction-sets/principles-why.md) | 75.4 | 92.2 | 74.6 |
 | Plus a [524-word file adding rules from books](benchmarks/instruction-sets/principles-book-rules.md) | 76.8 | 96.0 | 76.4 |
 
-- **A short principles file helped on two of three tasks.** The reviewer score
-  rose from 67 to 78 on TinyDB and from 65 to 71 on WebSockets, and every run
+- **A short principles file helped on two of three tasks.** The overall score
+  rose from 66 to 78 on TinyDB and from 63 to 69 on WebSockets, and every run
   with a file scored above every plain run on both.
 - **On the third task nothing clear changed.** Boltons scored 79 plain, 77 with
   principles and 80 with book rules, while the plain runs alone ranged from 73
