@@ -313,6 +313,36 @@ availability is not evidence of completed or judged repository runs. Never mix
 invented-task scores into repository counts or rankings. Illustrative homepage
 charts are not measurements from retained runs.
 
+## What the tasks cannot show yet
+
+The current tasks are small feature additions in well-kept Python libraries,
+and their later stages are small follow-ups to the agent's own new code. That
+is one slice of real work. It leaves out bug fixes, refactors, core changes,
+messy code and other languages, and it has no later stage that cuts across the
+first design.
+
+One consequence: these tasks cannot tell whether better design pays off later.
+In the v0.4 study (27 runs, Claude Opus 5.5) a better-designed first stage made
+the later stages neither cheaper nor dearer. Each cell is the stage 1 design
+score, then the cost of all later stages, average of three runs:
+
+| Task | Later stages | Plain | Principles | Book rules |
+| --- | ---: | --- | --- | --- |
+| Boltons | 1 | 87, then $0.20 | 83, then $0.18 | 79, then $0.17 |
+| TinyDB | 3 | 53, then $1.21 | 72, then $1.13 | 71, then $1.22 |
+| WebSockets | 1 | 64, then $0.80 | 71, then $0.76 | 70, then $0.70 |
+
+Within a task, the stage 1 design score and later cost are unrelated
+(correlation 0.01), and every later stage passed its hidden tests whatever came
+before. Read this as a limit of the tasks, not as a finding about software: a
+small add-on fits onto almost any earlier design. Only TinyDB, with four
+stages, shows design carrying forward into the design score of later stages
+(correlation 0.76).
+
+A task that could test it needs a later change that really happens in such a
+project, is fixed before any agent runs, cuts across the first design, and
+still lets several reasonable designs through.
+
 ## Implementation boundary
 
 Existing compact benchmark reports support a correctness headline plus separate
