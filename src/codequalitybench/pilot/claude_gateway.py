@@ -432,7 +432,27 @@ class _Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _refuse(self, refusal: _Refused) -> None:
+    def _discard_body(self) -> None:
+        """Read the declared request body so the client finishes sending it.
+
+        Answering and closing while the body is still in flight makes the
+        client fail with a broken pipe instead of seeing the refusal.
+        """
+
+        try:
+            remaining = int(self.headers.get("Content-Length", ""))
+        except ValueError:
+            return
+        remaining = min(remaining, MAX_REQUEST_BYTES)
+        while remaining > 0:
+            chunk = self.rfile.read(min(remaining, 65536))
+            if not chunk:
+                return
+            remaining -= len(chunk)
+
+    def _refuse(self, refusal: _Refused, *, body_read: bool = False) -> None:
+        if not body_read:
+            self._discard_body()
         self.server.audit(
             {"status": "refused", "error_code": refusal.code, "http": refusal.status}
         )
@@ -455,6 +475,7 @@ class _Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         self.close_connection = True
+        body_read = False
         try:
             route = self.path.split("?", 1)[0]
             if route in {"/ffb/finish", "/ffb/status"}:
@@ -475,9 +496,10 @@ class _Handler(BaseHTTPRequestHandler):
             if not 0 < length <= MAX_REQUEST_BYTES:
                 raise _Refused(413, "length", "request body size is not admitted")
             body = self.rfile.read(length)
+            body_read = True
             request_number = self.server.admit(body)
         except _Refused as refusal:
-            self._refuse(refusal)
+            self._refuse(refusal, body_read=body_read)
             return
         self._relay(body, request_number)
 

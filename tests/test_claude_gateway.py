@@ -6,6 +6,7 @@ import http.client
 import json
 import socket
 import threading
+import time
 from collections.abc import Iterator
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -300,6 +301,30 @@ def test_refuses_wrong_bearer_route_and_method(
     # The run capability is the control bearer, never a messages bearer.
     assert _post(gateway, _request(), bearer=CAPABILITY)[0] == 401
     assert upstream.seen == []
+
+
+def test_refusal_reaches_a_client_that_sends_its_body_late(
+    gateway: GatewayServer,
+) -> None:
+    payload = json.dumps(_request()).encode()
+    client = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    client.settimeout(10)
+    client.connect(gateway.config["socket_path"])
+    try:
+        client.sendall(
+            b"POST /v1/messages HTTP/1.1\r\nHost: localhost\r\n"
+            b"Authorization: Bearer wrong\r\n"
+            + f"Content-Length: {len(payload)}\r\n\r\n".encode()
+        )
+        # Long enough for a gateway that answers without reading the body to
+        # close the socket, which would break the send below.
+        time.sleep(0.2)
+        client.sendall(payload)
+        status_line = client.makefile("rb").readline()
+    finally:
+        client.close()
+
+    assert status_line.split()[1] == b"401"
 
 
 def test_control_routes_require_the_capability(gateway: GatewayServer) -> None:
