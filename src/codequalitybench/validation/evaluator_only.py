@@ -1,12 +1,12 @@
 """Evaluator-only path inventory and manifest coverage check.
 
 Reference solutions, negative controls, verifier tests, sealed later-stage
-inputs and author-only notes are Git-tracked in this private repository. Task
-containers exclude them, but publishing this repository or its history would
-publish them (PRIN-005). History is never rewritten and tracked bytes never
-move, so the inventory in ``readiness/evaluator-only-paths.yaml`` names every
-evaluator-only path, and any public release must be a fresh-history export
-that contains none of them (``codequalitybench.validation.export_guard``).
+inputs and author-only notes are Git-tracked in the private source repository.
+Task containers exclude them, but publishing that repository or its history
+would publish them (PRIN-005). History is never rewritten and tracked bytes
+never move, so the inventory in ``readiness/evaluator-only-paths.yaml`` names
+every evaluator-only path, and the public copy is a fresh-history export that
+contains none of them (``codequalitybench.validation.export_guard``).
 
 ``validate_evaluator_only_inventory`` is a pure offline filesystem check used by
 ``codequalitybench validate``: every evaluator-only path declared by a package

@@ -90,6 +90,11 @@ OPENROUTER_MODEL_EXAMPLES = (
 )
 # Bare ids the repository tasks bind on ``--provider opencode-go`` only.
 OPENCODE_GO_MODEL_EXAMPLES = ("glm-5.3-flash", "glm-5.3")
+# The Claude Code route (lifecycle tasks, ``--stages all``) the published
+# studies ran on.
+CLAUDE_CODE_MODEL_EXAMPLES = ("claude-opus-5-5",)
+TASK_LIBRARY_URL = "https://codequalitybench.pages.dev/tasks"
+_TASK_PACKAGE_DIRECTORIES = ("repository-tasks", "repository-task-drafts", "tasks")
 # Micro entries come only from the explicit public execution registry. Their
 # immutable private-pilot packages still declare ``non_executable: true``; that
 # flag means the package grants no authority, not that ``cqb run`` rejects them.
@@ -986,6 +991,14 @@ def _execution_exit_code(result: object) -> int:
 def _run(arguments: argparse.Namespace) -> int:
     if arguments.task not in _TASK_IDS:
         raise CLIError(f"unsupported task: {arguments.task}")
+    if not _has_task_packages(_repository(arguments)):
+        print(
+            f"cqb: warning: no task packages under {_repository(arguments)}: the "
+            "public copy ships the runner without the benchmark tasks "
+            f"(descriptions: {TASK_LIBRARY_URL}), so this task cannot run here; "
+            "pass --repository for a checkout that has them",
+            file=sys.stderr,
+        )
     canonical_task_slug(arguments.task, boundary="cli")
     if arguments.stages == "all" and arguments.task not in LIFECYCLE_TASK_IDS:
         raise CLIError(
@@ -1991,6 +2004,7 @@ def _models(arguments: argparse.Namespace) -> int:
     examples = [(model, PROVIDER) for model in MODEL_EXAMPLES]
     examples += [(model, "openrouter") for model in OPENROUTER_MODEL_EXAMPLES]
     examples += [(model, "opencode-go") for model in OPENCODE_GO_MODEL_EXAMPLES]
+    examples += [(model, "claude-code") for model in CLAUDE_CODE_MODEL_EXAMPLES]
     values: list[dict[str, Any]] = [
         {
             "id": model,
@@ -2040,6 +2054,13 @@ def _profiles(arguments: argparse.Namespace) -> int:
     return 0
 
 
+def _has_task_packages(repository: Path) -> bool:
+    return any(
+        (repository / "benchmarks" / name).is_dir()
+        for name in _TASK_PACKAGE_DIRECTORIES
+    )
+
+
 def _tasks(arguments: argparse.Namespace) -> int:
     output_format = _format_argument(arguments)
     values = [
@@ -2068,6 +2089,19 @@ def _tasks(arguments: argparse.Namespace) -> int:
         )
         for item in values
     )
+    from codequalitybench.pilot.repository_results_chart import CURRENT_TASKS
+
+    text += (
+        "\nThe published studies ran these multi-stage tasks "
+        "(--collection all lists them; run with --stages all):\n"
+        + "\n".join(f"- {task_id}" for task_id, _, _ in CURRENT_TASKS)
+    )
+    if not _has_task_packages(Path.cwd()):
+        text += (
+            "\nNo task packages in this checkout: the public copy ships the "
+            "runner without the benchmark tasks, so these ids cannot run "
+            f"here. Descriptions: {TASK_LIBRARY_URL}"
+        )
     _emit(values, output_format, text)
     return 0
 

@@ -55,6 +55,9 @@ Each limit above is a pilot we have not been able to pay for:
 5. Is the reviewer right? A second review of every stage, and people rating a
    sample.
 6. A larger task in place of the noisiest one.
+7. Tasks closer to real work: changes taken from real project history, bug
+   fixes and core changes as well as features, and later stages that depend on
+   the design of earlier ones.
 
 The [pilots section](https://codequalitybench.pages.dev/#pilots) gives the
 reason for each.
