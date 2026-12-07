@@ -146,7 +146,7 @@ def render_reports(bundle: dict[str, Any], output_prefix: Path) -> tuple[Path, P
     html_path = output_prefix.with_suffix(".html")
     text_path = output_prefix.with_suffix(".txt")
     risk = bundle["risk"]
-    title = f"FactoryFlowBench pilot {bundle['run_id']}"
+    title = f"CodeQualityBench pilot {bundle['run_id']}"
     sections = [
         ("Status", str(bundle["status"])),
         ("Correctness gate", str(bundle["correctness_gate"])),

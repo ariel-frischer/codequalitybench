@@ -1,4 +1,4 @@
-"""The maintained FactoryFlowBench site header composition.
+"""The maintained CodeQualityBench site header composition.
 
 The homepage consumes the generated relative-asset form of this component. Offline
 report pages consume the same markup and CSS with the exact local font bytes embedded
@@ -285,10 +285,10 @@ def render_site_header(
         '<span class="nav-tag"><i class="dot" aria-hidden="true"></i>Experimental</span>'
     )
     brand = (
-        f'<a class="brand" href="{_escape(base)}" aria-label="FactoryFlowBench home">'
-        f'<span class="mark" aria-hidden="true">{HEADER_MARK_SVG}</span>FactoryFlowBench</a>'
+        f'<a class="brand" href="{_escape(base)}" aria-label="CodeQualityBench home">'
+        f'<span class="mark" aria-hidden="true">{HEADER_MARK_SVG}</span>CodeQualityBench</a>'
         if base is not None
-        else f'<span class="brand"><span class="mark" aria-hidden="true">{HEADER_MARK_SVG}</span>FactoryFlowBench</span>'
+        else f'<span class="brand"><span class="mark" aria-hidden="true">{HEADER_MARK_SVG}</span>CodeQualityBench</span>'
     )
     return (
         '<div class="site-header"><div class="site-header-wrap">'

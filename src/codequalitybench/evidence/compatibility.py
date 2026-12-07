@@ -1,7 +1,7 @@
 """Explicit, read-only mappings from frozen historical evidence records.
 
 Compatibility is deliberately one-way and version-gated. It constructs new
-FactoryFlowBench evidence identities without rewriting, deleting, or relabeling
+CodeQualityBench evidence identities without rewriting, deleting, or relabeling
 historical bytes. Unsupported versions fail closed. Represented-but-incomplete
 semantics become typed missing-evidence records rather than guessed defaults.
 """

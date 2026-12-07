@@ -1,7 +1,7 @@
 # Static example previews
 
 This directory contains exactly two human-readable previews of future
-FactoryFlowBench task packages. They are **not benchmark questions**, are not
+CodeQualityBench task packages. They are **not benchmark questions**, are not
 corpus entries, and are never eligible for evaluation.
 
 Each preview connects five things that are easy to confuse when discussing a

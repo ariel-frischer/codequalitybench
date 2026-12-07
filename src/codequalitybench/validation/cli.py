@@ -15,7 +15,7 @@ from codequalitybench.validation.safety import (
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="codequalitybench validate",
-        description="Validate FactoryFlowBench artifacts offline.",
+        description="Validate CodeQualityBench artifacts offline.",
     )
     parser.add_argument(
         "path",
@@ -37,8 +37,8 @@ def validate_repository(path: Path) -> Any:
 
 def _render_text(ok: bool, diagnostics: list[dict[str, str]]) -> str:
     if ok:
-        return "FactoryFlowBench validation passed"
-    lines = ["FactoryFlowBench validation failed"]
+        return "CodeQualityBench validation passed"
+    lines = ["CodeQualityBench validation failed"]
     lines.extend(
         f"{item['code']} {item['path']}: {item['message']}" for item in diagnostics
     )

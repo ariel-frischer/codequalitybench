@@ -105,7 +105,7 @@ class MetricInput:
     def __post_init__(self) -> None:
         if _IDENTITY_RE.fullmatch(self.source_id) is None:
             raise ReducerError(
-                "source_id must be an immutable FactoryFlowBench identity"
+                "source_id must be an immutable CodeQualityBench identity"
             )
         if not self.units:
             raise ReducerError("input units must not be empty")

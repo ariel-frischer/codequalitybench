@@ -1,4 +1,4 @@
-FactoryFlowBench observability report
+CodeQualityBench observability report
 Canonical JSON is authoritative.
 Report: ffb:aggregate-report:sha256:c79f8092669100d45f5df4410d3d2a9dd1432bd86b4d53e4549b1bc98777b1d5
 

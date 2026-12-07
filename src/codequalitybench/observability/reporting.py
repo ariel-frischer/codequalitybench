@@ -384,7 +384,7 @@ def render_report_text(
     gates = _mapping(report["hard_gates"], "hard_gates")
     matched = _mapping(report["matched_population"], "matched_population")
     lines = [
-        "FactoryFlowBench observability report",
+        "CodeQualityBench observability report",
         "Canonical JSON is authoritative.",
         f"Report: {report['id']}",
         "",

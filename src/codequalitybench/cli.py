@@ -172,7 +172,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="cqb",
         allow_abbrev=False,
         description=(
-            "FactoryFlowBench public discovery, offline validation, and explicit "
+            "CodeQualityBench public discovery, offline validation, and explicit "
             "bounded local execution. Preview is side-effect free."
         ),
     )
@@ -2213,9 +2213,9 @@ def _validate(arguments: argparse.Namespace) -> int:
     if output_format == "json":
         print(json.dumps(payload, indent=2, sort_keys=True))
     elif result.ok:
-        print("FactoryFlowBench validation passed")
+        print("CodeQualityBench validation passed")
     else:
-        print("FactoryFlowBench validation failed")
+        print("CodeQualityBench validation failed")
         for item in diagnostics:
             print(f"{item['code']} {item['path']}: {item['message']}")
     return 0 if result.ok else 1

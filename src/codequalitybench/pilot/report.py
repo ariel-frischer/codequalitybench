@@ -431,7 +431,7 @@ def render_reports(
             )
 
     lines = [
-        f"FactoryFlowBench pilot: {report_model.get('pilot_id', report_model.get('run_id', 'unknown'))}",
+        f"CodeQualityBench pilot: {report_model.get('pilot_id', report_model.get('run_id', 'unknown'))}",
         f"Terminal state: {terminal_state}",
         "",
         "Executive verdict",
@@ -625,8 +625,8 @@ def render_reports(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="FactoryFlowBench retained pilot evidence report">
-  <title>{_escape(report_model.get("run_id", "FactoryFlowBench pilot report"))}</title>
+  <meta name="description" content="CodeQualityBench retained pilot evidence report">
+  <title>{_escape(report_model.get("run_id", "CodeQualityBench pilot report"))}</title>
   <style>
     :root {{
       color-scheme: light dark;
@@ -727,8 +727,8 @@ def render_reports(
 <body>
 <main id="report">
   <header class="hero">
-    <p class="eyebrow">FactoryFlowBench / retained pilot evidence</p>
-    <h1>{_escape(report_model.get("run_id", "FactoryFlowBench pilot report"))}</h1>
+    <p class="eyebrow">CodeQualityBench / retained pilot evidence</p>
+    <h1>{_escape(report_model.get("run_id", "CodeQualityBench pilot report"))}</h1>
     <p class="lede">A transparent record of one bounded outcome. Review the hard gates and evidence completeness before interpreting usage, cost, or code-quality observations.</p>
   </header>
   {_navigation_markup(navigation_model)}
@@ -827,7 +827,7 @@ def render_reports(
     <ul>{"".join(evidence_items)}{core_links}</ul>
   </section>
 
-  <p class="footer">FactoryFlowBench · gate-first · multidimensional · deterministic · transparent diagnostic profile</p>
+  <p class="footer">CodeQualityBench · gate-first · multidimensional · deterministic · transparent diagnostic profile</p>
 {sequential_markup}</main>
 </body>
 </html>
@@ -989,8 +989,8 @@ def render_study_reports(
     html_bytes = (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
-        "<title>FactoryFlowBench ten-cell audit report</title></head><body>"
-        "<main><h1>FactoryFlowBench ten-cell audit report</h1>"
+        "<title>CodeQualityBench ten-cell audit report</title></head><body>"
+        "<main><h1>CodeQualityBench ten-cell audit report</h1>"
         + _navigation_markup(navigation)
         + "<p>Correctness and safety are hard gates. No LLM judge was used.</p>"
         "<p>This deterministic report is non-authorizing and contains no aggregate score.</p>"

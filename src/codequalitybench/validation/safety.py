@@ -120,7 +120,7 @@ def guard_public_request(argv: list[str]) -> None:
     if command in FORBIDDEN_COMMANDS:
         raise ExecutionRequestRejected(
             "PUBLIC-EXECUTION-PROHIBITED",
-            f"'{command}' is prohibited: FactoryFlowBench is offline-validation-only",
+            f"'{command}' is prohibited: CodeQualityBench is offline-validation-only",
         )
     if command not in ALLOWED_COMMANDS:
         raise ExecutionRequestRejected(

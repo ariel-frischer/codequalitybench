@@ -340,14 +340,14 @@ def _validate_repository_binding(root: Path, binding: object) -> None:
         raise StudyPackageError("repository_binding must be an object")
     version = binding.get("factoryflowbench_version")
     if not isinstance(version, str) or not SEMANTIC_VERSION_RE.fullmatch(version):
-        raise StudyPackageError("FactoryFlowBench version must be semantic")
+        raise StudyPackageError("CodeQualityBench version must be semantic")
     try:
         project = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
     except (OSError, tomllib.TOMLDecodeError) as exc:
         raise StudyPackageError(f"project metadata is unreadable: {exc}") from exc
     project_version = project.get("project", {}).get("version")
     if version != project_version:
-        raise StudyPackageError("FactoryFlowBench version differs from pyproject.toml")
+        raise StudyPackageError("CodeQualityBench version differs from pyproject.toml")
     if not is_exact_git_commit(binding.get("git_commit")):
         raise StudyPackageError("git_commit must be a full lowercase 40-character id")
 

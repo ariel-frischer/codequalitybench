@@ -8,6 +8,6 @@ layered-config-preview/
 └── tests/
     └── test_resolver.py.txt
 
-Every file is inert text in FactoryFlowBench. A future authorized authoring
+Every file is inert text in CodeQualityBench. A future authorized authoring
 phase could materialize an independently reviewed repository snapshot from this
 shape, assign it a content digest, and package its verifier separately.

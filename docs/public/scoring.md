@@ -2,7 +2,7 @@
 
 ## AI-only project, no human review
 
-**FactoryFlowBench is entirely AI-generated and has not undergone human review.**
+**CodeQualityBench is entirely AI-generated and has not undergone human review.**
 The intent is AI automation of benchmark development, operation, and evaluation.
 Benchmark code, authored tasks, rubrics, gold reference solutions, and results
 are not human-validated. Upstream open-source repositories retain their own

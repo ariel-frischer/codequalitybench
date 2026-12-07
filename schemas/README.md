@@ -1,6 +1,6 @@
 # Canonical schemas
 
-FactoryFlowBench uses JSON Schema Draft 2020-12 for language-neutral, runner-neutral contracts. JSON was chosen because it is deterministic to parse with the Python standard library and is also a valid YAML subset.
+CodeQualityBench uses JSON Schema Draft 2020-12 for language-neutral, runner-neutral contracts. JSON was chosen because it is deterministic to parse with the Python standard library and is also a valid YAML subset.
 
 `registry.json` 2.0.0 is the canonical inventory. The current contract versions are:
 

@@ -358,7 +358,7 @@ def render_benchmark_report(
     )
     return _document(
         title=str(bundle.manifest.get("title") or f"{task} benchmark results"),
-        eyebrow="FactoryFlowBench / Field Notes / per-benchmark results",
+        eyebrow="CodeQualityBench / Field Notes / per-benchmark results",
         lede="",
         body=_render_report_navigation(bundle)
         + _render_identity(bundle)
@@ -546,7 +546,7 @@ def render_leaderboard(
     )
     return _document(
         title="Benchmark leaderboard",
-        eyebrow="FactoryFlowBench / retained records",
+        eyebrow="CodeQualityBench / retained records",
         lede="A deterministic ledger of benchmark result records. It intentionally does not rank treatments or manufacture aggregate quality.",
         body=body,
         page_class="browse-page",

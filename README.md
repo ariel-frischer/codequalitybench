@@ -39,7 +39,10 @@ The benchmark tasks themselves are **not** here. Their hidden tests and
 reference solutions stay private so that future models cannot be trained on
 them. You can use the runner and schemas with tasks of your own.
 
-The Python package is `codequalitybench` and the command is `cqb`.
+The Python package is `codequalitybench` and the command is `cqb`. The project
+was first called FactoryFlowBench. Identifiers written into stored records keep
+that name (the `ffb:` identity prefix, schema ids, `FACTORYFLOWBENCH_*`
+settings) so that earlier results stay readable.
 
 ## Try it
 

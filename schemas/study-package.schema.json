@@ -1,7 +1,7 @@
 {
   "$id": "https://factoryflowbench.local/schemas/study-package.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "FactoryFlowBench study package",
+  "title": "CodeQualityBench study package",
   "description": "A YAML-authored, immutable, non-executable coordination record for a proposed pilot.",
   "type": "object",
   "additionalProperties": false,

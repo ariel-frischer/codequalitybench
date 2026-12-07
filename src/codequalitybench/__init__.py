@@ -1,4 +1,4 @@
-"""FactoryFlowBench package."""
+"""CodeQualityBench package."""
 
 __version__ = "0.1.0"
 

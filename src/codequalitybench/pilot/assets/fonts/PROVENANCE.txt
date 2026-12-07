@@ -1,4 +1,4 @@
-FactoryFlowBench shared-header fonts
+CodeQualityBench shared-header fonts
 ========================================
 
 Purpose

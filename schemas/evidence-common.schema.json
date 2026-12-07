@@ -302,5 +302,5 @@
   "$id": "https://factoryflowbench.local/schemas/evidence-common.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "description": "Closed language-neutral definitions for immutable first-party evidence contracts.",
-  "title": "FactoryFlowBench Evidence Common Definitions"
+  "title": "CodeQualityBench Evidence Common Definitions"
 }

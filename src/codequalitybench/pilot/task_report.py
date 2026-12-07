@@ -741,7 +741,7 @@ def render_task(
     body += "</div>"
     return _document(
         title=title,
-        eyebrow=f"FactoryFlowBench / Field Notes / task {task_id}",
+        eyebrow=f"CodeQualityBench / Field Notes / task {task_id}",
         lede="Read the repository context, task prompt, and initial stage.",
         body=body,
         footer="Task explainer · supplied task details only.",
@@ -808,8 +808,8 @@ def render_task_list(
         f'<div class="task-list">{"".join(cards) or '<p class="empty">No task records were supplied.</p>'}</div></section>'
     )
     return _document(
-        title=str(envelope.get("title") or "FactoryFlowBench tasks"),
-        eyebrow="FactoryFlowBench / Field Notes / task library",
+        title=str(envelope.get("title") or "CodeQualityBench tasks"),
+        eyebrow="CodeQualityBench / Field Notes / task library",
         lede="Browse tasks and their saved benchmark runs.",
         body=body,
         footer="Task list · supplied task details only.",

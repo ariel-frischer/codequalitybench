@@ -1698,7 +1698,7 @@ def repository_root(path: Path) -> Path:
             candidate / "schemas"
         ).is_dir():
             return candidate
-    raise DocumentError(f"could not locate FactoryFlowBench root from {path}")
+    raise DocumentError(f"could not locate CodeQualityBench root from {path}")
 
 
 def validate_repository(path: Path) -> ValidationReport:

@@ -304,8 +304,8 @@ def render_html(
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="FactoryFlowBench deterministic Core quality evidence report">
-  <title>FactoryFlowBench Core quality report</title>
+  <meta name="description" content="CodeQualityBench deterministic Core quality evidence report">
+  <title>CodeQualityBench Core quality report</title>
   <style>
     :root {{
       color-scheme: light dark;
@@ -440,7 +440,7 @@ def render_html(
   {navigation_markup}
   <header class="hero">
     <div>
-      <p class="eyebrow">FactoryFlowBench / deterministic Core profile</p>
+      <p class="eyebrow">CodeQualityBench / deterministic Core profile</p>
       <h1>Quality evidence with transparent ratings.</h1>
       <p class="lede">A retained-artifact analysis of one treatment outcome. Hard gates come first; a versioned diagnostic profile summarizes rateable evidence while preserving every component, weight, limitation, and missing value.</p>
     </div>

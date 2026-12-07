@@ -1,6 +1,6 @@
 """Public-export contamination guard for evaluator-only material.
 
-A public release of FactoryFlowBench must be a fresh-history export that
+A public release of CodeQualityBench must be a fresh-history export that
 excludes every path in ``readiness/evaluator-only-paths.yaml``. This module
 checks a candidate export directory, and its Git object store when present,
 with local read-only ``git`` plumbing. It never creates repositories, adds
