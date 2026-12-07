@@ -1,0 +1,176 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/matched-run.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "arm": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "disposition": {
+                "const": "completed"
+              }
+            },
+            "required": [
+              "disposition"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "failure_provenance_id"
+              ]
+            },
+            "required": [
+              "treatment_outcome_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "disposition": {
+                "enum": [
+                  "failed",
+                  "missing",
+                  "unmatched"
+                ]
+              }
+            },
+            "required": [
+              "disposition"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "treatment_outcome_id"
+              ]
+            },
+            "required": [
+              "failure_provenance_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "disposition": {
+                "const": "partially_observed"
+              }
+            },
+            "required": [
+              "disposition"
+            ]
+          },
+          "then": {
+            "required": [
+              "treatment_outcome_id",
+              "failure_provenance_id"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "disposition": {
+          "enum": [
+            "completed",
+            "failed",
+            "missing",
+            "unmatched",
+            "partially_observed"
+          ]
+        },
+        "failure_provenance_id": {
+          "pattern": "^ffb:failure-provenance:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "experiment_id": {
+          "pattern": "^ffb:experiment:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "treatment_id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "treatment_kind": {
+          "enum": [
+            "outer_workflow",
+            "model",
+            "inner_harness",
+            "multiple"
+          ]
+        },
+        "treatment_outcome_id": {
+          "pattern": "^ffb:treatment-outcome:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "experiment_id",
+        "treatment_kind",
+        "treatment_id",
+        "disposition"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "All predeclared treatment arms for one lifecycle and replicate, including failed or missing outcomes without favorable replacement.",
+  "properties": {
+    "analysis_plan_id": {
+      "pattern": "^ffb:analysis-plan:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "arms": {
+      "items": {
+        "$ref": "#/$defs/arm"
+      },
+      "minItems": 2,
+      "type": "array"
+    },
+    "id": {
+      "pattern": "^ffb:comparison-run:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "non_executable": {
+      "const": true
+    },
+    "predeclared_arm_count": {
+      "minimum": 2,
+      "type": "integer"
+    },
+    "replacement_policy": {
+      "const": "prohibited"
+    },
+    "replicate_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "task_lifecycle_id": {
+      "pattern": "^ffb:task-lifecycle:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "analysis_plan_id",
+    "task_lifecycle_id",
+    "replicate_id",
+    "predeclared_arm_count",
+    "replacement_policy",
+    "arms",
+    "non_executable"
+  ],
+  "title": "Matched comparison run",
+  "type": "object",
+  "x-identity-components": [
+    "task_lifecycle_id",
+    "replicate_id"
+  ]
+}

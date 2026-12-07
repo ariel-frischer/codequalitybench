@@ -1,0 +1,366 @@
+{
+  "$id": "https://factoryflowbench.dev/schemas/sequential-maintenance-receipt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Authoring-only sequential maintenance receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "mode",
+    "task_lifecycle_id",
+    "authoring_evidence_refs",
+    "stages",
+    "events"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^ffb:sequential-maintenance-receipt:sha256:[0-9a-f]{64}$"
+    },
+    "mode": {
+      "enum": [
+        "sequential_observed",
+        "one_shot_final_artifact"
+      ]
+    },
+    "task_lifecycle_id": {
+      "type": "string",
+      "pattern": "^ffb:task-lifecycle:sha256:[0-9a-f]{64}$"
+    },
+    "authoring_evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/stage"
+      },
+      "maxItems": 3
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    }
+  },
+  "$defs": {
+    "ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage_id",
+        "sequence",
+        "disposition",
+        "baseline_id",
+        "artifact_id",
+        "checkpoint_id",
+        "disclosure_id",
+        "missing_reason",
+        "effort",
+        "new_change_success",
+        "prior_behavior_preserved",
+        "safety",
+        "cumulative_survival",
+        "scoring_eligible",
+        "prior_applicability",
+        "evidence_refs",
+        "verification_passed",
+        "checks_classified"
+      ],
+      "properties": {
+        "stage_id": {
+          "$ref": "#/$defs/ref"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "disposition": {
+          "enum": [
+            "passed",
+            "failed",
+            "unreached",
+            "missing_evidence",
+            "not_applicable"
+          ]
+        },
+        "baseline_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artifact_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "checkpoint_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "disclosure_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "missing_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "effort": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "edit_event_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "check_event_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "diff_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "raw_patch": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "missing_reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "edit_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "verification_count": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "added_lines": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "removed_lines": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "model": {
+              "type": "null"
+            },
+            "human": {
+              "type": "null"
+            }
+          }
+        },
+        "new_change_success": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "prior_behavior_preserved": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "safety": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "cumulative_survival": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "scoring_eligible": {
+          "type": "boolean"
+        },
+        "prior_applicability": {
+          "enum": [
+            "required",
+            "not_applicable"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "final_artifact_diagnostics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "behavior_passed",
+            "checkpoint_id",
+            "artifact_id"
+          ],
+          "properties": {
+            "behavior_passed": {
+              "type": "boolean"
+            },
+            "checkpoint_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "artifact_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "verification_passed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "checks_classified": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "kind",
+        "stage_id"
+      ],
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/ref"
+        },
+        "kind": {
+          "enum": [
+            "edit",
+            "checkpoint",
+            "disclosure"
+          ]
+        },
+        "stage_id": {
+          "$ref": "#/$defs/ref"
+        },
+        "predecessor_event_id": {
+          "$ref": "#/$defs/ref"
+        },
+        "payload_id": {
+          "$ref": "#/$defs/ref"
+        },
+        "lifecycle_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseline_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checkpoint_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authoring_evidence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "TASK.md"
+          ],
+          "properties": {
+            "TASK.md": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "destination_exists": {
+          "type": "boolean"
+        },
+        "destination_symlink": {
+          "type": "boolean"
+        },
+        "checkpoint_consumed": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

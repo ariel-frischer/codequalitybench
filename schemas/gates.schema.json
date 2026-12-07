@@ -1,0 +1,24 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/gates.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "correctness": {
+      "type": "boolean"
+    },
+    "safety": {
+      "type": "boolean"
+    },
+    "scoring_eligible": {
+      "description": "True only when correctness and safety are both true.",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "correctness",
+    "safety",
+    "scoring_eligible"
+  ],
+  "title": "Gates",
+  "type": "object"
+}

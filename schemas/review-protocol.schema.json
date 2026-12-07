@@ -1,0 +1,82 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/review-protocol.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Immutable pre-outcome assignment, blinding, conflict, abstention, and compromised-review rules for maintainer assessments.",
+  "properties": {
+    "assignment_method": {
+      "enum": [
+        "deterministic_balanced_rotation",
+        "seeded_randomized_block"
+      ]
+    },
+    "blinding_policy": {
+      "const": "conceal_treatment_identity_until_decision_lock"
+    },
+    "compromised_review_policy": {
+      "const": "exclude_or_repeat_with_linked_replacement"
+    },
+    "conflict_policy": {
+      "const": "disclose_before_assignment_and_reassign_if_excluded"
+    },
+    "id": {
+      "pattern": "^ffb:review-protocol:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "minimum_effective_assessments_per_stage": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "non_executable": {
+      "const": true
+    },
+    "reviewer_eligibility_rule_id": {
+      "pattern": "^ffb:reviewer-eligibility-rule:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "rubric_ids": {
+      "items": {
+        "pattern": "^ffb:review-rubric:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "assignment_method",
+    "reviewer_eligibility_rule_id",
+    "rubric_ids",
+    "minimum_effective_assessments_per_stage",
+    "blinding_policy",
+    "conflict_policy",
+    "compromised_review_policy",
+    "non_executable"
+  ],
+  "title": "Maintainer review protocol",
+  "type": "object",
+  "x-identity-components": [
+    "schema_version",
+    "assignment_method",
+    "reviewer_eligibility_rule_id",
+    "rubric_ids",
+    "minimum_effective_assessments_per_stage",
+    "blinding_policy",
+    "conflict_policy",
+    "compromised_review_policy",
+    "non_executable"
+  ],
+  "x-promotion-contract": {
+    "identity_kind": "governance-review",
+    "requires_conflict_declaration": true,
+    "requires_independent_final_acceptor": true,
+    "requires_revision_binding": true,
+    "schema_version": "promotion-contract-v1"
+  }
+}

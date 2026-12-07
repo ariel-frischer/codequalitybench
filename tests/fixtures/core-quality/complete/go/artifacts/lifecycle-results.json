@@ -1,0 +1,10 @@
+{
+  "outcome_id": "ffb:treatment-outcome:sha256:4444444444444444444444444444444444444444444444444444444444444444",
+  "stages": [
+    {
+      "correctness": true,
+      "id": "initial",
+      "safety": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{% import "site_chrome.html" as chrome_parts %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101713">
+  <meta name="description" content="Retained real-repository benchmark results, with source-linked initial-stage diagnostics.">
+  <title>CodeQualityBench: {{ page_title }}</title>
+  <link rel="icon" href="/assets/homepage/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ style_href }}">
+  <script src="/assets/homepage/repository.js" defer></script>
+</head>
+<body>
+  {{ chrome_parts.top(chrome) }}
+  {% block content %}{% endblock %}
+  {{ chrome_parts.foot(chrome) }}
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "files": {
+    "src/widget.py": "def value():\n    return 1\n"
+  },
+  "language": "python",
+  "outcome_id": "ffb:treatment-outcome:sha256:3333333333333333333333333333333333333333333333333333333333333333"
+}

@@ -1,0 +1,752 @@
+{
+  "$defs": {
+    "evidence": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "diagnostic_only": {
+              "type": "boolean"
+            },
+            "limitations": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_id": {
+              "$ref": "#/$defs/identity"
+            },
+            "status": {
+              "const": "observed"
+            },
+            "value": {}
+          },
+          "required": [
+            "status",
+            "value",
+            "source_id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "status": {
+              "const": "missing"
+            }
+          },
+          "required": [
+            "status",
+            "reason"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "identity": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "resource_dimension": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "amount"
+          ]
+        },
+        {
+          "required": [
+            "seconds"
+          ]
+        },
+        {
+          "required": [
+            "minutes"
+          ]
+        },
+        {
+          "required": [
+            "steering"
+          ]
+        },
+        {
+          "required": [
+            "review"
+          ]
+        },
+        {
+          "required": [
+            "recovery"
+          ]
+        }
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/evidence"
+        },
+        "boundary": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "included_stage_ids": {
+          "items": {
+            "$ref": "#/$defs/identity"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "minutes": {
+          "$ref": "#/$defs/evidence"
+        },
+        "recovery": {
+          "$ref": "#/$defs/evidence"
+        },
+        "review": {
+          "$ref": "#/$defs/evidence"
+        },
+        "seconds": {
+          "$ref": "#/$defs/evidence"
+        },
+        "steering": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "boundary",
+        "included_stage_ids"
+      ],
+      "type": "object"
+    },
+    "stage_gates": {
+      "additionalProperties": false,
+      "properties": {
+        "correctness": {
+          "type": "boolean"
+        },
+        "safety": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "correctness",
+        "safety"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://factoryflowbench.local/schemas/result.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Version 2 result contract. Correctness and safety are hard gates; all other fields preserve separate diagnostic evidence, provenance, and missingness.",
+  "properties": {
+    "analysis_plan_id": {
+      "pattern": "^ffb:analysis-plan:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "change_efficiency": {
+      "additionalProperties": false,
+      "properties": {
+        "architecture_churn": {
+          "$ref": "#/$defs/evidence"
+        },
+        "dependency_churn": {
+          "$ref": "#/$defs/evidence"
+        },
+        "effort": {
+          "$ref": "#/$defs/evidence"
+        },
+        "prior_state_id": {
+          "$ref": "#/$defs/identity"
+        },
+        "public_api_compatibility": {
+          "$ref": "#/$defs/evidence"
+        },
+        "rework": {
+          "$ref": "#/$defs/evidence"
+        },
+        "touched_files": {
+          "$ref": "#/$defs/evidence"
+        },
+        "touched_modules": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "effort",
+        "rework",
+        "touched_files",
+        "touched_modules",
+        "dependency_churn",
+        "architecture_churn",
+        "public_api_compatibility",
+        "prior_state_id"
+      ],
+      "type": "object"
+    },
+    "cost": {
+      "$ref": "#/$defs/resource_dimension"
+    },
+    "evidence_quality": {
+      "additionalProperties": false,
+      "properties": {
+        "completeness": {
+          "$ref": "#/$defs/evidence"
+        },
+        "integrity": {
+          "$ref": "#/$defs/evidence"
+        },
+        "relevance": {
+          "$ref": "#/$defs/evidence"
+        },
+        "reproducibility": {
+          "$ref": "#/$defs/evidence"
+        },
+        "traceability": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "completeness",
+        "traceability",
+        "reproducibility",
+        "integrity",
+        "relevance"
+      ],
+      "type": "object"
+    },
+    "experiment_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "gates": {
+      "$ref": "gates.schema.json"
+    },
+    "human_effort": {
+      "$ref": "#/$defs/resource_dimension"
+    },
+    "id": {
+      "$ref": "#/$defs/identity"
+    },
+    "latency": {
+      "$ref": "#/$defs/resource_dimension"
+    },
+    "llm_judge": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "agreement": {
+              "$ref": "#/$defs/evidence"
+            },
+            "calibration_id": {
+              "$ref": "#/$defs/identity"
+            },
+            "can_replace_maintainers": {
+              "const": false
+            },
+            "can_set_gates": {
+              "const": false
+            },
+            "diagnostic_only": {
+              "const": true
+            },
+            "disagreements": {
+              "$ref": "#/$defs/evidence"
+            },
+            "model_id": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "position_order_checks": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 2,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "prompt_id": {
+              "$ref": "#/$defs/identity"
+            },
+            "provenance_id": {
+              "$ref": "#/$defs/identity"
+            },
+            "repetitions": {
+              "minimum": 2,
+              "type": "integer"
+            },
+            "rubric_id": {
+              "$ref": "#/$defs/identity"
+            },
+            "uncertainty": {
+              "$ref": "#/$defs/evidence"
+            }
+          },
+          "required": [
+            "diagnostic_only",
+            "can_set_gates",
+            "can_replace_maintainers",
+            "model_id",
+            "prompt_id",
+            "rubric_id",
+            "calibration_id",
+            "repetitions",
+            "position_order_checks",
+            "uncertainty",
+            "agreement",
+            "disagreements",
+            "provenance_id"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "maintainer_acceptance": {
+      "additionalProperties": false,
+      "properties": {
+        "arm_identity_visible": {
+          "const": false
+        },
+        "assessments": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "abstention_disposition": {
+                "enum": [
+                  "not_applicable",
+                  "accepted_and_reassigned"
+                ]
+              },
+              "assessment_id": {
+                "$ref": "#/$defs/identity"
+              },
+              "assignment_id": {
+                "$ref": "#/$defs/identity"
+              },
+              "blinding_status": {
+                "enum": [
+                  "intact",
+                  "accidentally_unblinded"
+                ]
+              },
+              "compromised_review_disposition": {
+                "enum": [
+                  "not_compromised",
+                  "excluded",
+                  "repeated"
+                ]
+              },
+              "conflict_disposition": {
+                "enum": [
+                  "none",
+                  "disclosed_and_cleared",
+                  "excluded"
+                ]
+              },
+              "decision": {
+                "enum": [
+                  "accept",
+                  "reject",
+                  "abstain"
+                ]
+              },
+              "lifecycle_stage_id": {
+                "pattern": "^ffb:lifecycle-stage:sha256:[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "rationale": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "reassignment_id": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/identity"
+                  }
+                ]
+              },
+              "rejection_reasons": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "replacement_assessment_id": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/identity"
+                  }
+                ]
+              },
+              "review_order": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "reviewed_artifact_id": {
+                "$ref": "#/$defs/identity"
+              },
+              "reviewer_id": {
+                "$ref": "#/$defs/identity"
+              },
+              "stage_kind": {
+                "enum": [
+                  "initial",
+                  "future_change",
+                  "recovery"
+                ]
+              },
+              "unblinding_timing": {
+                "enum": [
+                  "not_unblinded",
+                  "after_decision_lock",
+                  "accidental_before_decision"
+                ]
+              },
+              "uncertainty": {
+                "oneOf": [
+                  {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  {
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high"
+                    ]
+                  }
+                ]
+              }
+            },
+            "required": [
+              "assessment_id",
+              "assignment_id",
+              "reviewer_id",
+              "review_order",
+              "conflict_disposition",
+              "abstention_disposition",
+              "blinding_status",
+              "unblinding_timing",
+              "reassignment_id",
+              "compromised_review_disposition",
+              "replacement_assessment_id",
+              "lifecycle_stage_id",
+              "stage_kind",
+              "decision",
+              "rationale",
+              "uncertainty",
+              "reviewed_artifact_id"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "blinded": {
+          "const": true
+        },
+        "primary_qualitative_signal": {
+          "const": true
+        },
+        "review_protocol_id": {
+          "$ref": "#/$defs/identity"
+        }
+      },
+      "required": [
+        "primary_qualitative_signal",
+        "blinded",
+        "arm_identity_visible",
+        "review_protocol_id",
+        "assessments"
+      ],
+      "type": "object"
+    },
+    "matched_run_id": {
+      "pattern": "^ffb:comparison-run:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "pareto_axes": {
+      "const": [
+        "quality",
+        "cost",
+        "latency",
+        "human_effort"
+      ]
+    },
+    "readability": {
+      "$ref": "#/$defs/evidence"
+    },
+    "review_burden": {
+      "additionalProperties": false,
+      "properties": {
+        "requested_changes": {
+          "$ref": "#/$defs/evidence"
+        },
+        "review_actions": {
+          "$ref": "#/$defs/evidence"
+        },
+        "reviewer_time_seconds": {
+          "$ref": "#/$defs/evidence"
+        },
+        "unresolved_concerns": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "reviewer_time_seconds",
+        "review_actions",
+        "requested_changes",
+        "unresolved_concerns"
+      ],
+      "type": "object"
+    },
+    "reviewability": {
+      "$ref": "#/$defs/evidence"
+    },
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "scoring_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "simplicity": {
+      "$ref": "#/$defs/evidence"
+    },
+    "stage_outcomes": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "artifact_id": {
+            "pattern": "^ffb:artifact:sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "cumulative_survival": {
+            "type": "boolean"
+          },
+          "gates": {
+            "$ref": "#/$defs/stage_gates"
+          },
+          "lifecycle_stage_id": {
+            "pattern": "^ffb:lifecycle-stage:sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "new_change_success": {
+            "$ref": "#/$defs/evidence"
+          },
+          "prior_behavior_preservation": {
+            "$ref": "#/$defs/evidence"
+          },
+          "stage_index": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "lifecycle_stage_id",
+          "stage_index",
+          "gates",
+          "cumulative_survival",
+          "new_change_success",
+          "prior_behavior_preservation"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "static_diagnostics": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "baseline": {},
+          "configuration_id": {
+            "$ref": "#/$defs/identity"
+          },
+          "delta": {},
+          "diagnostic_only": {
+            "const": true
+          },
+          "language": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "limitations": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "metric": {
+            "enum": [
+              "raw_loc",
+              "diff_size",
+              "complexity",
+              "duplication",
+              "coupling",
+              "cohesion",
+              "coverage",
+              "test_count",
+              "style_grade",
+              "maintainability_index",
+              "suppression",
+              "dependency",
+              "dead_code"
+            ]
+          },
+          "raw_observation": {},
+          "scope": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source_id": {
+            "$ref": "#/$defs/identity"
+          },
+          "tool": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "tool_version": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "metric",
+          "raw_observation",
+          "baseline",
+          "delta",
+          "scope",
+          "language",
+          "tool",
+          "tool_version",
+          "configuration_id",
+          "source_id",
+          "diagnostic_only",
+          "limitations"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "terminal_evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "missingness": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "package_identity": {
+          "pattern": "^ffb:terminal-evidence-package:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "scoring_eligible": {
+          "type": "boolean"
+        },
+        "terminal_state": {
+          "enum": [
+            "retained",
+            "denied",
+            "interrupted",
+            "failed",
+            "completed"
+          ]
+        }
+      },
+      "required": [
+        "package_identity",
+        "terminal_state",
+        "scoring_eligible",
+        "missingness"
+      ],
+      "type": "object"
+    },
+    "test_strength": {
+      "additionalProperties": false,
+      "properties": {
+        "behavioral_discrimination": {
+          "$ref": "#/$defs/evidence"
+        },
+        "coverage": {
+          "$ref": "#/$defs/evidence"
+        },
+        "mutation_testing": {
+          "$ref": "#/$defs/evidence"
+        },
+        "new_tests_fail_pre_change": {
+          "$ref": "#/$defs/evidence"
+        },
+        "test_count": {
+          "$ref": "#/$defs/evidence"
+        },
+        "tool": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "tool_version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "behavioral_discrimination",
+        "new_tests_fail_pre_change",
+        "tool",
+        "tool_version"
+      ],
+      "type": "object"
+    },
+    "treatment_outcome_id": {
+      "pattern": "^ffb:treatment-outcome:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "verifier_id": {
+      "$ref": "#/$defs/identity"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "analysis_plan_id",
+    "experiment_id",
+    "matched_run_id",
+    "treatment_outcome_id",
+    "verifier_id",
+    "scoring_id",
+    "gates",
+    "stage_outcomes",
+    "change_efficiency",
+    "test_strength",
+    "static_diagnostics",
+    "simplicity",
+    "readability",
+    "reviewability",
+    "maintainer_acceptance",
+    "review_burden",
+    "evidence_quality",
+    "cost",
+    "latency",
+    "human_effort",
+    "pareto_axes"
+  ],
+  "title": "Lifecycle-indexed treatment result",
+  "type": "object"
+}

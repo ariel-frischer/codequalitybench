@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "case": "eligible-mean",
+      "expected_receipt": "expected/eligible-mean.json",
+      "request": "requests/eligible-mean.json"
+    },
+    {
+      "case": "observed-zero",
+      "expected_receipt": "expected/observed-zero.json",
+      "request": "requests/observed-zero.json"
+    },
+    {
+      "case": "ineligible-correctness",
+      "expected_receipt": "expected/ineligible-correctness.json",
+      "request": "requests/ineligible-correctness.json"
+    },
+    {
+      "case": "ineligible-safety",
+      "expected_receipt": "expected/ineligible-safety.json",
+      "request": "requests/ineligible-safety.json"
+    },
+    {
+      "case": "ineligible-both",
+      "expected_receipt": "expected/ineligible-both.json",
+      "request": "requests/ineligible-both.json"
+    },
+    {
+      "case": "missing-not-collected",
+      "expected_receipt": "expected/missing-not-collected.json",
+      "request": "requests/missing-not-collected.json"
+    },
+    {
+      "case": "missing-unavailable",
+      "expected_receipt": "expected/missing-unavailable.json",
+      "request": "requests/missing-unavailable.json"
+    },
+    {
+      "case": "missing-not-applicable",
+      "expected_receipt": "expected/missing-not-applicable.json",
+      "request": "requests/missing-not-applicable.json"
+    },
+    {
+      "case": "missing-invalid",
+      "expected_receipt": "expected/missing-invalid.json",
+      "request": "requests/missing-invalid.json"
+    },
+    {
+      "case": "missing-redacted",
+      "expected_receipt": "expected/missing-redacted.json",
+      "request": "requests/missing-redacted.json"
+    },
+    {
+      "case": "missing-censored",
+      "expected_receipt": "expected/missing-censored.json",
+      "request": "requests/missing-censored.json"
+    },
+    {
+      "case": "missing-structurally-missing",
+      "expected_receipt": "expected/missing-structurally-missing.json",
+      "request": "requests/missing-structurally-missing.json"
+    }
+  ],
+  "description": "Inert deterministic reducer conformance cases; no workload or live capability is present.",
+  "schema_version": "1.0.0"
+}

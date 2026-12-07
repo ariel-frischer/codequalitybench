@@ -1,0 +1,77 @@
+{
+  "eligibility": {
+    "correctness": true,
+    "eligible": false,
+    "reason": "source-specific judgment cannot set scoring eligibility",
+    "safety": true,
+    "state": "indeterminate"
+  },
+  "id": "ffb:metric-receipt:sha256:7685eca1412839b142e7dcef269cc209cee80308885c8092048dd8d0af440491",
+  "inputs": [
+    {
+      "eligibility": {
+        "correctness": true,
+        "eligible": false,
+        "reason": "review evidence is diagnostic until gate-first aggregation",
+        "safety": true,
+        "state": "indeterminate"
+      },
+      "missingness": {
+        "reason": "source artifact is cited rather than numerically reduced",
+        "state": "not_applicable"
+      },
+      "source_id": "ffb:evidence-artifact:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "units": "judgment"
+    }
+  ],
+  "method_contract": {
+    "analysis_plan_id": "ffb:analysis-plan:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "applicability": {
+      "domains": [
+        "source-maintainability"
+      ],
+      "languages": [
+        "python"
+      ],
+      "status": "applicable"
+    },
+    "baseline": {
+      "description": "comparison against the frozen repository baseline",
+      "kind": "declared_reference"
+    },
+    "configuration": {
+      "ruleset": "maintainability-v1"
+    },
+    "input_order": "source_identity_ascending",
+    "input_selection": "all_declared_inputs",
+    "limitations": [
+      "diagnostic only",
+      "cannot establish correctness, safety, or maintainer acceptance"
+    ],
+    "method_id": "offline-static-analyzer",
+    "method_version": "1.2.0",
+    "output_definition": "diagnostic category with no gate authority",
+    "predeclared": true,
+    "rounding": "not_applicable"
+  },
+  "metric_id": "static_diagnostic",
+  "record_kind": "metric-receipt",
+  "result": {
+    "missingness": {
+      "reason": "analyzer completed",
+      "state": "observed"
+    },
+    "units": "finding",
+    "value": "2"
+  },
+  "schema_version": "1.0.0",
+  "source_kind": "deterministic_analyzer",
+  "source_references": [
+    "ffb:evidence-artifact:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+  ],
+  "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "uncertainty_contribution": {
+    "reason": "individual source receipt remains available to aggregation",
+    "status": "contributes"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "description": "Invented inert offline receipts preserving analyzer, individual blinded-human, and optional diagnostic-LLM authority boundaries.",
+  "optional_evidence": [
+    {
+      "disposition": "explicitly_absent",
+      "missingness": {
+        "reason": "Full profile fixture permits optional diagnostic LLM evidence to be absent",
+        "state": "not_collected"
+      },
+      "source_kind": "diagnostic_llm_judgment"
+    }
+  ],
+  "record_kind": "source-specific-receipt-fixture-manifest",
+  "records": [
+    "analyzer-applicable.json",
+    "analyzer-not-applicable.json",
+    "human-abstained.json",
+    "human-compromised.json",
+    "human-conflicted.json",
+    "human-review-a.json",
+    "human-review-b.json",
+    "llm-diagnostic.json",
+    "llm-prefers-failed-outcome.json"
+  ],
+  "schema_version": "1.0.0"
+}

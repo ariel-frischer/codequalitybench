@@ -1,0 +1,2 @@
+# Invented credential in a fixture that checks secret detection.
+tests/fixtures/observability/invalid/distribution/secret.json:generic-api-key:179

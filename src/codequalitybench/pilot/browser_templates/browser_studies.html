@@ -1,0 +1,22 @@
+{% extends "browser_base.html" %}
+{% from "study_macros.html" import study_icon %}
+{% block content %}
+<ul class="browse-list">
+  {% for item in studies %}
+  <li class="browse-row">
+    <div class="browse-row-main">
+      <h2 class="browse-row-title"><a href="/studies/{{ item.number }}">{{ study_icon(item.study.icon) }}{{ item.study.name or item.study.title }}</a></h2>
+      <p class="browse-row-meta">{% if item.study.version %}<span>{{ item.study.version }}</span>{% endif %}<span>{{ item.study.date }}</span>{% if loop.first %}<span>Current</span>{% endif %}</p>
+      {% if item.study.name %}<p class="browse-row-summary">{{ item.study.title }}</p>{% endif %}
+      <p class="browse-row-summary">{{ item.study.answer }}</p>
+      {% if item.study.changes %}
+      <h3 class="study-changes-label">{% if loop.nextitem is defined %}What changed from {{ loop.nextitem.study.name or loop.nextitem.study.version or "the study before" }}{% else %}How it was set up{% endif %}</h3>
+      <ul class="study-changes">
+        {% for change in item.study.changes %}<li>{{ change }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

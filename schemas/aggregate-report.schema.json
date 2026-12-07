@@ -1,0 +1,283 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/aggregate-report.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "count": {"minimum": 0, "type": "integer"},
+    "decimal_string": {
+      "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$",
+      "type": "string"
+    },
+    "identity": {
+      "$ref": "observability-common.schema.json#/$defs/identity"
+    },
+    "receipt_ids": {
+      "items": {
+        "pattern": "^ffb:metric-receipt:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "count_with_receipts": {
+      "additionalProperties": false,
+      "properties": {
+        "eligible": {"$ref": "#/$defs/count"},
+        "expected": {"$ref": "#/$defs/count"},
+        "ineligible": {"$ref": "#/$defs/count"},
+        "observed": {"$ref": "#/$defs/count"},
+        "receipt_ids": {"$ref": "#/$defs/receipt_ids"}
+      },
+      "required": ["receipt_ids"],
+      "type": "object"
+    },
+    "stage_summary": {
+      "additionalProperties": false,
+      "properties": {
+        "entered": {"$ref": "#/$defs/count"},
+        "receipt_ids": {"$ref": "#/$defs/receipt_ids"},
+        "stage_order": {"$ref": "#/$defs/count"},
+        "survived": {"$ref": "#/$defs/count"}
+      },
+      "required": ["stage_order", "entered", "survived", "receipt_ids"],
+      "type": "object"
+    },
+    "distribution": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_count": {"$ref": "#/$defs/count"},
+        "metric_id": {"minLength": 1, "type": "string"},
+        "observed_count": {"$ref": "#/$defs/count"},
+        "population": {"minLength": 1, "type": "string"},
+        "receipt_ids": {"$ref": "#/$defs/receipt_ids"},
+        "units": {"minLength": 1, "type": "string"},
+        "values": {
+          "items": {"$ref": "#/$defs/decimal_string"},
+          "type": "array"
+        }
+      },
+      "required": [
+        "metric_id",
+        "units",
+        "population",
+        "expected_count",
+        "observed_count",
+        "values",
+        "receipt_ids"
+      ],
+      "type": "object"
+    },
+    "uncertainty": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "items": {"minLength": 1, "type": "string"},
+          "minItems": 1,
+          "type": "array"
+        },
+        "effective_sample_size": {"$ref": "#/$defs/count"},
+        "interval": {
+          "items": {"$ref": "#/$defs/decimal_string"},
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "method": {"minLength": 1, "type": "string"},
+        "metric_id": {"minLength": 1, "type": "string"},
+        "receipt_ids": {"$ref": "#/$defs/receipt_ids"}
+      },
+      "required": [
+        "metric_id",
+        "method",
+        "assumptions",
+        "effective_sample_size",
+        "interval",
+        "receipt_ids"
+      ],
+      "type": "object"
+    },
+    "missingness_summary": {
+      "additionalProperties": {"$ref": "#/$defs/count"},
+      "properties": {
+        "receipt_ids": {"$ref": "#/$defs/receipt_ids"}
+      },
+      "required": ["receipt_ids"],
+      "type": "object"
+    },
+    "agreement": {
+      "additionalProperties": false,
+      "properties": {
+        "agreement": {"$ref": "#/$defs/decimal_string"},
+        "effective_reviewer_count": {"$ref": "#/$defs/count"},
+        "receipt_ids": {"$ref": "#/$defs/receipt_ids"},
+        "rubric_id": {"$ref": "#/$defs/identity"}
+      },
+      "required": [
+        "rubric_id",
+        "effective_reviewer_count",
+        "agreement",
+        "receipt_ids"
+      ],
+      "type": "object"
+    },
+    "dominance": {
+      "additionalProperties": false,
+      "properties": {
+        "dominant_subject_id": {"$ref": "#/$defs/identity"},
+        "dominated_subject_id": {"$ref": "#/$defs/identity"}
+      },
+      "required": ["dominant_subject_id", "dominated_subject_id"],
+      "type": "object"
+    },
+    "pareto_view": {
+      "additionalProperties": false,
+      "properties": {
+        "axis_ids": {
+          "items": {"minLength": 1, "type": "string"},
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "dominance": {
+          "items": {"$ref": "#/$defs/dominance"},
+          "type": "array"
+        },
+        "population": {"minLength": 1, "type": "string"},
+        "receipt_ids": {"$ref": "#/$defs/receipt_ids"}
+      },
+      "required": ["axis_ids", "population", "dominance", "receipt_ids"],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Concise immutable multidimensional study report with explicit denominators, receipt lineage, uncertainty, missingness, agreement, and Pareto evidence and no universal score or ranking.",
+  "properties": {
+    "analysis_plan_id": {
+      "pattern": "^ffb:analysis-plan:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "compatibility": {
+      "additionalProperties": false,
+      "properties": {
+        "disposition": {
+          "$ref": "observability-common.schema.json#/$defs/compatibility_disposition"
+        },
+        "warnings": {
+          "items": {"minLength": 1, "type": "string"},
+          "type": "array"
+        }
+      },
+      "required": ["disposition", "warnings"],
+      "type": "object"
+    },
+    "distributions": {
+      "items": {"$ref": "#/$defs/distribution"},
+      "type": "array"
+    },
+    "drill_down": {
+      "items": {
+        "$ref": "observability-common.schema.json#/$defs/drill_down_reference"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "evidence_completeness": {
+      "additionalProperties": false,
+      "properties": {
+        "missing": {"$ref": "#/$defs/count"},
+        "present": {"$ref": "#/$defs/count"},
+        "required": {"$ref": "#/$defs/count"}
+      },
+      "required": ["required", "present", "missing"],
+      "type": "object"
+    },
+    "hard_gates": {"$ref": "#/$defs/count_with_receipts"},
+    "id": {
+      "pattern": "^ffb:aggregate-report:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "matched_population": {"$ref": "#/$defs/count_with_receipts"},
+    "missingness": {"$ref": "#/$defs/missingness_summary"},
+    "pareto_views": {
+      "items": {"$ref": "#/$defs/pareto_view"},
+      "type": "array"
+    },
+    "profile": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {"$ref": "observability-common.schema.json#/$defs/profile_level"},
+        "version": {"$ref": "observability-common.schema.json#/$defs/schema_version"}
+      },
+      "required": ["level", "version"],
+      "type": "object"
+    },
+    "record_kind": {"const": "aggregate-report"},
+    "reviewer_agreement": {
+      "items": {"$ref": "#/$defs/agreement"},
+      "type": "array"
+    },
+    "schema_version": {"const": "1.0.0"},
+    "scope": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_arms": {"$ref": "#/$defs/count"},
+        "expected_replicates": {"$ref": "#/$defs/count"}
+      },
+      "required": ["expected_replicates", "expected_arms"],
+      "type": "object"
+    },
+    "stage_survival": {
+      "items": {"$ref": "#/$defs/stage_summary"},
+      "type": "array"
+    },
+    "study_id": {
+      "pattern": "^ffb:study:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "uncertainty": {
+      "items": {"$ref": "#/$defs/uncertainty"},
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "record_kind",
+    "study_id",
+    "analysis_plan_id",
+    "profile",
+    "scope",
+    "evidence_completeness",
+    "hard_gates",
+    "matched_population",
+    "stage_survival",
+    "distributions",
+    "uncertainty",
+    "missingness",
+    "reviewer_agreement",
+    "pareto_views",
+    "compatibility",
+    "drill_down"
+  ],
+  "title": "Aggregate observability report",
+  "type": "object",
+  "x-identity-components": [
+    "schema_version",
+    "record_kind",
+    "study_id",
+    "analysis_plan_id",
+    "profile",
+    "scope",
+    "evidence_completeness",
+    "hard_gates",
+    "matched_population",
+    "stage_survival",
+    "distributions",
+    "uncertainty",
+    "missingness",
+    "reviewer_agreement",
+    "pareto_views",
+    "compatibility",
+    "drill_down"
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/reconstruction-receipt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "base_commit": {
+      "$ref": "evidence-common.schema.json#/$defs/git_object_id"
+    },
+    "diagnostic_codes": {
+      "items": {
+        "pattern": "^FFB-[A-Z0-9-]+$",
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "final_commit": {
+      "$ref": "evidence-common.schema.json#/$defs/git_object_id"
+    },
+    "final_tree": {
+      "$ref": "evidence-common.schema.json#/$defs/git_object_id"
+    },
+    "git_evidence_bundle_id": {
+      "pattern": "^ffb:git-evidence-bundle:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "graph_matches": {
+      "type": "boolean"
+    },
+    "id": {
+      "pattern": "^ffb:reconstruction-receipt:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "input_descriptor_ids": {
+      "items": {
+        "pattern": "^ffb:artifact-descriptor:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "observed_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "record_kind": {
+      "const": "reconstruction-receipt",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "tool_capability": {
+      "additionalProperties": false,
+      "properties": {
+        "git_version": {
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "type": "string"
+        },
+        "minimum_version": {
+          "const": "2.43.0",
+          "type": "string"
+        },
+        "offline_local_only": {
+          "const": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "git_version",
+        "minimum_version",
+        "offline_local_only"
+      ],
+      "type": "object"
+    },
+    "verified_comparisons": {
+      "additionalProperties": false,
+      "properties": {
+        "base_commit": {
+          "additionalProperties": false,
+          "properties": {
+            "expected": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "matches": {
+              "type": "boolean"
+            },
+            "observed": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "expected",
+            "observed",
+            "matches"
+          ],
+          "type": "object"
+        },
+        "commit_graph": {
+          "additionalProperties": false,
+          "properties": {
+            "expected": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "matches": {
+              "type": "boolean"
+            },
+            "observed": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "expected",
+            "observed",
+            "matches"
+          ],
+          "type": "object"
+        },
+        "final_commit": {
+          "additionalProperties": false,
+          "properties": {
+            "expected": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "matches": {
+              "type": "boolean"
+            },
+            "observed": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "expected",
+            "observed",
+            "matches"
+          ],
+          "type": "object"
+        },
+        "final_tree": {
+          "additionalProperties": false,
+          "properties": {
+            "expected": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "matches": {
+              "type": "boolean"
+            },
+            "observed": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "expected",
+            "observed",
+            "matches"
+          ],
+          "type": "object"
+        },
+        "workspace_identity": {
+          "additionalProperties": false,
+          "properties": {
+            "expected": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "matches": {
+              "type": "boolean"
+            },
+            "observed": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "expected",
+            "observed",
+            "matches"
+          ],
+          "type": "object"
+        },
+        "workspace_state": {
+          "additionalProperties": false,
+          "properties": {
+            "expected": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "matches": {
+              "type": "boolean"
+            },
+            "observed": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "expected",
+            "observed",
+            "matches"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "workspace_identity": {
+      "$ref": "evidence-common.schema.json#/$defs/sha256_digest"
+    },
+    "workspace_matches": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "id",
+    "git_evidence_bundle_id",
+    "input_descriptor_ids",
+    "base_commit",
+    "final_commit",
+    "final_tree",
+    "workspace_identity",
+    "graph_matches",
+    "workspace_matches",
+    "diagnostic_codes"
+  ],
+  "title": "Reconstruction Receipt",
+  "type": "object"
+}

@@ -1,0 +1,88 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/attempt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One declared attempt under a treatment outcome, distinct from the matched replicate and execution trajectory.",
+  "properties": {
+    "id": {
+      "pattern": "^ffb:attempt:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "ordinal": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "record_kind": {
+      "const": "attempt"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "selection_disposition": {
+      "enum": ["primary", "secondary", "not_selected", "not_applicable"],
+      "type": "string"
+    },
+    "stage_observation_id": {
+      "pattern": "^ffb:stage-observation:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "start_state": {
+      "enum": ["started", "not_started", "unavailable"],
+      "type": "string"
+    },
+    "study_id": {
+      "pattern": "^ffb:study:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "terminal_state": {
+      "enum": [
+        "completed",
+        "failed",
+        "stopped",
+        "censored",
+        "not_started",
+        "unavailable"
+      ],
+      "type": "string"
+    },
+    "trajectory_ids": {
+      "items": {
+        "pattern": "^ffb:execution-trajectory:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "treatment_outcome_id": {
+      "pattern": "^ffb:treatment-outcome:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "record_kind",
+    "study_id",
+    "treatment_outcome_id",
+    "stage_observation_id",
+    "ordinal",
+    "selection_disposition",
+    "start_state",
+    "terminal_state",
+    "trajectory_ids"
+  ],
+  "title": "Treatment attempt",
+  "type": "object",
+  "x-identity-components": [
+    "schema_version",
+    "record_kind",
+    "treatment_outcome_id",
+    "stage_observation_id",
+    "ordinal",
+    "selection_disposition",
+    "start_state",
+    "terminal_state",
+    "trajectory_ids"
+  ]
+}

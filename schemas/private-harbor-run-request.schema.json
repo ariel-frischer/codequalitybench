@@ -1,0 +1,72 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/private-harbor-run-request.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Closed, runner-neutral contract for one explicit, non-authorizing private run request. Schema validity grants no execution authority. The request identity must be recomputed from schema_version, task, model, reasoning_effort, auth_mode, and runner using the repository canonical identity contract.",
+  "properties": {
+    "auth_mode": {
+      "const": "chatgpt-oauth",
+      "description": "Exact case-sensitive authentication selection. This selection is non-authorizing."
+    },
+    "model": {
+      "$ref": "#/$defs/exactSelection",
+      "description": "One explicit case-sensitive model identity."
+    },
+    "reasoning_effort": {
+      "$ref": "#/$defs/exactSelection",
+      "description": "One explicit case-sensitive reasoning-effort identity."
+    },
+    "request_id": {
+      "description": "Derived canonical identity over only schema_version, task, model, reasoning_effort, auth_mode, and runner. Consumers must recompute and compare this value rather than trust caller input.",
+      "pattern": "^ffb:private-harbor-run-request:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "runner": {
+      "$ref": "#/$defs/exactSelection",
+      "description": "One explicit case-sensitive runner identity."
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "task": {
+      "$ref": "#/$defs/exactSelection",
+      "description": "One explicit case-sensitive task identity."
+    }
+  },
+  "required": [
+    "schema_version",
+    "task",
+    "model",
+    "reasoning_effort",
+    "auth_mode",
+    "runner",
+    "request_id"
+  ],
+  "title": "Private Harbor Run Request",
+  "type": "object",
+  "$defs": {
+    "exactSelection": {
+      "allOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:+/-]*$",
+          "type": "string"
+        },
+        {
+          "not": {
+            "enum": [
+              "all",
+              "any",
+              "auto",
+              "default",
+              "latest",
+              "nearest",
+              "none"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

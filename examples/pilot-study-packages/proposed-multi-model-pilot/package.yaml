@@ -1,0 +1,87 @@
+schema_version: 1.0.0
+title: Exact private OAuth pilot study package
+name: Single-agent-simple private pilot
+slug: proposed-multi-model-pilot
+description: Immutable, non-executable composition manifest for the exact two-task,
+  two-profile single-agent-simple private pilot. Canonical experiments and separate
+  offline evidence own treatment, budget, outcome, readiness, and authorization meaning.
+proposal_status: proposed
+non_executable: true
+repository_binding:
+  factoryflowbench_version: 0.1.0
+  git_commit: aa683f2f1a73796b2b777a8ffea6926faf20bcdc
+analysis_plan:
+  path: examples/pilot-study-packages/proposed-multi-model-pilot/references/analysis-plan.json
+  schema: analysis-plan.schema.json
+  schema_version: 1.0.0
+  id: ffb:analysis-plan:sha256:56ef153352f812cd88f2af9367da3a78307a58ce6783a2dc335c0700b0f94a2d
+experiment_manifests:
+- path: examples/pilot-study-packages/proposed-multi-model-pilot/references/experiments/simple-001-diagnostic-bag-luna.json
+  schema: experiment.schema.json
+  schema_version: 2.0.0
+  id: ffb:experiment:sha256:55ce7109c00a2f6f005b8f94280bdb77df3b58b8f8ebbefa5c9bc97b9b038878
+- path: examples/pilot-study-packages/proposed-multi-model-pilot/references/experiments/simple-001-diagnostic-bag-terra.json
+  schema: experiment.schema.json
+  schema_version: 2.0.0
+  id: ffb:experiment:sha256:f874239f4c1dfa32e52e4f94461b9b251835ccda273789c3a818e7a14e3cfa6c
+- path: examples/pilot-study-packages/proposed-multi-model-pilot/references/experiments/simple-002-canonical-header-map-luna.json
+  schema: experiment.schema.json
+  schema_version: 2.0.0
+  id: ffb:experiment:sha256:f69a13227753faa180cd5571b759307f3526feb0c9e5a159484596d6685bdf2b
+- path: examples/pilot-study-packages/proposed-multi-model-pilot/references/experiments/simple-002-canonical-header-map-terra.json
+  schema: experiment.schema.json
+  schema_version: 2.0.0
+  id: ffb:experiment:sha256:07d4504b7af5467d36bb3e2d758ec595336236669dfb6fec647033886a9be265
+baseline:
+  profile: single-agent-simple-v1
+  outer_workflow: direct_single_agent
+  session_topology: single_session
+  inner_harness: mini-swe-agent-v2
+  seed: 0
+  canonical_treatment_ids:
+  - ffb:treatment-profile:sha256:1d0bfc5d3d923af8458e83d18232d6a3ec841bf8ceeac2acbe1675b716403a64
+  - ffb:treatment-profile:sha256:b478174312a3fa3bb8b533b69b692699797ca0143ed1265bf74e477d3ffab958
+scheduling:
+  max_concurrency: 2
+  ordering_policy: stable_manifest_path_then_treatment_identity
+  ordering_keys:
+  - experiment_manifest_path
+  - treatment_id
+observability:
+  profile_ref:
+    path: schemas/observability-profiles/core.json
+    schema: observability-profile.schema.json
+    schema_version: 1.0.0
+    id: ffb:observability-profile:sha256:66ffb2246ebfe50d6118803b99359d43844eae4d259161f0ac988496abbecf13
+  required_contracts:
+  - name: matched-run
+    schema: matched-run.schema.json
+    schema_version: 1.0.0
+  - name: treatment-outcome
+    schema: treatment-outcome.schema.json
+    schema_version: 1.0.0
+  - name: attempt
+    schema: attempt.schema.json
+    schema_version: 1.0.0
+  - name: execution-trajectory
+    schema: execution-trajectory.schema.json
+    schema_version: 1.0.0
+  - name: evidence-artifact-manifest
+    schema: evidence-artifact-manifest.schema.json
+    schema_version: 1.0.0
+  - name: metric-receipt
+    schema: metric-receipt.schema.json
+    schema_version: 1.0.0
+  - name: aggregate-report
+    schema: aggregate-report.schema.json
+    schema_version: 1.0.0
+governance:
+  safety_policy:
+    path: archive/private-pilot-history/private-pilot-v1-luna-replicate-0003/docs/safety.md
+    sha256: sha256:216cbc4f70e91f353d70dadb17e0bf259cf64ab80aafa2c03f80806a96732308
+  readiness_required: true
+  explicit_approval_required: true
+  authority: none
+  execution_authorized: false
+  validation_grants_authority: false
+id: ffb:study-package:sha256:532aba9aa42c8cfdb554c39748754747a82153f6f1dd73cc03e4776e2c003db2

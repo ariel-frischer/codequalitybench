@@ -1,0 +1,166 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/evidence-manifest.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Immutable top-level accounting record for all mandatory evidence obligations.",
+  "properties": {
+    "bound_identities": {
+      "additionalProperties": false,
+      "properties": {
+        "capture_policy_id": {
+          "pattern": "^ffb:capture-policy:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "cell_id": {
+          "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+        },
+        "execution_trajectory_id": {
+          "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+        },
+        "runner_result_id": {
+          "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+        },
+        "schema_id": {
+          "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+        },
+        "study_id": {
+          "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+        },
+        "task_id": {
+          "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+        },
+        "task_lifecycle_id": {
+          "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+        },
+        "treatment_outcome_id": {
+          "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+        }
+      },
+      "required": [
+        "study_id",
+        "cell_id",
+        "task_id",
+        "task_lifecycle_id",
+        "treatment_outcome_id",
+        "execution_trajectory_id",
+        "runner_result_id",
+        "capture_policy_id",
+        "schema_id"
+      ],
+      "type": "object"
+    },
+    "evidence_state": {
+      "$ref": "evidence-common.schema.json#/$defs/evidence_state"
+    },
+    "id": {
+      "pattern": "^ffb:evidence-manifest:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "integrity_root": {
+      "$ref": "evidence-common.schema.json#/$defs/sha256_digest"
+    },
+    "obligations": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "obligation_kind": {
+            "$ref": "evidence-common.schema.json#/$defs/obligation_kind"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "resolution": {
+            "$ref": "evidence-common.schema.json#/$defs/resolution_reference"
+          },
+          "state": {
+            "$ref": "evidence-common.schema.json#/$defs/evidence_state"
+          }
+        },
+        "required": [
+          "obligation_kind",
+          "required",
+          "state",
+          "resolution"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {"state": {"const": "complete"}},
+              "required": ["state"]
+            },
+            "then": {
+              "properties": {
+                "resolution": {
+                  "properties": {
+                    "resolution_kind": {"not": {"const": "missing-evidence"}}
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "resolution": {
+                  "properties": {
+                    "resolution_kind": {"const": "missing-evidence"}
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "operational_status": {
+      "$ref": "evidence-common.schema.json#/$defs/operational_status"
+    },
+    "record_kind": {
+      "const": "evidence-manifest",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "scoring_eligibility": {
+      "$ref": "evidence-common.schema.json#/$defs/scoring_eligibility"
+    },
+    "verifier_status": {
+      "$ref": "evidence-common.schema.json#/$defs/verifier_status"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "id",
+    "bound_identities",
+    "obligations",
+    "operational_status",
+    "verifier_status",
+    "scoring_eligibility",
+    "evidence_state",
+    "integrity_root"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {"evidence_state": {"const": "complete"}},
+        "required": ["evidence_state"]
+      },
+      "then": {
+        "properties": {
+          "obligations": {
+            "items": {
+              "properties": {"state": {"const": "complete"}}
+            }
+          }
+        }
+      }
+    }
+  ],
+  "title": "Evidence Manifest",
+  "type": "object"
+}

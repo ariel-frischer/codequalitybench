@@ -1,0 +1,23 @@
+{
+  "attempt_ids": [
+    "ffb:attempt:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+  ],
+  "eligibility": {
+    "correctness": true,
+    "eligible": true,
+    "safety": true,
+    "state": "eligible"
+  },
+  "id": "ffb:treatment-outcome:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+  "matched_replicate_id": "ffb:matched-replicate:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "primary_attempt_id": "ffb:attempt:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+  "primary_attempt_rule": "lowest_ordinal_eligible_attempt",
+  "record_kind": "treatment-outcome",
+  "schema_version": "1.0.0",
+  "stage_observation_ids": [
+    "ffb:stage-observation:sha256:4444444444444444444444444444444444444444444444444444444444444444"
+  ],
+  "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "technical_seed": 0,
+  "treatment_id": "ffb:treatment:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+}

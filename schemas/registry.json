@@ -1,0 +1,766 @@
+{
+  "adapter_boundary": "Runner-specific fields are non-canonical and excluded from canonical identities; adapter-only runtime-policy schemas are explicitly registered as non-canonical.",
+  "canonical": true,
+  "compatibility": {
+    "legacy_task_trajectory_field": {
+      "disposition": "governed_translation",
+      "legacy_meaning": "task schema 1.x trajectory_id identifies an ordered software-change scenario",
+      "replacement": "task_lifecycle_id",
+      "requirements": [
+        "validate the source task against task schema 1.x",
+        "validate the referenced record against trajectory.schema.json 1.x",
+        "record the old-to-new immutable identity mapping in migration provenance"
+      ]
+    },
+    "legacy_trajectory_as_execution_provenance": {
+      "disposition": "rejected",
+      "reason": "A legacy trajectory identity represents a task-change lifecycle and must never be accepted as an agent-execution-trajectory identity."
+    },
+    "legacy_trajectory_schema": {
+      "disposition": "frozen",
+      "legacy_meaning": "ordered task-change lifecycle",
+      "replacement": "task-lifecycle.schema.json"
+    },
+    "legacy_trajectory_stage_schema": {
+      "disposition": "frozen",
+      "legacy_meaning": "ordered task-change lifecycle stage",
+      "replacement": "lifecycle-stage.schema.json"
+    },
+    "result_schema_1_x": {
+      "disposition": "superseded",
+      "reason": "Generic maintainability and process buckets were replaced by lifecycle-indexed, separately traceable evidence dimensions.",
+      "replacement": "result.schema.json 2.0.0"
+    },
+    "scoring_schema_1_x": {
+      "disposition": "superseded",
+      "reason": "The generic maintainability signal was replaced by gate-first lifecycle evidence and explicit diagnostic-only weak-proxy policy.",
+      "replacement": "scoring.schema.json 2.0.0"
+    }
+  },
+  "compatibility_matrix": {
+    "deterministic_failure_code": "FFB-SCHEMA-COMPATIBILITY",
+    "mixed_version_default": "reject_unless_explicitly_listed",
+    "rejected": [
+      {
+        "consumer": "observability-common.schema.json 1.0.0",
+        "producer": "observability-common.schema.json 0.x",
+        "reason": "Pre-1.0 observability definitions are unsupported and have no canonical migration semantics."
+      },
+      {
+        "consumer": "result.schema.json 2.0.0",
+        "producer": "result.schema.json 1.x",
+        "reason": "Version 1 results lack the required lifecycle-indexed evidence vector."
+      },
+      {
+        "consumer": "scoring.schema.json 2.0.0",
+        "producer": "scoring.schema.json 1.x",
+        "reason": "Version 1 scoring permits superseded aggregate maintainability semantics."
+      },
+      {
+        "consumer": "agent-execution-trajectory.schema.json 1.0.0",
+        "producer": "trajectory.schema.json 1.x",
+        "reason": "A legacy task-change lifecycle cannot be consumed as execution provenance."
+      }
+    ],
+    "support_window": "Current canonical versions are supported indefinitely until a separately versioned migration policy supersedes this matrix; frozen 1.x trajectory contracts remain readable only for governed translation.",
+    "supported": [
+      {
+        "consumer": "observability-common.schema.json 1.0.0",
+        "producer": "observability-common.schema.json 1.0.0"
+      },
+      {
+        "consumer": "result.schema.json 2.0.0",
+        "producer": "result.schema.json 2.0.0"
+      },
+      {
+        "consumer": "scoring.schema.json 2.0.0",
+        "producer": "scoring.schema.json 2.0.0"
+      },
+      {
+        "consumer": "task.schema.json 2.0.0",
+        "producer": "task.schema.json 2.0.0"
+      },
+      {
+        "consumer": "task-lifecycle.schema.json 1.0.0",
+        "producer": "trajectory.schema.json 1.x",
+        "translation": "legacy_task_trajectory_field"
+      }
+    ]
+  },
+  "core_identity_contract": {
+    "canonicalization": "utf8-json-sorted-keys-no-whitespace-no-nonfinite",
+    "digest": "sha256",
+    "domain_separation": "ffb:<kind>:sha256:<digest>",
+    "identity_field_excluded": "id",
+    "mutable_aliases_forbidden": true,
+    "version": "1.0.0"
+  },
+  "core_identity_kinds": [
+    "core-analysis",
+    "core-analysis-configuration",
+    "core-analysis-input",
+    "core-calibration-profile",
+    "core-quality-attachment",
+    "core-quality-receipt",
+    "core-quality-report"
+  ],
+  "evidence_identity_kinds": [
+    "artifact-descriptor",
+    "capture-policy",
+    "cleanup-receipt",
+    "evidence-manifest",
+    "git-evidence-bundle",
+    "missing-evidence",
+    "reconstruction-receipt",
+    "redaction-receipt",
+    "regrade-receipt",
+    "retention-receipt"
+  ],
+  "identity_contract": {
+    "canonicalization": "utf8-json-sorted-keys-no-whitespace-no-nonfinite",
+    "collision_disposition": "fail_closed_manual_investigation",
+    "digest": "sha256",
+    "domain_separation": "ffb:<kind>:sha256:<digest>",
+    "identity_field_excluded": "id",
+    "version": "1.0.0"
+  },
+  "language_neutral": true,
+  "observability_compatibility_matrix": {
+    "adapter_receipt_kind": "pilot-adapter-receipt",
+    "deterministic_failure_code": "FFB-OBSERVABILITY-COMPATIBILITY",
+    "mixed_version_default": "reject_unless_explicitly_listed",
+    "optional_diagnostics": [
+      "diagnostic_llm_judgment"
+    ],
+    "required_components": [
+      "producer",
+      "consumer",
+      "schema",
+      "reducer",
+      "receipt",
+      "report",
+      "profile",
+      "bundle",
+      "adapter"
+    ],
+    "supported_versions": {
+      "adapter": [
+        "1.0.0"
+      ],
+      "bundle": [
+        "1.0.0"
+      ],
+      "consumer": [
+        "1.0.0"
+      ],
+      "producer": [
+        "1.0.0"
+      ],
+      "profile": [
+        "1.0.0"
+      ],
+      "receipt": [
+        "1.0.0"
+      ],
+      "reducer": [
+        "1.0.0"
+      ],
+      "report": [
+        "1.0.0"
+      ],
+      "schema": [
+        "1.0.0"
+      ]
+    },
+    "version": "1.0.0"
+  },
+  "observability_identity_contract": {
+    "artifact_digest_input": "exact_bytes",
+    "canonicalization": "utf8-json-sorted-keys-no-whitespace-no-nonfinite",
+    "digest": "sha256",
+    "domain_separation": "ffb:<kind>:sha256:<digest>",
+    "event_checksum_excluded_fields": [
+      "id",
+      "content_checksum"
+    ],
+    "identity_field_excluded": "id",
+    "version": "1.0.0"
+  },
+  "observability_kinds": [
+    "aggregate-report",
+    "attempt",
+    "distributable-bundle",
+    "evidence-artifact",
+    "execution-trajectory",
+    "matched-replicate",
+    "metric-receipt",
+    "observability-profile",
+    "pilot-adapter-receipt",
+    "raw-event",
+    "stage-observation",
+    "study",
+    "treatment-outcome"
+  ],
+  "observability_version": "1.0.0",
+  "promotion_identity_contract": {
+    "canonicalization": "utf8-json-sorted-keys-no-whitespace-no-nonfinite",
+    "digest": "sha256",
+    "domain_separation": "ffb:<kind>:sha256:<digest>",
+    "excluded_inputs": [
+      "absolute_paths",
+      "environment",
+      "execution_state",
+      "latest_aliases",
+      "wall_clock"
+    ],
+    "identity_field_excluded": "id",
+    "version": "1.0.0"
+  },
+  "promotion_identity_kinds": [
+    "calibration",
+    "corpus-provenance",
+    "governance-review",
+    "lifecycle-stage",
+    "promotion-decision",
+    "reference-solution",
+    "repository-snapshot",
+    "task",
+    "task-lifecycle",
+    "verifier-set"
+  ],
+  "runtime_contract_boundary": {
+    "authorization_status": "non-authorizing-validation-only",
+    "canonical_contracts": "entries with adapter_only false",
+    "cloud_runner_contracts": "entries with adapter_only true and contract_scope non-canonical-runtime-policy"
+  },
+  "runtime_neutral": true,
+  "schema_version": "2.0.0",
+  "schemas": [
+    {
+      "adapter_only": false,
+      "name": "agent-execution-trajectory",
+      "path": "agent-execution-trajectory.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "aggregate-report",
+      "path": "aggregate-report.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "analysis-plan",
+      "path": "analysis-plan.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "artifact-descriptor",
+      "path": "artifact-descriptor.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "attempt",
+      "path": "attempt.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "cleanup-receipt",
+      "path": "cleanup-receipt.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": true,
+      "contract_scope": "non-canonical-runtime-policy",
+      "name": "cloud-runner-admission",
+      "path": "cloud-runner-admission.schema.json",
+      "version": "2.0.0"
+    },
+    {
+      "adapter_only": true,
+      "contract_scope": "non-canonical-runtime-policy",
+      "name": "cloud-runner-artifact",
+      "path": "cloud-runner-artifact.schema.json",
+      "version": "2.0.0"
+    },
+    {
+      "adapter_only": true,
+      "contract_scope": "non-canonical-runtime-policy",
+      "name": "cloud-runner-policy",
+      "path": "cloud-runner-policy.schema.json",
+      "version": "2.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "common",
+      "path": "common.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "core-analysis-configuration",
+      "path": "core-analysis-configuration.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "core-analysis-input",
+      "path": "core-analysis-input.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "core-calibration-profile",
+      "path": "core-calibration-profile.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "core-quality-attachment",
+      "path": "core-quality-attachment.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "core-quality-receipt-v1.1",
+      "path": "core-quality-receipt-v1.1.schema.json",
+      "version": "1.1.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "core-quality-receipt",
+      "path": "core-quality-receipt.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "core-quality-report-v1.1",
+      "path": "core-quality-report-v1.1.schema.json",
+      "version": "1.1.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "core-quality-report",
+      "path": "core-quality-report.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "corpus-provenance",
+      "path": "corpus-provenance.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "credit-accounting-evidence",
+      "path": "credit-accounting-evidence.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "credit-allocation-receipt",
+      "path": "credit-allocation-receipt.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "credit-ledger",
+      "path": "credit-ledger.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "credit-maximum-debit-allowance",
+      "path": "credit-maximum-debit-allowance.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": true,
+      "contract_scope": "non-canonical-diagnostic-presentation",
+      "name": "diagnostic-rating-profile",
+      "path": "diagnostic-rating-profile.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "distributable-bundle",
+      "path": "distributable-bundle.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "evidence-artifact-manifest",
+      "path": "evidence-artifact-manifest.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "evidence-common",
+      "path": "evidence-common.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "evidence-manifest",
+      "path": "evidence-manifest.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "execution-trajectory",
+      "path": "execution-trajectory.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "experiment",
+      "path": "experiment.schema.json",
+      "version": "2.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "gates",
+      "path": "gates.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "git-evidence-bundle",
+      "path": "git-evidence-bundle.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": true,
+      "contract_scope": "non-canonical-runtime-policy",
+      "name": "harbor-ec2-activation-approval",
+      "path": "harbor-ec2-activation-approval.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": true,
+      "contract_scope": "non-canonical-runtime-policy",
+      "name": "harbor-ec2-activation-manifest",
+      "path": "harbor-ec2-activation-manifest.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": true,
+      "contract_scope": "non-canonical-runtime-policy",
+      "name": "harbor-ec2-activation-policy-v2",
+      "path": "harbor-ec2-activation-policy-v2.schema.json",
+      "version": "2.0.0"
+    },
+    {
+      "adapter_only": true,
+      "contract_scope": "non-canonical-runtime-policy",
+      "name": "harbor-ec2-activation-policy",
+      "path": "harbor-ec2-activation-policy.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "language-analyzer-receipt",
+      "path": "language-analyzer-receipt.schema.json",
+      "version": "language-analyzer-receipt-v1"
+    },
+    {
+      "adapter_only": false,
+      "name": "language-analyzer-receipt-v2",
+      "path": "language-analyzer-receipt-v2.schema.json",
+      "version": "language-analyzer-receipt-v2"
+    },
+    {
+      "adapter_only": false,
+      "name": "lifecycle-stage",
+      "path": "lifecycle-stage.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "maintenance-tree-evidence",
+      "path": "maintenance-tree-evidence.schema.json",
+      "title": "Whole-tree maintenance evidence",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "matched-replicate",
+      "path": "matched-replicate.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "matched-run",
+      "path": "matched-run.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "metric-coverage",
+      "path": "metric-coverage.schema.json",
+      "title": "Metric coverage presentation",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "metric-receipt",
+      "path": "metric-receipt.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "missing-evidence",
+      "path": "missing-evidence.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "observability-common",
+      "path": "observability-common.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "observability-profile",
+      "path": "observability-profile.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "pilot-adapter-receipt",
+      "path": "pilot-adapter-receipt.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": true,
+      "contract_scope": "non-canonical-runtime-policy",
+      "name": "practical-oauth-chain",
+      "path": "practical-oauth-chain.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": true,
+      "contract_scope": "non-canonical-private-operator-authority",
+      "name": "private-harbor-authority",
+      "path": "private-harbor-authority.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": true,
+      "contract_scope": "non-canonical-private-operator-artifact",
+      "name": "private-harbor-run-artifact",
+      "path": "private-harbor-run-artifact.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": true,
+      "contract_scope": "non-canonical-private-operator-request",
+      "name": "private-harbor-run-request",
+      "path": "private-harbor-run-request.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "qualitative-rubric",
+      "path": "qualitative-rubric.schema.json",
+      "title": "Inert qualitative rubric",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "qualitative-rubric-v2",
+      "path": "qualitative-rubric-v2.schema.json",
+      "title": "Inert qualitative rubric",
+      "version": "2.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "qualitative-rubric-v3",
+      "path": "qualitative-rubric-v3.schema.json",
+      "title": "Inert qualitative rubric",
+      "version": "3.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "qualitative-rubric-v4",
+      "path": "qualitative-rubric-v4.schema.json",
+      "title": "Inert qualitative rubric",
+      "version": "4.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "question",
+      "path": "question.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "raw-event",
+      "path": "raw-event.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "reconstruction-receipt",
+      "path": "reconstruction-receipt.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "redaction-receipt",
+      "path": "redaction-receipt.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "regrade-receipt",
+      "path": "regrade-receipt.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "repository-snapshot",
+      "path": "repository-snapshot.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "result",
+      "path": "result.schema.json",
+      "version": "2.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "retention-receipt",
+      "path": "retention-receipt.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "review-protocol",
+      "path": "review-protocol.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "scoring",
+      "path": "scoring.schema.json",
+      "version": "2.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "sequential-maintenance-receipt",
+      "path": "sequential-maintenance-receipt-v2.schema.json",
+      "title": "Sequential maintenance receipt with whole-tree references",
+      "version": "2.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "sequential-maintenance-receipt",
+      "path": "sequential-maintenance-receipt.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "stage-observation",
+      "path": "stage-observation.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "study-evidence",
+      "path": "study-evidence.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "pilot-study-package",
+      "path": "study-package.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "task-lifecycle",
+      "path": "task-lifecycle.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "task",
+      "path": "task.schema.json",
+      "version": "2.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "tier-manifest",
+      "path": "tier-manifest.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "trajectory-stage",
+      "path": "trajectory-stage.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "trajectory",
+      "path": "trajectory.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "treatment-outcome",
+      "path": "treatment-outcome.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "verifier-observation-receipt-v3",
+      "path": "verifier-observation-receipt-v3.schema.json",
+      "version": "3.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "verifier-observation-receipt",
+      "path": "verifier-observation-receipt.schema.json",
+      "version": "2.0.0"
+    },
+    {
+      "adapter_only": false,
+      "name": "verifier",
+      "path": "verifier.schema.json",
+      "version": "1.0.0"
+    },
+    {
+      "adapter_only": true,
+      "canonical": false,
+      "name": "repository-task-package",
+      "contract_scope": "non-canonical-repository-task-package",
+      "path": "repository-task-package.schema.json",
+      "version": "repository-task-v1"
+    },
+    {
+      "adapter_only": false,
+      "name": "workflow-neutral-submission",
+      "path": "workflow-neutral-submission.schema.json",
+      "version": "1.0.0"
+    }
+  ],
+  "signed_credit_identity_kinds": [
+    "credit-accounting-discrepancy",
+    "credit-accounting-graph",
+    "credit-accounting-report",
+    "credit-allocation-receipt",
+    "credit-broker-audit",
+    "credit-debit-observation",
+    "credit-ledger",
+    "credit-ledger-state",
+    "credit-maximum-debit-allowance",
+    "credit-missingness",
+    "credit-reservation"
+  ]
+}

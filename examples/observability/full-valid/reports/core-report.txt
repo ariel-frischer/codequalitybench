@@ -1,0 +1,42 @@
+FactoryFlowBench observability report
+Canonical JSON is authoritative.
+Report: ffb:aggregate-report:sha256:c79f8092669100d45f5df4410d3d2a9dd1432bd86b4d53e4549b1bc98777b1d5
+
+## Scope and profile
+study=ffb:study:sha256:c76295e44af251edfc471e05872c18b2bb1776722ce2c89f9c35d0f15fa2f0af
+profile=core@1.0.0
+expected_replicates=2, expected_arms=4
+
+## Evidence completeness
+required=8, present=7, missing=1
+
+## Hard gates
+eligible=2, ineligible=2, receipts=1
+
+## Matched coverage
+expected=4, observed=3, receipts=1
+
+## Stage survival
+stage=0, entered=4, survived=3, receipts=1
+stage=1, entered=2, survived=1, receipts=1
+
+## Distributions
+metric=latency_seconds, population=eligible matched outcomes, observed=2/3, units=seconds, values=[0,20], receipts=1
+
+## Uncertainty
+metric=latency_difference, method=paired_mean_difference_normal_95, n=2, interval=[-5,-5], receipts=1
+
+## Missingness
+censored=1, structurally_missing=1, receipts=1
+
+## Reviewer agreement
+
+## Pareto views
+population=matched replicates, axes=[survival,latency], dominance_relations=0, receipts=1
+
+## Compatibility
+disposition=supported
+
+## Drill-down
+claims=1, receipts=1, raw_evidence=0, max_depth=0
+claim=ffb:aggregate-claim:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb -> ffb:metric-receipt:sha256:86542db66f6417596c97f3255067cc46fe6ecc287f14bc0e25bdbb8fa942bdab

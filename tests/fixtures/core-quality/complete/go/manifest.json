@@ -1,0 +1,151 @@
+{
+  "configuration": {
+    "analyzer_name": "factoryflowbench-core-static",
+    "analyzer_version": "1.0.0",
+    "calibration_ids": [],
+    "classification_profile_id": "ffb:core-calibration-profile:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "id": "ffb:core-analysis-configuration:sha256:2f86be5123aeac478083ac8ceda065f5aaf5fac4779d43b2a214c173b655f41a",
+    "record_kind": "core-analysis-configuration",
+    "rules": [
+      "metadata-first",
+      "no-fallback"
+    ],
+    "schema_version": "1.0.0"
+  },
+  "expected": {
+    "configuration_id": "ffb:core-analysis-configuration:sha256:2f86be5123aeac478083ac8ceda065f5aaf5fac4779d43b2a214c173b655f41a",
+    "input_set_id": "ffb:core-analysis-input:sha256:b86c7218e19ab7610dd818cf0c51f2b2631de6a0d06c95b823375ed63208651b"
+  },
+  "outcome": {
+    "gate_snapshot": {
+      "correctness": true,
+      "eligibility": "eligible",
+      "maintainability_acceptance": "not_evaluated",
+      "retention": "retained",
+      "safety": true
+    },
+    "id": "ffb:treatment-outcome:sha256:4444444444444444444444444444444444444444444444444444444444444444",
+    "retention_status": "retained"
+  },
+  "record_kind": "core-retained-outcome-manifest",
+  "schema_version": "1.0.0",
+  "sources": {
+    "broker_audit": {
+      "artifact_id": "ffb:evidence-artifact:sha256:16a53937592231b8e8a74c108fb616cb83c1a885a81ac53cab91cbd875965c8e",
+      "content_digest": "sha256:18a12f89d2881d6a4230c58798017dc82ba4b794d3685a2378ec08adf16e0cea",
+      "disposition": {
+        "reason": "retained exact bytes",
+        "state": "observed"
+      },
+      "limitations": [],
+      "logical_path": "artifacts/broker-audit.json",
+      "relationship": "retained_for",
+      "source_class": "broker_audit",
+      "validation_status": "valid"
+    },
+    "controller_summary": {
+      "artifact_id": "ffb:evidence-artifact:sha256:abb8d437ca10049ce86da33055e2a1f198c1f094be0c8a6ec748f942b4cdda11",
+      "content_digest": "sha256:88f171b045413b03aed7790e3ada5248af7372fc040105c59d899fb57cccd3f6",
+      "disposition": {
+        "reason": "retained exact bytes",
+        "state": "observed"
+      },
+      "limitations": [],
+      "logical_path": "artifacts/controller-summary.json",
+      "relationship": "retained_for",
+      "source_class": "controller_summary",
+      "validation_status": "valid"
+    },
+    "final_workspace": {
+      "artifact_id": "ffb:evidence-artifact:sha256:e39f492ef04c50a6d7c9817efa7ba83c09301b313398817a1423c3bc3d523a1c",
+      "content_digest": "sha256:fab7cd2adbd9454afdadb5ac2ab4ecdeed52053224c57ce15674df7487c8fdc9",
+      "disposition": {
+        "reason": "retained exact bytes",
+        "state": "observed"
+      },
+      "limitations": [],
+      "logical_path": "artifacts/final-workspace.json",
+      "relationship": "retained_for",
+      "source_class": "final_workspace",
+      "validation_status": "valid"
+    },
+    "lifecycle_results": {
+      "artifact_id": "ffb:evidence-artifact:sha256:b47d8b8e338d288623b1de78018312494e71d0eaaa726f531b296e612c8a1c76",
+      "content_digest": "sha256:97ffc42af2add9cb5f435a558dd9814603c22814e0c42aa296bb11b89c715542",
+      "disposition": {
+        "reason": "retained exact bytes",
+        "state": "observed"
+      },
+      "limitations": [],
+      "logical_path": "artifacts/lifecycle-results.json",
+      "relationship": "retained_for",
+      "source_class": "lifecycle_results",
+      "validation_status": "valid"
+    },
+    "model_patch": {
+      "artifact_id": "ffb:evidence-artifact:sha256:f9579e6bfcd31c934fd4536beaaff568ab626bf63ab40cb9689adc82f707a180",
+      "content_digest": "sha256:193bfe6c0ebc5adc40c117a74ad7d2e0252f5234be9a7126a26183f3a424f1a9",
+      "disposition": {
+        "reason": "retained exact bytes",
+        "state": "observed"
+      },
+      "limitations": [],
+      "logical_path": "artifacts/model.patch",
+      "relationship": "retained_for",
+      "source_class": "model_patch",
+      "validation_status": "valid"
+    },
+    "pristine_baseline": {
+      "artifact_id": "ffb:evidence-artifact:sha256:40eba40d5c4dc62b10ae4dfe8263ff76b9ad9b737d65143cc8daf96127fde076",
+      "content_digest": "sha256:ca2e5481353e660b3e92a1c021e51c22f14bd5b5781aebcbb1052364f05c3508",
+      "disposition": {
+        "reason": "retained exact bytes",
+        "state": "observed"
+      },
+      "limitations": [],
+      "logical_path": "artifacts/pristine-baseline.json",
+      "relationship": "retained_for",
+      "source_class": "pristine_baseline",
+      "validation_status": "valid"
+    },
+    "runtime_metadata": {
+      "artifact_id": "ffb:evidence-artifact:sha256:6afad53114bb89c142d8980aa3791b435f20ceea35b53b364d49e649e3acba4f",
+      "content_digest": "sha256:2519afb32619956e34300128df0b1d21ff8441a4c4ef5b78ea308458dc7d6a6c",
+      "disposition": {
+        "reason": "retained exact bytes",
+        "state": "observed"
+      },
+      "limitations": [],
+      "logical_path": "artifacts/runtime-metadata.json",
+      "relationship": "retained_for",
+      "source_class": "runtime_metadata",
+      "validation_status": "valid"
+    },
+    "trajectories": {
+      "artifact_id": "ffb:evidence-artifact:sha256:f0300a991748c4856a6c192eba7513c6616847825708f8e47a0db1d275eb7364",
+      "content_digest": "sha256:b779306e39bab0711a112581d7249804796d3e1a30c821b21a65896699b23d4d",
+      "disposition": {
+        "reason": "retained exact bytes",
+        "state": "observed"
+      },
+      "limitations": [],
+      "logical_path": "artifacts/trajectory.json",
+      "relationship": "retained_for",
+      "source_class": "trajectories",
+      "validation_status": "valid"
+    },
+    "verifier_results": {
+      "artifact_id": "ffb:evidence-artifact:sha256:2f9a89bc5caa42842c5db742c39be990ac86056360227d6ee1e2a9be717b5188",
+      "content_digest": "sha256:bed2dc3f85ec0f0e6bb07fb3978ecf6dffddbfb8bff2a28160558d08a4010ad9",
+      "disposition": {
+        "reason": "retained exact bytes",
+        "state": "observed"
+      },
+      "limitations": [],
+      "logical_path": "artifacts/verifier-results.json",
+      "relationship": "retained_for",
+      "source_class": "verifier_results",
+      "validation_status": "valid"
+    }
+  }
+}

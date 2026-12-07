@@ -1,0 +1,44 @@
+FactoryFlowBench observability report
+Canonical JSON is authoritative.
+Report: ffb:aggregate-report:sha256:996483fb646a52f92ef2a3214e5396967f64bd59c6d3c5828f109948c3fa3342
+
+## Scope and profile
+study=ffb:study:sha256:c76295e44af251edfc471e05872c18b2bb1776722ce2c89f9c35d0f15fa2f0af
+profile=full@1.0.0
+expected_replicates=2, expected_arms=4
+
+## Evidence completeness
+required=12, present=10, missing=2
+
+## Hard gates
+eligible=2, ineligible=2, receipts=1
+
+## Matched coverage
+expected=4, observed=3, receipts=1
+
+## Stage survival
+stage=0, entered=4, survived=3, receipts=1
+stage=1, entered=2, survived=1, receipts=1
+
+## Distributions
+metric=latency_seconds, population=eligible matched outcomes, observed=2/3, units=seconds, values=[0,20], receipts=1
+
+## Uncertainty
+metric=latency_difference, method=paired_mean_difference_normal_95, n=2, interval=[-5,-5], receipts=1
+
+## Missingness
+censored=1, structurally_missing=1, receipts=1
+
+## Reviewer agreement
+rubric=ffb:rubric:sha256:6666666666666666666666666666666666666666666666666666666666666666, reviewers=2, agreement=0, receipts=1
+
+## Pareto views
+population=matched replicates, axes=[survival,review_burden,cost,latency], dominance_relations=0, receipts=1
+
+## Compatibility
+disposition=degraded
+warning=optional diagnostic LLM receipt is unavailable; no authority is inferred
+
+## Drill-down
+claims=1, receipts=1, raw_evidence=0, max_depth=0
+claim=ffb:aggregate-claim:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa -> ffb:metric-receipt:sha256:cdbdbe4bc28fd7950872606f7e8831a723d453a9ae5d1648cadfb6905bfe7f12

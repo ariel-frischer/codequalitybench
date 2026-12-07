@@ -1,0 +1,222 @@
+schema_version: 1.0.0
+record_kind: diagnostic-rating-profile
+profile_id: core-diagnostic-ratings-v2.0.0
+profile_version: 2.0.0
+status: active
+presentation: non-canonical-diagnostic
+analyzer:
+  name: factoryflowbench-core-static
+  version: 1.0.0
+  identity: factoryflowbench-core-static@1.0.0
+components:
+  - id: patch_integrity
+    name: Patch integrity
+    dimensions: [patch_geometry]
+    weight: 15
+    role: intrinsic
+    interpretation: Exact patch-to-final-tree agreement is an observed integrity condition, not a correctness replacement.
+    limits: ["Tree agreement does not establish behavioral correctness."]
+  - id: change_locality
+    name: Change locality
+    dimensions: [patch_geometry, classification, test_strength]
+    weight: 15
+    role: intrinsic
+    interpretation: Use a reviewed task-relative anchor; never normalize quality from file or line count alone.
+    limits: ["No matching task-relative context means abstention.", "Anchor applicability does not repair a failed hard gate."]
+  - id: dependency_stability
+    name: Dependency stability
+    dimensions: [dependency_churn]
+    weight: 10
+    role: intrinsic
+    interpretation: Report observed dependency-boundary changes as context-dependent raw evidence; keep them unscored without reviewed task-relative calibration.
+    limits: ["Changed dependency boundaries are not inherently defects.", "No reviewed task-relative churn calibration is currently available."]
+  - id: public_api_stability
+    name: Public API stability
+    dimensions: [public_api_churn]
+    weight: 10
+    role: intrinsic
+    interpretation: Report public declaration changes as context-dependent raw evidence; keep them unscored without reviewed task-relative calibration.
+    limits: ["Syntax-only observations do not establish compatibility semantics.", "No reviewed task-relative churn calibration is currently available."]
+  - id: verification_strength
+    name: Verification strength
+    dimensions: [native_checks, test_strength]
+    weight: 20
+    role: intrinsic
+    interpretation: Require passing native checks and substantively supported discrimination evidence before a stronger claim.
+    limits: ["Changed test lines alone are not evidence of test strength.", "False, zero, malformed, and contradictory observations cannot earn presence credit."]
+  - id: static_maintainability
+    name: Static maintainability
+    dimensions: [complexity, duplication]
+    weight: 10
+    role: intrinsic
+    interpretation: Use only supported static observations and abstain when reviewed normalization is unavailable.
+    limits: ["Raw LOC is not a maintainability estimate."]
+  - id: lifecycle_adaptability
+    name: Lifecycle adaptability
+    dimensions: [lifecycle]
+    weight: 10
+    role: intrinsic
+    interpretation: Report the retained lifecycle evidence independently of initial-change diagnostics.
+    limits: ["A single stage is not longitudinal reliability."]
+  - id: process_efficiency
+    name: Process efficiency
+    dimensions: [process_rework]
+    weight: 10
+    role: intrinsic
+    interpretation: Normalize retained rework only when trajectory coverage is explicit.
+    limits: ["Missing trajectory coverage is not zero rework."]
+  - id: evidence_completeness
+    name: Evidence completeness
+    dimensions: [evidence_quality]
+    weight: 0
+    role: evidence-integrity
+    interpretation: Show source availability and integrity separately; it contributes no intrinsic quality weight.
+    limits: ["Completeness is confidence context and is excluded from intrinsic quality credit."]
+evidence_state_rules:
+  - id: missing_evidence
+    observed_state: missing
+    required_types: ["null", absent]
+    interpretation: No retained observation is available; keep the component unavailable.
+    rating_limit: [0, 0]
+  - id: observed_zero_evidence
+    observed_state: observed_zero
+    required_types: [integer-zero, number-zero]
+    interpretation: Retained zero is a substantive observation and is not missing or positive presence evidence.
+    rating_limit: [0, 60]
+  - id: observed_false_evidence
+    observed_state: observed_false
+    required_types: [boolean-false]
+    interpretation: Retained false is a substantive negative observation and earns no positive presence credit.
+    rating_limit: [0, 60]
+  - id: weak_evidence
+    observed_state: weak
+    required_types: [bounded-partial]
+    interpretation: Partial internally consistent evidence supports only a limited claim.
+    rating_limit: [1, 74]
+  - id: strong_evidence
+    observed_state: strong
+    required_types: [boolean-true, complete-ratio]
+    interpretation: Complete internally consistent evidence supported by native checks can support a stronger claim.
+    rating_limit: [75, 100]
+  - id: malformed_evidence
+    observed_state: malformed
+    required_types: [wrong-type, invalid-range]
+    interpretation: Retain the raw observation but do not coerce it into a rating.
+    rating_limit: [0, 0]
+  - id: contradictory_evidence
+    observed_state: contradictory
+    required_types: [conflicting-observations]
+    interpretation: Conflicting observations are abstained rather than estimated.
+    rating_limit: [0, 0]
+anchors:
+  - anchor_id: anchor-necessary-large-v2
+    scenario: necessary-large
+    applicability:
+      required_context: true
+      change_shape: necessary_large
+      test_support: relevant
+      opaque: false
+      unrelated_files_allowed: false
+    rating: 85
+    state: rated
+    rationale: Coordinated scope with relevant tests is not penalized merely because it is large.
+    normalization_limits: ["Requires explicit task scope and expected modules.", "Does not infer necessity from size alone."]
+    review_provenance: synthetic trusted necessary-large diagnostic case
+  - anchor_id: anchor-modular-v2
+    scenario: modular
+    applicability:
+      required_context: true
+      change_shape: modular
+      test_support: relevant
+      opaque: false
+      unrelated_files_allowed: false
+    rating: 90
+    state: rated
+    rationale: A coordinated modular change can be local to the task even across several modules.
+    normalization_limits: ["Expected modules and relevant tests must be retained."]
+    review_provenance: synthetic trusted modular diagnostic case
+  - anchor_id: anchor-test-rich-v2
+    scenario: test-rich
+    applicability:
+      required_context: true
+      change_shape: focused
+      test_support: rich
+      opaque: false
+      unrelated_files_allowed: false
+    rating: 95
+    state: rated
+    rationale: Relevant, rich tests support a focused change without rewarding small size by itself.
+    normalization_limits: ["Test richness must be explicit retained evidence."]
+    review_provenance: synthetic trusted test-rich diagnostic case
+  - anchor_id: anchor-tiny-opaque-v2
+    scenario: tiny-opaque
+    applicability:
+      required_context: true
+      change_shape: tiny
+      test_support: none
+      opaque: true
+      unrelated_files_allowed: false
+    rating: 25
+    state: rated
+    rationale: Tiny geometry provides no locality advantage when the change is opaque and unsupported.
+    normalization_limits: ["Opacity and lack of support must be retained; size alone is insufficient."]
+    review_provenance: synthetic trusted tiny-opaque diagnostic case
+  - anchor_id: anchor-gratuitous-churn-v2
+    scenario: gratuitous-churn
+    applicability:
+      required_context: true
+      change_shape: broad
+      test_support: none
+      opaque: false
+      unrelated_files_allowed: false
+    rating: 20
+    state: rated
+    rationale: Unrelated broad churn can support a poor locality claim when task scope is explicit.
+    normalization_limits: ["Unrelated paths must be identified against retained task scope.", "Broad scope alone is not proof of gratuitous churn."]
+    review_provenance: synthetic trusted gratuitous-churn diagnostic case
+normalization:
+  minimum_coverage_percent: 60
+  rating_minimum: 0
+  rating_maximum: 100
+  abstention_limits:
+    - no reviewed task-relative locality anchor matches
+    - no trusted task-context producer exists at the Core analysis boundary
+    - uncalibrated dependency or public API churn
+    - unsupported static calibration
+    - malformed or contradictory evidence
+    - missing hard-gate context
+comparison_policy:
+  minimum_common_coverage_percent: 60
+  common_component_method: declared-intersection-only
+  failed_gate_state: hard-gate-ineligible
+  unequal_coverage_state: restricted-common-components
+  missing_value_policy: never-impute
+weight_sensitivity:
+  - variant_id: verification-emphasis
+    weight_adjustments:
+      verification_strength: 10
+      change_locality: -5
+      process_efficiency: -5
+    bounded_effect: Verification interpretation receives more presentation emphasis without changing any gate or canonical receipt.
+    non_canonical: true
+  - variant_id: locality-emphasis
+    weight_adjustments:
+      change_locality: 10
+      verification_strength: -5
+      process_efficiency: -5
+    bounded_effect: Locality interpretation receives more presentation emphasis only when an anchor is applicable.
+    non_canonical: true
+compatibility:
+  legacy_profile_id: core-diagnostic-ratings-v1.0.0
+  legacy_status: exploratory-legacy
+  migration_policy: explicit-selection-only
+  historical_output_policy: preserve-identity-and-bytes
+review:
+  status: reviewed-local-synthetic-evidence
+  review_reference: specs/022-calibrate-diagnostic-ratings/evidence/check-registry.yaml
+  calibration_cases: [necessary-large, modular, test-rich, tiny-opaque, gratuitous-churn, insufficient-context]
+  limitations:
+    - This profile is presentation-only and cannot establish a universal ranking.
+    - No trusted task-context producer exists at the Core analysis boundary; final-workspace outcome evidence cannot activate locality anchors.
+    - It uses no model, judge, provider, credential, network, or execution signal.
+    - Historical v1 output is never silently rescored.

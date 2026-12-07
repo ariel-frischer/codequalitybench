@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0.0",
+  "record_kind": "core-quality-degraded-fixture-matrix",
+  "cases": [
+    {
+      "id": "pristine-baseline-unavailable",
+      "source_class": "pristine_baseline",
+      "mutation": "declare_disposition",
+      "disposition": "unavailable",
+      "expected_behavior": "bounded_report",
+      "affected_dimensions": ["patch_geometry"],
+      "unaffected_dimension": "native_checks"
+    },
+    {
+      "id": "model-patch-structurally-missing",
+      "source_class": "model_patch",
+      "mutation": "declare_disposition",
+      "disposition": "structurally_missing",
+      "expected_behavior": "bounded_report",
+      "affected_dimensions": ["classification", "dependency_churn", "patch_geometry", "public_api_churn", "scope_observations", "test_strength"],
+      "unaffected_dimension": "lifecycle"
+    },
+    {
+      "id": "final-workspace-invalid",
+      "source_class": "final_workspace",
+      "mutation": "digest_mismatch",
+      "disposition": "invalid",
+      "expected_behavior": "bounded_report",
+      "affected_dimensions": ["complexity", "duplication", "patch_geometry", "raw_loc"],
+      "unaffected_dimension": "native_checks"
+    },
+    {
+      "id": "verifier-results-not-observed",
+      "source_class": "verifier_results",
+      "mutation": "declare_disposition",
+      "disposition": "not_observed",
+      "expected_behavior": "bounded_report",
+      "affected_dimensions": ["native_checks", "test_strength"],
+      "unaffected_dimension": "raw_loc"
+    },
+    {
+      "id": "lifecycle-results-not-applicable",
+      "source_class": "lifecycle_results",
+      "mutation": "declare_disposition",
+      "disposition": "not_applicable",
+      "expected_behavior": "bounded_report",
+      "affected_dimensions": ["lifecycle"],
+      "unaffected_dimension": "classification"
+    },
+    {
+      "id": "trajectories-censored",
+      "source_class": "trajectories",
+      "mutation": "declare_disposition",
+      "disposition": "censored",
+      "expected_behavior": "bounded_report",
+      "affected_dimensions": ["process_rework"],
+      "unaffected_dimension": "native_checks"
+    },
+    {
+      "id": "controller-summary-redacted",
+      "source_class": "controller_summary",
+      "mutation": "declare_disposition",
+      "disposition": "redacted",
+      "expected_behavior": "bounded_report",
+      "affected_dimensions": ["resources"],
+      "unaffected_dimension": "lifecycle"
+    },
+    {
+      "id": "broker-audit-unsupported",
+      "source_class": "broker_audit",
+      "mutation": "declare_disposition",
+      "disposition": "unsupported",
+      "expected_behavior": "bounded_report",
+      "affected_dimensions": ["resources"],
+      "unaffected_dimension": "raw_loc"
+    },
+    {
+      "id": "runtime-metadata-unavailable",
+      "source_class": "runtime_metadata",
+      "mutation": "declare_disposition",
+      "disposition": "unavailable",
+      "expected_behavior": "bounded_report",
+      "affected_dimensions": ["resources"],
+      "unaffected_dimension": "classification"
+    },
+    {
+      "id": "runtime-observed-zero",
+      "source_class": "runtime_metadata",
+      "mutation": "observed_zero",
+      "disposition": "observed",
+      "expected_behavior": "bounded_report",
+      "affected_dimensions": ["resources"],
+      "unaffected_dimension": "classification"
+    },
+    {
+      "id": "verifier-explicit-pass",
+      "source_class": "verifier_results",
+      "mutation": "declare_observed_state",
+      "disposition": "pass",
+      "expected_behavior": "bounded_report",
+      "affected_dimensions": ["native_checks", "test_strength"],
+      "unaffected_dimension": "raw_loc"
+    },
+    {
+      "id": "lifecycle-explicit-fail",
+      "source_class": "lifecycle_results",
+      "mutation": "declare_observed_state",
+      "disposition": "fail",
+      "expected_behavior": "bounded_report",
+      "affected_dimensions": ["lifecycle"],
+      "unaffected_dimension": "classification"
+    },
+    {
+      "id": "verifier-malformed-json",
+      "source_class": "verifier_results",
+      "mutation": "malformed_json",
+      "disposition": "invalid",
+      "expected_behavior": "bounded_report",
+      "affected_dimensions": ["native_checks", "test_strength"],
+      "unaffected_dimension": "raw_loc"
+    },
+    {
+      "id": "controller-identity-mismatch",
+      "source_class": "controller_summary",
+      "mutation": "identity_mismatch",
+      "disposition": "invalid",
+      "expected_behavior": "bounded_report",
+      "affected_dimensions": ["resources"],
+      "unaffected_dimension": "lifecycle"
+    },
+    {
+      "id": "final-tree-inconsistent-with-patch",
+      "source_class": "final_workspace",
+      "mutation": "patch_tree_mismatch",
+      "disposition": "observed",
+      "expected_behavior": "bounded_report",
+      "affected_dimensions": ["patch_geometry"],
+      "unaffected_dimension": "native_checks"
+    },
+    {
+      "id": "failed-gate-outcome",
+      "source_class": null,
+      "mutation": "failed_gate_manifest",
+      "disposition": "observed",
+      "expected_behavior": "bounded_report",
+      "affected_dimensions": ["evidence_quality"],
+      "unaffected_dimension": "classification"
+    },
+    {
+      "id": "partial-outcome",
+      "source_class": "runtime_metadata",
+      "mutation": "partial_manifest",
+      "disposition": "unavailable",
+      "expected_behavior": "bounded_report",
+      "affected_dimensions": ["resources"],
+      "unaffected_dimension": "classification"
+    },
+    {
+      "id": "missing-required-source-declaration",
+      "source_class": "broker_audit",
+      "mutation": "remove_source_declaration",
+      "disposition": "structurally_missing",
+      "expected_behavior": "fail_closed",
+      "affected_dimensions": ["resources"],
+      "unaffected_dimension": null
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/lifecycle-stage.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "visibility": {
+            "const": "sealed"
+          }
+        },
+        "required": [
+          "visibility"
+        ]
+      },
+      "then": {
+        "properties": {
+          "disclosure_checkpoint": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "disclosure_checkpoint"
+        ]
+      }
+    }
+  ],
+  "description": "One independently verifiable software-change or controlled-recovery stage in a task lifecycle.",
+  "properties": {
+    "cumulative": {
+      "const": true
+    },
+    "disclosure_checkpoint": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "id": {
+      "pattern": "^ffb:lifecycle-stage:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "instruction": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "non_executable": {
+      "const": true
+    },
+    "recovery_event": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "sequence": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "stage_kind": {
+      "enum": [
+        "initial",
+        "future_change",
+        "recovery"
+      ]
+    },
+    "verifier_id": {
+      "pattern": "^ffb:verifier:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "visibility": {
+      "enum": [
+        "visible",
+        "sealed",
+        "disclosed",
+        "recovery"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "sequence",
+    "stage_kind",
+    "visibility",
+    "instruction",
+    "verifier_id",
+    "cumulative",
+    "non_executable"
+  ],
+  "title": "Lifecycle Stage",
+  "type": "object",
+  "x-promotion-contract": {
+    "required_fields": [
+      "verifier_set_id",
+      "stage_specific_checks",
+      "cumulative_checks",
+      "disclosure_rule"
+    ],
+    "schema_version": "promotion-contract-v1",
+    "sealed_content_withheld_until_disclosure": true
+  }
+}

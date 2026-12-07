@@ -1,0 +1,32 @@
+{
+  "content_checksum": "sha256:ba6a8ee87f8a6aacded313203069281c00daedcbdbcbd4310bbd0caf066827e8",
+  "declared_time": {
+    "semantics": "producer_declared",
+    "value": "2026-08-27T00:00:01Z"
+  },
+  "event_kind": "attempt_started",
+  "id": "ffb:raw-event:sha256:7777777777777777777777777777777777777777777777777777777777777777",
+  "observed_time": {
+    "semantics": "observer_recorded",
+    "value": "2026-08-27T00:00:00Z"
+  },
+  "payload": {
+    "status": "mutated"
+  },
+  "payload_version": "1.0.0",
+  "predecessor_event_id": null,
+  "producer_id": "ffb:producer:sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "record_kind": "raw-event",
+  "schema_version": "1.0.0",
+  "sequence": 0,
+  "stream_id": "trusted-stream-0001",
+  "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "subject_references": [
+    {
+      "record_id": "ffb:attempt:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "record_kind": "attempt",
+      "relationship": "documents"
+    }
+  ],
+  "trajectory_id": "ffb:execution-trajectory:sha256:6666666666666666666666666666666666666666666666666666666666666666"
+}

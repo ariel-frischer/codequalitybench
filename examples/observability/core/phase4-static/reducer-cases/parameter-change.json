@@ -1,0 +1,9 @@
+{
+  "baseline_request": "../receipts/requests/observed-zero.json",
+  "case": "parameter-change",
+  "changed_parameters": {
+    "decimal_places": "2"
+  },
+  "changed_receipt_id": "ffb:metric-receipt:sha256:23cb99eff386f59ec33ac6243308f11f2896454fae697483b076c225c2234e4b",
+  "expected": "identity_changes_and_value_is_0.00"
+}

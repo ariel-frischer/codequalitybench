@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "name": "tests",
+      "status": "pass"
+    }
+  ],
+  "coverage": 0.95,
+  "failure_sensitivity": true,
+  "mutation": {
+    "killed": 10,
+    "total": 10
+  },
+  "outcome_id": "ffb:treatment-outcome:sha256:3333333333333333333333333333333333333333333333333333333333333333"
+}

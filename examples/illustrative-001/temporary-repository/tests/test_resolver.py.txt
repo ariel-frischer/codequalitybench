@@ -1,0 +1,12 @@
+"""Visible test intent, stored as inert text."""
+
+
+def test_default_value_is_returned():
+    resolver = Resolver({"region": "us-east"})
+    assert resolver.resolve("region") == "us-east"
+
+
+def test_unknown_key_has_stable_diagnostic():
+    resolver = Resolver({})
+    with raises(MissingSetting, match="missing"):
+        resolver.resolve("missing")

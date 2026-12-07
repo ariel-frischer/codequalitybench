@@ -1,0 +1,530 @@
+{
+  "$defs": {
+    "amount": {
+      "additionalProperties": false,
+      "properties": {
+        "unit": {
+          "const": "credit",
+          "type": "string"
+        },
+        "value": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "bindings": {
+      "additionalProperties": false,
+      "properties": {
+        "account_fingerprint": {
+          "pattern": "^[a-z0-9:_-]+$",
+          "type": "string"
+        },
+        "attempt_id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "authorization_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "cell_id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "matrix_id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "policy_id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "repository_revision": {
+          "pattern": "^[0-9a-f]{40,64}$",
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "signer_id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "study_id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "account_fingerprint",
+        "study_id",
+        "policy_id",
+        "authorization_version",
+        "repository_revision",
+        "matrix_id",
+        "cell_id",
+        "attempt_id",
+        "request_id",
+        "signer_id"
+      ],
+      "type": "object"
+    },
+    "block": {
+      "additionalProperties": false,
+      "properties": {
+        "permanent": {
+          "const": true
+        },
+        "reason": {
+          "enum": [
+            "none",
+            "missing-debit",
+            "debit-discrepancy",
+            "invalid-chain",
+            "identity-failure",
+            "replay"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "permanent",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "call": {
+      "additionalProperties": false,
+      "properties": {
+        "observed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "observed"
+      ],
+      "type": "object"
+    },
+    "chain": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "before": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "before",
+        "after"
+      ],
+      "type": "object"
+    },
+    "debit": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "$ref": "#/$defs/amount"
+        }
+      },
+      "required": [
+        "actual"
+      ],
+      "type": "object"
+    },
+    "discrepancy": {
+      "additionalProperties": false,
+      "properties": {
+        "actual": {
+          "$ref": "#/$defs/amount"
+        },
+        "reason": {
+          "enum": [
+            "mismatch",
+            "overrun",
+            "underrun"
+          ],
+          "type": "string"
+        },
+        "reserved": {
+          "$ref": "#/$defs/amount"
+        },
+        "terminal": {
+          "const": true
+        }
+      },
+      "required": [
+        "terminal",
+        "reserved",
+        "actual",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "identity": {
+      "additionalProperties": false,
+      "properties": {
+        "canonicalization": {
+          "const": "utf8-json-sorted-keys-no-whitespace-no-nonfinite"
+        },
+        "id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "credit-ledger",
+            "credit-ledger-state",
+            "credit-reservation",
+            "credit-call",
+            "credit-debit",
+            "credit-missing",
+            "credit-discrepancy"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "canonicalization"
+      ],
+      "type": "object"
+    },
+    "missing": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "enum": [
+            "not-reported",
+            "unavailable",
+            "ambiguous",
+            "invalid"
+          ],
+          "type": "string"
+        },
+        "terminal": {
+          "const": true
+        }
+      },
+      "required": [
+        "terminal",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "record": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "reservation"
+            }
+          },
+          "required": [
+            "reservation"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "call"
+            }
+          },
+          "required": [
+            "call"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "debit"
+            }
+          },
+          "required": [
+            "debit"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "missing"
+            }
+          },
+          "required": [
+            "missing"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "discrepancy"
+            }
+          },
+          "required": [
+            "discrepancy"
+          ]
+        }
+      ],
+      "properties": {
+        "call": {
+          "$ref": "#/$defs/call"
+        },
+        "chain": {
+          "$ref": "#/$defs/chain"
+        },
+        "debit": {
+          "$ref": "#/$defs/debit"
+        },
+        "discrepancy": {
+          "$ref": "#/$defs/discrepancy"
+        },
+        "id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "reservation",
+            "call",
+            "debit",
+            "missing",
+            "discrepancy"
+          ],
+          "type": "string"
+        },
+        "missing": {
+          "$ref": "#/$defs/missing"
+        },
+        "reservation": {
+          "$ref": "#/$defs/reservation"
+        },
+        "sequence": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "sequence",
+        "kind",
+        "chain"
+      ],
+      "type": "object"
+    },
+    "reservation": {
+      "additionalProperties": false,
+      "properties": {
+        "reserved": {
+          "$ref": "#/$defs/amount"
+        }
+      },
+      "required": [
+        "reserved"
+      ],
+      "type": "object"
+    },
+    "state": {
+      "additionalProperties": false,
+      "properties": {
+        "blocked": {
+          "type": "boolean"
+        },
+        "id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "remaining": {
+          "$ref": "#/$defs/amount"
+        },
+        "reserved": {
+          "$ref": "#/$defs/amount"
+        }
+      },
+      "required": [
+        "id",
+        "reserved",
+        "remaining",
+        "blocked"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "ffb:credit-ledger-schema:sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Receipt-bound, append-only accounting ledger for one immutable credit allocation.",
+  "properties": {
+    "aggregate_ceiling": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "aggregate_remaining": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "aggregate_reserved": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "bindings": {
+      "$ref": "#/$defs/bindings"
+    },
+    "id": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "ledger_identity": {
+      "$ref": "#/$defs/identity"
+    },
+    "permanent_block": {
+      "$ref": "#/$defs/block"
+    },
+    "receipt_id": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "record_kind": {
+      "const": "credit-ledger"
+    },
+    "records": {
+      "items": {
+        "$ref": "#/$defs/record"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "state": {
+      "$ref": "#/$defs/state"
+    }
+  },
+  "required": [
+    "id",
+    "record_kind",
+    "schema_version",
+    "ledger_identity",
+    "receipt_id",
+    "bindings",
+    "aggregate_ceiling",
+    "aggregate_reserved",
+    "aggregate_remaining",
+    "state",
+    "records",
+    "permanent_block"
+  ],
+  "title": "CreditLedger",
+  "type": "object",
+  "x-arithmetic": {
+    "conversion": "forbidden",
+    "refund_release_reduction_reset_split": "forbidden",
+    "remaining": "aggregate_remaining = aggregate_ceiling - aggregate_reserved exactly",
+    "reserved": "aggregate_reserved is monotonic nondecreasing",
+    "rounding": "forbidden"
+  },
+  "x-example": {
+    "aggregate_ceiling": 100,
+    "aggregate_remaining": 100,
+    "aggregate_reserved": 0,
+    "bindings": {
+      "account_fingerprint": "acct-synthetic-001",
+      "attempt_id": "ffb:attempt:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+      "authorization_version": "private-pilot-v1",
+      "cell_id": "ffb:cell:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "matrix_id": "ffb:matrix:sha256:4444444444444444444444444444444444444444444444444444444444444444",
+      "policy_id": "ffb:policy:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "repository_revision": "3333333333333333333333333333333333333333",
+      "request_id": "ffb:request:sha256:7777777777777777777777777777777777777777777777777777777777777777",
+      "signer_id": "ffb:signer:sha256:8888888888888888888888888888888888888888888888888888888888888888",
+      "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "id": "ffb:credit-ledger:sha256:267d748c3bf879a9f8299b8778dc5cda180b2d143aa085ee47708d1c77a25921",
+    "ledger_identity": {
+      "canonicalization": "utf8-json-sorted-keys-no-whitespace-no-nonfinite",
+      "id": "ffb:credit-ledger:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "kind": "credit-ledger"
+    },
+    "permanent_block": {
+      "permanent": true,
+      "reason": "none"
+    },
+    "receipt_id": "ffb:credit-receipt:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "record_kind": "credit-ledger",
+    "records": [
+      {
+        "chain": {
+          "after": "ffb:credit-ledger-state:sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "before": "ffb:credit-ledger-state:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "id": "ffb:credit-reservation:sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "kind": "reservation",
+        "reservation": {
+          "reserved": {
+            "unit": "credit",
+            "value": 0
+          }
+        },
+        "sequence": 1
+      }
+    ],
+    "schema_version": "1.0.0",
+    "state": {
+      "blocked": false,
+      "id": "ffb:credit-ledger-state:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "remaining": {
+        "unit": "credit",
+        "value": 100
+      },
+      "reserved": {
+        "unit": "credit",
+        "value": 0
+      }
+    }
+  },
+  "x-identity": {
+    "canonicalization": "utf8-json-sorted-keys-no-whitespace-no-nonfinite",
+    "identity_field_excluded": "id",
+    "immutable_fields": [
+      "ledger_identity",
+      "receipt_id",
+      "ceiling"
+    ]
+  },
+  "x-local-references-only": true,
+  "x-neutrality": {
+    "cloud": false,
+    "provider_client": false,
+    "runner": false,
+    "storage_engine": false
+  },
+  "x-overflow": "reject-before-arithmetic",
+  "x-redaction": {
+    "account_identity": "fingerprint-only",
+    "secrets": "deny"
+  },
+  "x-rejects": [
+    "unknown_fields",
+    "remote_references",
+    "floats",
+    "decimal_strings",
+    "unit_conversion",
+    "refund",
+    "release",
+    "reduction",
+    "reset",
+    "split_ledger"
+  ]
+}

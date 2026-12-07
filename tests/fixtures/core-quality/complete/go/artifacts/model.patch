@@ -1,0 +1,9 @@
+diff --git a/headermap.go b/headermap.go
+--- a/headermap.go
++++ b/headermap.go
+@@ -1,2 +1,2 @@
+ package headermap
+-
+-func Value() int { return 1 }
++
++func Value() int { return 2 }

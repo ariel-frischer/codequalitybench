@@ -1,0 +1,5 @@
+{
+  "invented-entry-a": {"value": 1},
+  "invented-entry-b": {"value": 2},
+  "invented-entry-c": {"value": 3}
+}

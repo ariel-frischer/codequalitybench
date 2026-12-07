@@ -1,0 +1,26 @@
+{
+  "attempt_ids": [
+    "ffb:attempt:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+  ],
+  "censoring_state": "not_censored",
+  "completion_state": "completed",
+  "disclosure_state": "disclosed",
+  "eligibility": {
+    "correctness": true,
+    "eligible": true,
+    "safety": true,
+    "state": "eligible"
+  },
+  "entry_state": "entered",
+  "evidence_ids": [
+    "ffb:evidence-artifact:sha256:8888888888888888888888888888888888888888888888888888888888888888"
+  ],
+  "id": "ffb:stage-observation:sha256:4444444444444444444444444444444444444444444444444444444444444444",
+  "lifecycle_stage_id": "ffb:lifecycle-stage:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "record_kind": "stage-observation",
+  "schema_version": "1.0.0",
+  "stage_order": 0,
+  "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "survival_state": "survived",
+  "treatment_outcome_id": "ffb:treatment-outcome:sha256:3333333333333333333333333333333333333333333333333333333333333333"
+}

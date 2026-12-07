@@ -1,0 +1,73 @@
+{
+  "allowed_omissions": [
+    "blinded_human_review_receipts",
+    "complete_execution_trajectories",
+    "diagnostic_llm_judgment_receipts",
+    "distribution_detail",
+    "pareto_views",
+    "reviewer_agreement",
+    "source_isolated_receipts",
+    "uncertainty_summary"
+  ],
+  "compatibility_and_degradation": {
+    "comparison_rule": "highest_common_satisfied_profile",
+    "downgrade_rule": "explicit_warning_no_inference",
+    "unknown_optional_diagnostics": "leave_unconsumed_with_warning",
+    "unknown_required_semantics": "reject",
+    "unsupported_version": "reject"
+  },
+  "completeness_only": true,
+  "grants_execution_authority": false,
+  "id": "ffb:observability-profile:sha256:66ffb2246ebfe50d6118803b99359d43844eae4d259161f0ac988496abbecf13",
+  "level": "core",
+  "optional_evidence_classes": [
+    "diagnostic_llm_judgment_receipts"
+  ],
+  "profile_id": "core-1.0.0",
+  "profile_version": "1.0.0",
+  "record_kind": "observability-profile",
+  "report_requirements": {
+    "canonical_json_required": true,
+    "drill_down_required": true,
+    "required_sections": [
+      "scope",
+      "evidence_completeness",
+      "hard_gates",
+      "matched_coverage",
+      "stage_survival",
+      "distributions",
+      "missingness",
+      "drill_down"
+    ]
+  },
+  "required_controls": [
+    "append_only_raw_evidence",
+    "gate_first_eligibility",
+    "matched_pairing_preserved",
+    "no_silent_attrition",
+    "offline_validation_only"
+  ],
+  "required_evidence_classes": [
+    "aggregate_report",
+    "artifact_integrity",
+    "attempt_accounting",
+    "deterministic_analyzer_receipts",
+    "distribution_summary",
+    "drill_down",
+    "event_chain",
+    "evidence_artifact_manifest",
+    "execution_trajectory",
+    "explicit_missingness",
+    "hard_gate_disposition",
+    "immutable_identity",
+    "matched_arm_accounting",
+    "matched_replicate",
+    "metric_receipt",
+    "raw_event",
+    "stage_observation",
+    "stage_survival",
+    "study",
+    "treatment_outcome"
+  ],
+  "schema_version": "1.0.0"
+}

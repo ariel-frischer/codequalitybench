@@ -1,0 +1,68 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/execution-trajectory.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Immutable execution provenance for one attempt, separate from lifecycle meaning.",
+  "properties": {
+    "attempt_id": {
+      "pattern": "^ffb:attempt:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "event_ids": {
+      "items": {
+        "pattern": "^ffb:raw-event:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "id": {
+      "pattern": "^ffb:execution-trajectory:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "record_kind": {
+      "const": "execution-trajectory"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "stream_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "study_id": {
+      "pattern": "^ffb:study:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "terminal_disposition": {
+      "enum": ["completed", "failed", "stopped", "censored", "unknown"],
+      "type": "string"
+    },
+    "treatment_outcome_id": {
+      "pattern": "^ffb:treatment-outcome:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "record_kind",
+    "study_id",
+    "treatment_outcome_id",
+    "attempt_id",
+    "stream_id",
+    "event_ids",
+    "terminal_disposition"
+  ],
+  "title": "Execution trajectory",
+  "type": "object",
+  "x-identity-components": [
+    "schema_version",
+    "record_kind",
+    "attempt_id",
+    "stream_id",
+    "event_ids",
+    "terminal_disposition"
+  ]
+}

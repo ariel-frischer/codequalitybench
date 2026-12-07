@@ -1,0 +1,120 @@
+{
+  "analysis_plan_id": "ffb:analysis-plan:sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "compatibility": {
+    "disposition": "supported",
+    "warnings": []
+  },
+  "distributions": [
+    {
+      "expected_count": 3,
+      "metric_id": "latency_seconds",
+      "observed_count": 2,
+      "population": "eligible matched outcomes",
+      "receipt_ids": [
+        "ffb:metric-receipt:sha256:86542db66f6417596c97f3255067cc46fe6ecc287f14bc0e25bdbb8fa942bdab"
+      ],
+      "units": "seconds",
+      "values": [
+        "0",
+        "20"
+      ]
+    }
+  ],
+  "drill_down": [
+    {
+      "claim_id": "ffb:aggregate-claim:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source_ids": [
+        "ffb:metric-receipt:sha256:86542db66f6417596c97f3255067cc46fe6ecc287f14bc0e25bdbb8fa942bdab"
+      ]
+    }
+  ],
+  "evidence_completeness": {
+    "missing": 1,
+    "present": 7,
+    "required": 8
+  },
+  "hard_gates": {
+    "eligible": 2,
+    "expected": 4,
+    "ineligible": 2,
+    "receipt_ids": [
+      "ffb:metric-receipt:sha256:86542db66f6417596c97f3255067cc46fe6ecc287f14bc0e25bdbb8fa942bdab"
+    ]
+  },
+  "id": "ffb:aggregate-report:sha256:c79f8092669100d45f5df4410d3d2a9dd1432bd86b4d53e4549b1bc98777b1d5",
+  "matched_population": {
+    "expected": 4,
+    "observed": 3,
+    "receipt_ids": [
+      "ffb:metric-receipt:sha256:86542db66f6417596c97f3255067cc46fe6ecc287f14bc0e25bdbb8fa942bdab"
+    ]
+  },
+  "missingness": {
+    "censored": 1,
+    "receipt_ids": [
+      "ffb:metric-receipt:sha256:86542db66f6417596c97f3255067cc46fe6ecc287f14bc0e25bdbb8fa942bdab"
+    ],
+    "structurally_missing": 1
+  },
+  "pareto_views": [
+    {
+      "axis_ids": [
+        "survival",
+        "latency"
+      ],
+      "dominance": [],
+      "population": "matched replicates",
+      "receipt_ids": [
+        "ffb:metric-receipt:sha256:86542db66f6417596c97f3255067cc46fe6ecc287f14bc0e25bdbb8fa942bdab"
+      ]
+    }
+  ],
+  "profile": {
+    "level": "core",
+    "version": "1.0.0"
+  },
+  "record_kind": "aggregate-report",
+  "reviewer_agreement": [],
+  "schema_version": "1.0.0",
+  "scope": {
+    "expected_arms": 4,
+    "expected_replicates": 2
+  },
+  "stage_survival": [
+    {
+      "entered": 4,
+      "receipt_ids": [
+        "ffb:metric-receipt:sha256:86542db66f6417596c97f3255067cc46fe6ecc287f14bc0e25bdbb8fa942bdab"
+      ],
+      "stage_order": 0,
+      "survived": 3
+    },
+    {
+      "entered": 2,
+      "receipt_ids": [
+        "ffb:metric-receipt:sha256:86542db66f6417596c97f3255067cc46fe6ecc287f14bc0e25bdbb8fa942bdab"
+      ],
+      "stage_order": 1,
+      "survived": 1
+    }
+  ],
+  "study_id": "ffb:study:sha256:c76295e44af251edfc471e05872c18b2bb1776722ce2c89f9c35d0f15fa2f0af",
+  "uncertainty": [
+    {
+      "assumptions": [
+        "predeclared matched pairs",
+        "partial pairs retained diagnostically"
+      ],
+      "effective_sample_size": 2,
+      "interval": [
+        "-5",
+        "-5"
+      ],
+      "method": "paired_mean_difference_normal_95",
+      "metric_id": "latency_difference",
+      "receipt_ids": [
+        "ffb:metric-receipt:sha256:86542db66f6417596c97f3255067cc46fe6ecc287f14bc0e25bdbb8fa942bdab"
+      ]
+    }
+  ]
+}

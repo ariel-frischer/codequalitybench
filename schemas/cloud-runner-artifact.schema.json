@@ -1,0 +1,824 @@
+{
+  "$defs": {
+    "artifact": {
+      "additionalProperties": false,
+      "properties": {
+        "cell_id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^ffb:cloud-runner-terminal-artifact:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "outcome_id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "policy_provenance": {
+          "$ref": "#/$defs/policyProvenance"
+        },
+        "record_kind": {
+          "const": "cloud-runner-terminal-artifact"
+        },
+        "redaction_attestation": {
+          "$ref": "#/$defs/redactionAttestation"
+        },
+        "runtime_provenance": {
+          "$ref": "#/$defs/runtimeProvenance"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "terminal_disposition": {
+          "enum": [
+            "success",
+            "denied",
+            "failed",
+            "early-stop",
+            "cleanup-failure",
+            "orphan-detected",
+            "reaper-action",
+            "missing-evidence"
+          ]
+        },
+        "terminal_evidence": {
+          "$ref": "#/$defs/terminalEvidence"
+        }
+      },
+      "required": [
+        "id",
+        "schema_version",
+        "record_kind",
+        "cell_id",
+        "outcome_id",
+        "terminal_disposition",
+        "policy_provenance",
+        "runtime_provenance",
+        "terminal_evidence",
+        "redaction_attestation"
+      ],
+      "type": "object"
+    },
+    "policyProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "admission_id": {
+          "anyOf": [
+            {
+              "pattern": "^ffb:cloud-runner-admission:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approval_id": {
+          "anyOf": [
+            {
+              "pattern": "^ffb:cloud-runner-user-approval:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cloud_runner_policy_id": {
+          "pattern": "^ffb:cloud-runner-policy:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cloud_runner_policy_id",
+        "admission_id",
+        "approval_id"
+      ],
+      "type": "object"
+    },
+    "redactionAttestation": {
+      "additionalProperties": false,
+      "properties": {
+        "authorization_data_present": {
+          "const": false
+        },
+        "credential_fields_present": {
+          "const": false
+        },
+        "normalized_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "representation": {
+          "const": "canonical-redacted-json-v1"
+        },
+        "sandbox_secrets_present": {
+          "const": false
+        },
+        "scan_passed": {
+          "const": true
+        },
+        "sensitive_headers_present": {
+          "const": false
+        }
+      },
+      "required": [
+        "representation",
+        "credential_fields_present",
+        "authorization_data_present",
+        "sensitive_headers_present",
+        "sandbox_secrets_present",
+        "scan_passed",
+        "normalized_digest"
+      ],
+      "type": "object"
+    },
+    "runtimeProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_number": {
+          "const": 1
+        },
+        "controller_id": {
+          "pattern": "^ffb:harbor-controller-proposal:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "environment_id": {
+          "pattern": "^ffb:ec2-base-environment:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "ledger_binding_id": {
+          "pattern": "^ffb:aggregate-budget-ledger-binding:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "controller_id",
+        "environment_id",
+        "ledger_binding_id",
+        "attempt_number"
+      ],
+      "type": "object"
+    },
+    "terminalEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "budget_state": {
+          "enum": [
+            "not-reserved",
+            "reserved",
+            "committed",
+            "exhausted",
+            "unavailable-with-cause"
+          ]
+        },
+        "cleanup_receipt_id": {
+          "oneOf": [
+            {
+              "pattern": "^ffb:cleanup-receipt:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cleanup_state": {
+          "enum": [
+            "not-started-no-cloud-resource-created",
+            "termination-confirmed",
+            "cleanup-failed",
+            "cleanup-evidence-missing",
+            "orphan-detected",
+            "reaper-action-recorded"
+          ]
+        },
+        "evidence_manifest_id": {
+          "oneOf": [
+            {
+              "pattern": "^ffb:evidence-manifest:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mandatory_evidence_complete": {
+          "type": "boolean"
+        },
+        "resource_absence": {
+          "additionalProperties": false,
+          "properties": {
+            "eni": {
+              "enum": [
+                "absent-confirmed",
+                "unavailable-with-cause"
+              ]
+            },
+            "instance": {
+              "enum": [
+                "absent-confirmed",
+                "unavailable-with-cause"
+              ]
+            },
+            "other_billable_resource": {
+              "enum": [
+                "absent-confirmed",
+                "unavailable-with-cause"
+              ]
+            },
+            "public_ip": {
+              "enum": [
+                "absent-confirmed",
+                "unavailable-with-cause"
+              ]
+            },
+            "snapshot": {
+              "enum": [
+                "absent-confirmed",
+                "unavailable-with-cause"
+              ]
+            },
+            "volume": {
+              "enum": [
+                "absent-confirmed",
+                "unavailable-with-cause"
+              ]
+            }
+          },
+          "required": [
+            "instance",
+            "volume",
+            "eni",
+            "public_ip",
+            "snapshot",
+            "other_billable_resource"
+          ],
+          "type": "object"
+        },
+        "result_state": {
+          "enum": [
+            "success",
+            "failed",
+            "denied",
+            "early-stop",
+            "missing-evidence",
+            "unavailable-with-cause"
+          ]
+        },
+        "stop_reason": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "stop_reason",
+        "budget_state",
+        "cleanup_state",
+        "result_state",
+        "mandatory_evidence_complete",
+        "evidence_manifest_id",
+        "cleanup_receipt_id",
+        "resource_absence"
+      ],
+      "type": "object"
+    },
+    "missingEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record_kind": {
+          "const": "missing-evidence"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^ffb:missing-evidence:sha256:[0-9a-f]{64}$"
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "not-produced",
+            "not-applicable",
+            "unavailable-with-cause",
+            "redacted"
+          ]
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "record_kind",
+        "reason",
+        "detail"
+      ]
+    },
+    "stopReason": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "denied",
+            "failed",
+            "early-stop",
+            "lease-expired",
+            "cleanup-failure",
+            "orphan-detected",
+            "reaper-action",
+            "missing-evidence"
+          ]
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "code",
+        "detail"
+      ]
+    },
+    "lifecycleState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "created",
+            "admitted",
+            "running",
+            "stopping",
+            "terminated",
+            "reaped",
+            "failed",
+            "denied",
+            "early-stop"
+          ]
+        },
+        "observed_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "state",
+        "observed_at",
+        "sequence"
+      ]
+    },
+    "coordinatorLifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ffb:coordinator-lifecycle:sha256:[0-9a-f]{64}$"
+        },
+        "record_kind": {
+          "const": "coordinator-lifecycle"
+        },
+        "attempts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "attempt_number": {
+                "const": 1
+              },
+              "started_at": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ended_at": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "attempt_number",
+              "started_at",
+              "ended_at"
+            ]
+          }
+        },
+        "state_history": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "state": {
+                "type": "string",
+                "enum": [
+                  "created",
+                  "admitted",
+                  "running",
+                  "stopping",
+                  "terminated",
+                  "reaped",
+                  "failed",
+                  "denied",
+                  "early-stop"
+                ]
+              },
+              "observed_at": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sequence": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "state",
+              "observed_at",
+              "sequence"
+            ]
+          }
+        },
+        "lease": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "issued_at": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expires_at": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "issued_at",
+            "expires_at"
+          ]
+        },
+        "stop_reason": {
+          "$ref": "#/$defs/stopReason"
+        }
+      },
+      "required": [
+        "id",
+        "record_kind",
+        "attempts",
+        "state_history",
+        "lease",
+        "stop_reason"
+      ]
+    },
+    "ownershipSelector": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "coordinator_id": {
+          "type": "string",
+          "pattern": "^ffb:coordinator-lifecycle:sha256:[0-9a-f]{64}$"
+        },
+        "selector_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "coordinator_id",
+        "selector_digest"
+      ]
+    },
+    "reaperLifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ffb:reaper-lifecycle:sha256:[0-9a-f]{64}$"
+        },
+        "record_kind": {
+          "const": "reaper-lifecycle"
+        },
+        "ownership_selector": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "coordinator_id": {
+              "type": "string",
+              "pattern": "^ffb:coordinator-lifecycle:sha256:[0-9a-f]{64}$"
+            },
+            "selector_digest": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "coordinator_id",
+            "selector_digest"
+          ]
+        },
+        "receipts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "receipt_id": {
+                "type": "string",
+                "pattern": "^ffb:resource-absence-receipt:sha256:[0-9a-f]{64}$"
+              },
+              "idempotency_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "recorded_at": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "receipt_id",
+              "idempotency_key",
+              "recorded_at"
+            ]
+          }
+        }
+      },
+      "required": [
+        "id",
+        "record_kind",
+        "ownership_selector",
+        "receipts"
+      ]
+    },
+    "resourceAbsenceReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ffb:resource-absence-receipt:sha256:[0-9a-f]{64}$"
+        },
+        "record_kind": {
+          "const": "resource-absence-receipt"
+        },
+        "ownership_selector": {
+          "$ref": "#/$defs/ownershipSelector"
+        },
+        "absence_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "instance": {
+              "const": 0
+            },
+            "volume": {
+              "const": 0
+            },
+            "network_interface": {
+              "const": 0
+            },
+            "public_address": {
+              "const": 0
+            },
+            "snapshot": {
+              "const": 0
+            },
+            "other_declared": {
+              "const": 0
+            }
+          },
+          "required": [
+            "instance",
+            "volume",
+            "network_interface",
+            "public_address",
+            "snapshot",
+            "other_declared"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "record_kind",
+        "ownership_selector",
+        "absence_counts"
+      ]
+    },
+    "terminalEvidenceManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ffb:terminal-evidence-manifest:sha256:[0-9a-f]{64}$"
+        },
+        "record_kind": {
+          "const": "terminal-evidence-manifest"
+        },
+        "operational_state": {
+          "type": "string",
+          "enum": [
+            "success",
+            "denied",
+            "failed",
+            "early-stop",
+            "cleanup-failure",
+            "orphan-detected",
+            "reaper-action",
+            "missing-evidence"
+          ]
+        },
+        "evidence_completeness": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "incomplete"
+          ]
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "git_evidence": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/missingEvidence"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+                }
+              ]
+            },
+            "trajectory_evidence": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/missingEvidence"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+                }
+              ]
+            },
+            "verifier_evidence": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/missingEvidence"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+                }
+              ]
+            },
+            "usage_evidence": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/missingEvidence"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+                }
+              ]
+            },
+            "model_cost_evidence": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/missingEvidence"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+                }
+              ]
+            },
+            "infrastructure_cost_evidence": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/missingEvidence"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+                }
+              ]
+            },
+            "termination_evidence": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/missingEvidence"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+                }
+              ]
+            },
+            "cleanup_evidence": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/missingEvidence"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+                }
+              ]
+            },
+            "reaper_evidence": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/missingEvidence"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+                }
+              ]
+            },
+            "resource_absence_evidence": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/missingEvidence"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+                }
+              ]
+            }
+          },
+          "required": [
+            "git_evidence",
+            "trajectory_evidence",
+            "verifier_evidence",
+            "usage_evidence",
+            "model_cost_evidence",
+            "infrastructure_cost_evidence",
+            "termination_evidence",
+            "cleanup_evidence",
+            "reaper_evidence",
+            "resource_absence_evidence"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "record_kind",
+        "operational_state",
+        "evidence_completeness",
+        "evidence"
+      ]
+    }
+  },
+  "$id": "https://factoryflowbench.local/schemas/cloud-runner-artifact.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One closed immutable redacted terminal record per expected cell, including denial, failure, cleanup, and missingness.",
+  "title": "Cloud Runner Redacted Terminal Artifact",
+  "x-local-references-only": true,
+  "x-contract-version": "2.0.0",
+  "x-top-level-refs": {
+    "coordinatorLifecycle": "#/$defs/coordinatorLifecycle",
+    "reaperLifecycle": "#/$defs/reaperLifecycle",
+    "resourceAbsenceReceipt": "#/$defs/resourceAbsenceReceipt",
+    "terminalEvidenceManifest": "#/$defs/terminalEvidenceManifest",
+    "missingEvidence": "#/$defs/missingEvidence"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/artifact"
+    },
+    {
+      "$ref": "#/$defs/coordinatorLifecycle"
+    },
+    {
+      "$ref": "#/$defs/reaperLifecycle"
+    },
+    {
+      "$ref": "#/$defs/resourceAbsenceReceipt"
+    },
+    {
+      "$ref": "#/$defs/terminalEvidenceManifest"
+    },
+    {
+      "$ref": "#/$defs/missingEvidence"
+    }
+  ]
+}

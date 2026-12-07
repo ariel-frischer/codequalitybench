@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://factoryflowbench.org/schemas/repository-task-package.schema.json",
+  "title": "Experimental repository task package v1",
+  "description": "Checkout-only authoring and operator package, not accepted canonical corpus membership. Python adapter fields do not redefine canonical task or lifecycle schemas.",
+  "type": "object",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "task_id": {"const": "repo-medium-002-websockets-byte-budget-lifecycle-v1"}
+        },
+        "required": ["task_id"]
+      },
+      "then": {
+        "required": ["source_binding"],
+        "properties": {
+          "file_digests": {
+            "required": ["source-snapshot.tar.gz", "source-transform.json"]
+          }
+        }
+      },
+      "else": {
+        "not": {"required": ["source_binding"]}
+      }
+    }
+  ],
+  "additionalProperties": false,
+  "required": ["schema_version", "task_id", "name", "difficulty", "difficulty_basis", "language", "stage", "status", "python_path", "regression_tests", "upstream", "file_digests"],
+  "properties": {
+    "schema_version": {"const": "repository-task-v1"},
+    "task_id": {"type": "string", "pattern": "^repo-(simple|medium|hard)-[0-9]{3}-[a-z0-9-]+$"},
+    "name": {"type": "string", "minLength": 1},
+    "difficulty": {"enum": ["simple", "medium", "hard"]},
+    "difficulty_basis": {"const": "design-uncalibrated"},
+    "language": {"const": "python"},
+    "stage": {"const": "initial"},
+    "status": {"const": "experimental"},
+    "python_path": {"const": "."},
+    "regression_tests": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "upstream": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repository", "commit", "stars", "stars_observed_at", "metadata_url", "archive_url", "archive_prefix", "license", "license_path"],
+      "properties": {
+        "repository": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "stars": {"type": "integer", "minimum": 500},
+        "stars_observed_at": {"type": "string", "format": "date"},
+        "metadata_url": {"type": "string", "pattern": "^https://api\\.github\\.com/repos/"},
+        "archive_url": {"type": "string", "pattern": "^https://codeload\\.github\\.com/.+/tar\\.gz/[0-9a-f]{40}$"},
+        "archive_prefix": {"type": "string", "minLength": 1},
+        "license": {"enum": ["MIT", "BSD-3-Clause"]},
+        "license_path": {"type": "string", "minLength": 1}
+      }
+    },
+    "source_binding": {"$ref": "#/$defs/source_binding"},
+    "file_digests": {
+      "type": "object",
+      "required": ["upstream.tar.gz", "LICENSE.upstream", "TASK.md", "reference/solution.patch", "reference/alternative.patch", "verifier/test_task.py"],
+      "additionalProperties": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+    }
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "source_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "corpus_accepted",
+        "core_ready",
+        "derived_disposition",
+        "derived_snapshot",
+        "evaluation_eligible",
+        "execution_eligible",
+        "license",
+        "mode",
+        "non_executable",
+        "raw_archive",
+        "raw_disposition",
+        "raw_snapshot_id",
+        "receipt",
+        "source",
+        "source_executed"
+      ],
+      "properties": {
+        "corpus_accepted": {"const": false},
+        "core_ready": {"const": false},
+        "derived_disposition": {
+          "const": "complete-derived-regular-file-authoring-only"
+        },
+        "derived_snapshot": {"$ref": "#/$defs/derived_snapshot"},
+        "evaluation_eligible": {"const": false},
+        "execution_eligible": {"const": false},
+        "license": {"$ref": "#/$defs/license_binding"},
+        "mode": {"const": "complete-derived-regular-file"},
+        "non_executable": {"const": true},
+        "raw_archive": {"$ref": "#/$defs/archive_binding"},
+        "raw_disposition": {"const": "source-retained-not-admitted"},
+        "raw_snapshot_id": {
+          "type": "string",
+          "pattern": "^ffb:repository-snapshot:sha256:[0-9a-f]{64}$"
+        },
+        "receipt": {"$ref": "#/$defs/receipt_binding"},
+        "source": {"$ref": "#/$defs/source_binding_identity"},
+        "source_executed": {"const": false}
+      }
+    },
+    "source_binding_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "archive_prefix",
+        "commit",
+        "license",
+        "license_path",
+        "repository"
+      ],
+      "properties": {
+        "archive_prefix": {
+          "const": "websockets-ad8d970e7678f0c1d676f988d9e0072c7f3626a5"
+        },
+        "commit": {"const": "ad8d970e7678f0c1d676f988d9e0072c7f3626a5"},
+        "license": {"const": "BSD-3-Clause"},
+        "license_path": {"const": "LICENSE"},
+        "repository": {"const": "python-websockets/websockets"}
+      }
+    },
+    "archive_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bytes", "digest", "package_path"],
+      "properties": {
+        "bytes": {"type": "integer", "minimum": 0},
+        "digest": {"$ref": "#/$defs/digest"},
+        "package_path": {"const": "upstream.tar.gz"}
+      }
+    },
+    "derived_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bytes",
+        "digest",
+        "member_count",
+        "package_path",
+        "regular_bytes",
+        "regular_file_count",
+        "snapshot_id"
+      ],
+      "properties": {
+        "bytes": {"type": "integer", "minimum": 0},
+        "digest": {
+          "const": "sha256:b3a84613fba5263b76a57f9e88cbeabe09cdf9b059558c0dd593ba857bac359e"
+        },
+        "member_count": {"const": 425},
+        "package_path": {"const": "source-snapshot.tar.gz"},
+        "regular_bytes": {"const": 2523973},
+        "regular_file_count": {"const": 359},
+        "snapshot_id": {
+          "type": "string",
+          "pattern": "^ffb:repository-snapshot:sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "receipt_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "complete",
+        "digest",
+        "link_count",
+        "package_path",
+        "projection",
+        "schema_version",
+        "transform_version",
+        "unique_target_count"
+      ],
+      "properties": {
+        "complete": {"const": true},
+        "digest": {"$ref": "#/$defs/digest"},
+        "link_count": {"const": 16},
+        "package_path": {"const": "source-transform.json"},
+        "projection": {"const": "complete-regular-file"},
+        "schema_version": {"const": "source-transform-v1"},
+        "transform_version": {"const": "source-projection-v1"},
+        "unique_target_count": {"const": 6}
+      }
+    },
+    "license_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bytes",
+        "derived_member_path",
+        "digest",
+        "disposition",
+        "package_path",
+        "raw_member_path"
+      ],
+      "properties": {
+        "bytes": {"const": 1514},
+        "derived_member_path": {"const": "LICENSE"},
+        "digest": {
+          "const": "sha256:3d6a0c050d8bec52fabad502e45fb25bd02bcadbd70dea34d447b6a0ff4e6da8"
+        },
+        "disposition": {"const": "BSD-3-Clause"},
+        "package_path": {"const": "LICENSE.upstream"},
+        "raw_member_path": {"const": "LICENSE"}
+      }
+    }
+  }
+}

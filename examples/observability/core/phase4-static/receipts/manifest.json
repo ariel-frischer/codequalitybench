@@ -1,0 +1,67 @@
+{
+  "canonicalization": "sorted-key compact UTF-8 JSON with receipt id retained",
+  "cases": [
+    {
+      "case": "eligible-mean",
+      "expected_receipt": "expected/eligible-mean.json",
+      "request": "requests/eligible-mean.json"
+    },
+    {
+      "case": "observed-zero",
+      "expected_receipt": "expected/observed-zero.json",
+      "request": "requests/observed-zero.json"
+    },
+    {
+      "case": "ineligible-correctness",
+      "expected_receipt": "expected/ineligible-correctness.json",
+      "request": "requests/ineligible-correctness.json"
+    },
+    {
+      "case": "ineligible-safety",
+      "expected_receipt": "expected/ineligible-safety.json",
+      "request": "requests/ineligible-safety.json"
+    },
+    {
+      "case": "ineligible-both",
+      "expected_receipt": "expected/ineligible-both.json",
+      "request": "requests/ineligible-both.json"
+    },
+    {
+      "case": "missing-not_collected",
+      "expected_receipt": "expected/missing-not_collected.json",
+      "request": "requests/missing-not_collected.json"
+    },
+    {
+      "case": "missing-unavailable",
+      "expected_receipt": "expected/missing-unavailable.json",
+      "request": "requests/missing-unavailable.json"
+    },
+    {
+      "case": "missing-not_applicable",
+      "expected_receipt": "expected/missing-not_applicable.json",
+      "request": "requests/missing-not_applicable.json"
+    },
+    {
+      "case": "missing-invalid",
+      "expected_receipt": "expected/missing-invalid.json",
+      "request": "requests/missing-invalid.json"
+    },
+    {
+      "case": "missing-redacted",
+      "expected_receipt": "expected/missing-redacted.json",
+      "request": "requests/missing-redacted.json"
+    },
+    {
+      "case": "missing-censored",
+      "expected_receipt": "expected/missing-censored.json",
+      "request": "requests/missing-censored.json"
+    },
+    {
+      "case": "missing-structurally_missing",
+      "expected_receipt": "expected/missing-structurally_missing.json",
+      "request": "requests/missing-structurally_missing.json"
+    }
+  ],
+  "record_kind": "metric-receipt-fixture-manifest",
+  "schema_version": "1.0.0"
+}

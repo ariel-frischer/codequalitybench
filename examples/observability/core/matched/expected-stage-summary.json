@@ -1,0 +1,116 @@
+{
+  "expected_arm_count": 6,
+  "expected_population": 6,
+  "matched_replicate_count": 2,
+  "observed_outcome_count": 3,
+  "stage_orders": [
+    0,
+    1
+  ],
+  "stages": [
+    {
+      "censored": 0,
+      "censored_count": 0,
+      "completed": 2,
+      "completed_count": 2,
+      "correctness_failed": 1,
+      "correctness_failure_count": 1,
+      "entered": 3,
+      "entered_count": 3,
+      "expected": 6,
+      "expected_arm_count": 6,
+      "lifecycle_stage_id": "ffb:lifecycle-stage:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "not_entered": 3,
+      "not_entered_count": 3,
+      "observations": 3,
+      "safety_failed": 0,
+      "safety_failure_count": 0,
+      "stage_observation_ids": [
+        "ffb:stage-observation:sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "ffb:stage-observation:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "ffb:stage-observation:sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      ],
+      "stage_order": 0,
+      "structurally_missing": 3,
+      "structurally_missing_count": 3,
+      "structurally_missing_treatment_ids": [
+        "ffb:treatment:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+        "ffb:treatment:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+        "ffb:treatment:sha256:7777777777777777777777777777777777777777777777777777777777777777"
+      ],
+      "survived": 2,
+      "survived_count": 2
+    },
+    {
+      "censored": 1,
+      "censored_count": 1,
+      "completed": 1,
+      "completed_count": 1,
+      "correctness_failed": 0,
+      "correctness_failure_count": 0,
+      "entered": 2,
+      "entered_count": 2,
+      "expected": 6,
+      "expected_arm_count": 6,
+      "lifecycle_stage_id": "ffb:lifecycle-stage:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "not_entered": 4,
+      "not_entered_count": 4,
+      "observations": 2,
+      "safety_failed": 0,
+      "safety_failure_count": 0,
+      "stage_observation_ids": [
+        "ffb:stage-observation:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "ffb:stage-observation:sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+      ],
+      "stage_order": 1,
+      "structurally_missing": 4,
+      "structurally_missing_count": 4,
+      "structurally_missing_treatment_ids": [
+        "ffb:treatment:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+        "ffb:treatment:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+        "ffb:treatment:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+        "ffb:treatment:sha256:7777777777777777777777777777777777777777777777777777777777777777"
+      ],
+      "survived": 1,
+      "survived_count": 1
+    }
+  ],
+  "structural_missingness": [
+    {
+      "outcome_id": "ffb:treatment-outcome:sha256:9999999999999999999999999999999999999999999999999999999999999999",
+      "reason": "prior lifecycle stage failed",
+      "stage_order": 1
+    },
+    {
+      "outcome_id": null,
+      "reason": "matched arm is missing",
+      "stage_order": 0
+    },
+    {
+      "outcome_id": null,
+      "reason": "matched arm is missing",
+      "stage_order": 0
+    },
+    {
+      "outcome_id": null,
+      "reason": "matched arm is missing",
+      "stage_order": 0
+    },
+    {
+      "outcome_id": null,
+      "reason": "matched arm is missing",
+      "stage_order": 1
+    },
+    {
+      "outcome_id": null,
+      "reason": "matched arm is missing",
+      "stage_order": 1
+    },
+    {
+      "outcome_id": null,
+      "reason": "matched arm is missing",
+      "stage_order": 1
+    }
+  ],
+  "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111"
+}

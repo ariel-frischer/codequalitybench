@@ -1,0 +1,306 @@
+{
+  "$defs": {
+    "artifact_category": {
+      "enum": [
+        "git",
+        "trajectory",
+        "verifier",
+        "budget",
+        "coverage",
+        "binary",
+        "media",
+        "log",
+        "archive",
+        "other"
+      ],
+      "type": "string"
+    },
+    "availability_state": {
+      "enum": [
+        "available",
+        "descriptor_only",
+        "partial",
+        "unavailable",
+        "expired",
+        "corrupted",
+        "unknown_with_cause"
+      ],
+      "type": "string"
+    },
+    "canonical_identity": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "cleanup_disposition": {
+      "enum": [
+        "deleted",
+        "deferred",
+        "policy_retained",
+        "unavailable_target",
+        "cleanup_failed",
+        "pending_confirmation"
+      ],
+      "type": "string"
+    },
+    "compression": {
+      "enum": [
+        "none",
+        "gzip",
+        "zstd",
+        "zip"
+      ],
+      "type": "string"
+    },
+    "evidence_state": {
+      "enum": [
+        "complete",
+        "partial",
+        "rejected",
+        "missing",
+        "unavailable",
+        "invalid",
+        "cleanup_pending"
+      ],
+      "type": "string"
+    },
+    "git_object_id": {
+      "pattern": "^[0-9a-f]{40}$",
+      "type": "string"
+    },
+    "limit_accounting": {
+      "additionalProperties": false,
+      "properties": {
+        "category_bytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "category_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cell_bytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cell_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "file_bytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "file_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "study_bytes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "study_count": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file_bytes",
+        "category_bytes",
+        "cell_bytes",
+        "study_bytes",
+        "file_count",
+        "category_count",
+        "cell_count",
+        "study_count"
+      ],
+      "type": "object"
+    },
+    "logical_path": {
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.git(?:/|$))(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[^\\u0000]+$",
+      "type": "string"
+    },
+    "media_type": {
+      "pattern": "^[A-Za-z0-9!#$&^_.+-]+/[A-Za-z0-9!#$&^_.+-]+(?:[ ]*;[ ]*[A-Za-z0-9!#$&^_.+-]+=[^;\\x00-\\x1f\\x7f]+)*$",
+      "type": "string"
+    },
+    "missing_evidence_kind": {
+      "enum": [
+        "not_produced",
+        "not_applicable",
+        "rejected",
+        "oversized",
+        "policy_disallowed",
+        "redacted_away",
+        "partial",
+        "upload_failed",
+        "unavailable",
+        "expired",
+        "corrupted",
+        "tampered",
+        "cleanup_failed",
+        "unknown_with_cause"
+      ],
+      "type": "string"
+    },
+    "obligation_kind": {
+      "enum": [
+        "git",
+        "trajectory",
+        "verifier",
+        "budget",
+        "retention",
+        "redaction",
+        "cleanup",
+        "artifact",
+        "policy"
+      ],
+      "type": "string"
+    },
+    "operational_status": {
+      "enum": [
+        "pending",
+        "running",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "type": "string"
+    },
+    "provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "producer_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "producer_kind": {
+          "enum": [
+            "capture",
+            "validation",
+            "adaptation",
+            "reconstruction",
+            "regrade"
+          ],
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "producer_kind",
+        "producer_id"
+      ],
+      "type": "object"
+    },
+    "redaction_disposition": {
+      "enum": [
+        "not_required",
+        "accepted",
+        "rejected",
+        "partial"
+      ],
+      "type": "string"
+    },
+    "resolution_reference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+        },
+        "resolution_kind": {
+          "enum": [
+            "artifact-descriptor",
+            "retention-receipt",
+            "redaction-receipt",
+            "cleanup-receipt",
+            "git-evidence-bundle",
+            "missing-evidence"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "resolution_kind",
+        "record_id"
+      ],
+      "type": "object"
+    },
+    "retention_class": {
+      "enum": [
+        "ephemeral",
+        "standard",
+        "extended",
+        "policy_retained"
+      ],
+      "type": "string"
+    },
+    "scoring_eligibility": {
+      "enum": [
+        "eligible",
+        "ineligible",
+        "undetermined"
+      ],
+      "type": "string"
+    },
+    "semantic_version": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string"
+    },
+    "sha256_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "typed_not_applicable": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "not_applicable",
+          "type": "string"
+        },
+        "reason_code": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "reason_code"
+      ],
+      "type": "object"
+    },
+    "upload_state": {
+      "enum": [
+        "descriptor_only",
+        "complete_verified",
+        "partial_verified",
+        "failed"
+      ],
+      "type": "string"
+    },
+    "verifier_status": {
+      "enum": [
+        "not_run",
+        "passed",
+        "failed",
+        "error"
+      ],
+      "type": "string"
+    }
+  },
+  "$id": "https://factoryflowbench.local/schemas/evidence-common.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Closed language-neutral definitions for immutable first-party evidence contracts.",
+  "title": "FactoryFlowBench Evidence Common Definitions"
+}

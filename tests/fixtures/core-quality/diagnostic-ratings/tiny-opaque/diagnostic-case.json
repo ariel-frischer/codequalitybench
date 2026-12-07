@@ -1,0 +1,11 @@
+{
+  "case_id": "tiny-opaque",
+  "credential_free": true,
+  "execution_allowed": false,
+  "expected": {
+    "locality": "tiny-opaque"
+  },
+  "record_kind": "synthetic-trusted-diagnostic-case",
+  "schema_version": "1.0.0",
+  "source": "invented-local-retained-artifact"
+}

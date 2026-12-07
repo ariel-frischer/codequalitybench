@@ -1,0 +1,19 @@
+{
+  "artifact_files": [
+    "evidence/output.json"
+  ],
+  "expected_status": "valid",
+  "fixture_version": "1.0.0",
+  "profile": "smoke",
+  "record_files": [
+    "records/attempt.json",
+    "records/evidence-artifact-manifest.json",
+    "records/execution-trajectory.json",
+    "records/matched-replicate.json",
+    "records/raw-event.json",
+    "records/stage-observation.json",
+    "records/study-evidence.json",
+    "records/treatment-outcome.json"
+  ],
+  "validation_api": "validate_evidence_graph"
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "2.0.0",
+  "analysis_plan_id": "ffb:analysis-plan:sha256:56ef153352f812cd88f2af9367da3a78307a58ce6783a2dc335c0700b0f94a2d",
+  "study_kind": "model_comparison",
+  "treatment_kind": "model",
+  "treatment_id": "ffb:treatment-profile:sha256:1d0bfc5d3d923af8458e83d18232d6a3ec841bf8ceeac2acbe1675b716403a64",
+  "task_lifecycle_id": "ffb:task-lifecycle:sha256:b8eff044a49b535a7c5c2817314c99ad85ba4408c54b5655227432dfa681c492",
+  "replicate_id": "replicate-0001",
+  "run_id": "ffb:comparison-run:sha256:34663cca6c2d542c2bf0e875c6518b5f5b2a06dde0867fa56d52fa4391408f3d",
+  "technical_seed": 0,
+  "treatment_outcome_id": "ffb:treatment-outcome:sha256:805e08038f56dcc4d5fdb343d3801fe79bee62ec43a301c07af7c5ae2e7af641",
+  "task_kind": "benchmark_task",
+  "controls": {
+    "task_lifecycle_id": "ffb:task-lifecycle:sha256:b8eff044a49b535a7c5c2817314c99ad85ba4408c54b5655227432dfa681c492",
+    "repository_snapshot": "ffb:repository-snapshot:sha256:165d6070db472a1753f3cd14218424784ca0f77a4ea24fdf9329f72e3056decf",
+    "environment": {
+      "platform": "offline-linux-x86_64",
+      "network": "disabled-during-preparation"
+    },
+    "tools": [
+      "direct_single_agent",
+      "single_session",
+      "mini-swe-agent-v2"
+    ],
+    "permissions": [
+      "outcome-private",
+      "credentials-absent",
+      "sealed-verifier"
+    ],
+    "budgets": {
+      "attempts": 1,
+      "provider_requests": 30,
+      "total_reported_tokens": 500000,
+      "output_plus_reasoning_tokens": 150000,
+      "wall_time_seconds": 3600
+    },
+    "outer_workflow": {
+      "id": "direct_single_agent",
+      "context_strategy": "single_session"
+    },
+    "inner_harness": "mini-swe-agent-v2"
+  },
+  "execution_status": "future_only",
+  "id": "ffb:experiment:sha256:55ce7109c00a2f6f005b8f94280bdb77df3b58b8f8ebbefa5c9bc97b9b038878"
+}

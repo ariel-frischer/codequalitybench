@@ -1,0 +1,5 @@
+{
+  "expected_check": "CHECK-EVENT-CHAIN",
+  "expected_status": "invalid",
+  "fixture_version": "1.0.0"
+}

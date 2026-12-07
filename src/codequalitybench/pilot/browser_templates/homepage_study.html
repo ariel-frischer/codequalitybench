@@ -1,0 +1,280 @@
+{% extends "homepage_base.html" %}
+{% from "study_figures.html" import figure, strip %}
+{% from "study_macros.html" import found_body, evidence_tables, limits_list, mark, study_icon %}
+{% set page_title = "What helps agents write better code?" %}
+{% block content %}
+<main id="main">
+  <section class="hero" aria-labelledby="home-heading">
+    <div class="container">
+      <div class="top-grid">
+        <div class="top-text">
+          <h1 id="home-heading">What helps agents write better code?</h1>
+          <div class="top-line">
+            <p class="lead">Passing tests says the code works today.</p>
+            <a class="btn btn--primary" href="#found">What we found</a>
+          </div>
+          <p class="hero-notice" role="note">This is an experimental benchmark. We are looking for funding to better understand code-quality metrics, reviewer judgements, agents and models. <a href="#pilots">See the pilots we want to run next.</a></p>
+        </div>
+        <dl class="glance{% if study.scoreboard %} glance--scores{% endif %}" aria-label="At a glance">
+          {% if study.scoreboard %}
+          <div class="glance-lead">
+            <dt>{{ study.scoreboard.label }}</dt>
+            <dd>
+              <table class="scores">
+                <thead>
+                  <tr><th scope="col">Setup</th>{% for column in study.scoreboard.columns %}<th scope="col">{{ column }}</th>{% endfor %}</tr>
+                </thead>
+                <tbody>
+                  {% for row in study.scoreboard.rows %}
+                  <tr>
+                    <th scope="row">
+                      {% if row.detail %}
+                      <button type="button" class="scores-name" aria-describedby="scores-card-{{ loop.index }}">{{ row.name }}</button>
+                      {% else %}
+                      <span class="scores-name">{{ row.name }}</span>
+                      {% endif %}
+                      <span class="scores-cap">{{ row.caption }}</span>
+                      {% if row.detail %}
+                      <span class="scores-card" id="scores-card-{{ loop.index }}" role="tooltip">{% for line in row.detail %}<span>{{ line }}</span>{% endfor %}</span>
+                      {% endif %}
+                    </th>
+                    {% for score in row.scores %}<td{% if loop.last %} class="scores-total"{% endif %}>{{ score }}</td>{% endfor %}
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+              <p class="scores-note">{% if study.scoreboard.note %}{{ study.scoreboard.note }} {% endif %}<a href="/studies/{{ study.earlier|length + 1 }}">Full results</a></p>
+            </dd>
+          </div>
+          {% endif %}
+          {% for item in glance %}
+          <div{% if item.lead %} class="glance-lead"{% elif item.wide %} class="wide"{% endif %}>
+            <dt>{{ item.label }}</dt>
+            <dd>{{ figure(item.figure) }}</dd>
+          </div>
+          {% endfor %}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="purpose" id="purpose" aria-labelledby="purpose-heading">
+    <div class="container">
+      <header class="purpose-head">
+        <h2 id="purpose-heading">Why this benchmark exists</h2>
+        <p class="purpose-lead">Shipping code fast is not the same as moving fast.</p>
+      </header>
+      <ol class="purpose-items">
+          <li>
+            <h3>Slop costs you later</h3>
+            <p>Code that passes its tests but is hard to read and extend wears a repository down: each later change gets slower and maintenance grows. We want agents that raise long-term velocity, not ones that get slop out quickly.</p>
+          </li>
+          <li>
+            <h3>What we want to learn</h3>
+            <p>Which models, coding harnesses, instructions and effort settings produce code that holds up when the next change lands. And whether our own quality measurements, the analyzers and the reviewer model, can be trusted to tell.</p>
+          </li>
+          <li>
+            <h3>Where it stands</h3>
+            <p>Experimental. Three small studies so far on three Python repositories: boltons, TinyDB and websockets. The latest has three runs per arm; the earlier two had one. The analyzers also support Go and TypeScript.</p>
+            <ul class="langs" aria-label="Supported languages">
+              <li class="chip">{% include "icons/lang_python.svg" %}<span class="m">Python</span> tasks run</li>
+              <li class="chip">{% include "icons/lang_go.svg" %}<span class="m">Go</span> analyzers ready</li>
+              <li class="chip">{% include "icons/lang_typescript.svg" %}<span class="m">TypeScript</span> analyzers ready</li>
+            </ul>
+          </li>
+        </ol>
+      <div class="purpose-fund">
+          <h3>What funding would pay for</h3>
+          <p>Far more agentic coding tests: repeats of every arm so noise can be measured, more models and harnesses, more repositories and languages, and human ratings to check the reviewer against. <a href="#pilots">The next six pilots, and what each costs.</a></p>
+        </div>
+    </div>
+  </section>
+
+  {% if study.earlier %}
+  <section class="purpose" id="so-far" aria-labelledby="so-far-heading">
+    <div class="container">
+      <div class="purpose-copy">
+        <h2 id="so-far-heading">What the studies say so far</h2>
+        <p class="lead">The latest study has three runs per arm and is shown in full below. The earlier ones had one run per arm, so each of those lines is what the study pointed to, not a measured effect; they are on the <a href="/studies">Studies page</a>.</p>
+      </div>
+      <ul class="goals principles said">
+        <li>
+          <span class="said-icon">{{ study_icon(study.icon) }}</span>
+          <h3><a href="/studies/{{ study.earlier|length + 1 }}">{% if study.version %}<span class="m version">{{ study.version }}</span> {% endif %}{{ study.name or study.title }}</a></h3>
+          <p>{% if study.direction %}{{ mark(study.direction) }} {% endif %}{{ study.answer.split('. ')[0] }}{% if '. ' in study.answer %}.{% endif %}</p>
+        </li>
+        {% for past in study.earlier %}
+        <li>
+          <span class="said-icon">{{ study_icon(past.icon) }}</span>
+          <h3><a href="/studies/{{ study.earlier|length - loop.index0 }}">{% if past.version %}<span class="m version">{{ past.version }}</span> {% endif %}{{ past.name or past.title }}</a></h3>
+          <p>{% if past.direction %}{{ mark(past.direction) }} {% endif %}{{ past.answer.split('. ')[0] }}{% if '. ' in past.answer %}.{% endif %}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="purpose" aria-labelledby="goals-heading">
+    <div class="container">
+      <div class="purpose-copy">
+        <h2 id="goals-heading">What it is for</h2>
+        <p class="lead">CodeQualityBench looks at the code itself: how readable it is, how sound its architecture is, and how easy it is to maintain and extend. An agent changes a real open-source repository, then builds follow-up changes on top of its own work. Every stage is scored for correctness and code quality, under different rules and setups.</p>
+      </div>
+      <ol class="goals">
+          <li>
+            <h3>Measure what tests miss</h3>
+            <p>Two solutions can pass the same tests while one is far harder to read, maintain and extend.</p>
+          </li>
+          <li>
+            <h3>Find which rules and setups help</h3>
+            <p>Instruction files, planning steps, harness and effort, on the same tasks. Each stage is evidence.</p>
+          </li>
+          <li>
+            <h3>See how code holds up over time</h3>
+            <p>Multi-stage tasks show whether a design survives the changes built on top of it.</p>
+          </li>
+          <li>
+            <h3>Keep every number checkable</h3>
+            <p>Each score traces to retained evidence.</p>
+          </li>
+        </ol>
+      <h3 class="goals-sub">The principles behind the scores</h3>
+      <ul class="goals principles">
+        <li>
+          <h3>Correctness is a gate, not a score</h3>
+          <p>A stage that fails its hidden tests gets no quality score, however clean it looks.</p>
+        </li>
+        <li>
+          <h3>Design counts most</h3>
+          <p>Whether the code fits the problem and keeps clean boundaries outweighs style and tool counts.</p>
+        </li>
+        <li>
+          <h3>Measure the change, not the repository</h3>
+          <p>Scores look at what the agent added, against the untouched project and a reference solution.</p>
+        </li>
+        <li>
+          <h3>Missing is missing</h3>
+          <p>A measurement that could not be taken is left out and said so, never counted as zero.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="method" id="method" aria-labelledby="method-heading">
+    <div class="container">
+      <header class="split-head">
+        <h2 id="method-heading" class="split-a">How we score code quality</h2>
+        <p class="lead split-b">Correctness is a gate decided by hidden tests. Quality is measured two ways and reported side by side, because each misses things the other catches.</p>
+      </header>
+      <ol class="panels method-panels">
+          <li>
+            <h3>Real repositories, in stages</h3>
+            <p>Tasks are original changes to pinned open-source projects. After the first change the agent gets a follow-up requirement it could not see before, and builds it on its own code. Design shortcuts show up there.</p>
+          </li>
+          <li>
+            <h3>Hidden tests decide correctness</h3>
+            <p>Each stage must pass tests the agent never sees: the new behaviour has to work and earlier behaviour has to keep working. A stage that fails gets no combined quality score.</p>
+          </li>
+          <li>
+            <h3>Static analyzers, 0 to 100</h3>
+            <p>The same tools on every submission, scored on what the change did: new lint and type findings (a comment that silences the checker counts as one), new duplicated code beyond what the reference solution adds, and functions the change made over-long or over-branched. Repeatable and cheap, but they cannot tell whether a design fits the problem, and most stages score 100.</p>
+          </li>
+          <li>
+            <h3>A blind reviewer model, 0 to 100</h3>
+            <p>A separate model rates seven qualities from 1 to 5. Six count, weighted by how much they say about design: abstraction fit 25, boundaries 25, simplicity 20, scope discipline 15, readability 10, flexibility 5. Test clarity is shown, not scored. The weighted mean is rescaled to 0 to 100, so 1 is 0, 3 is 50 and 5 is 100. The reviewer sees the full changed files, the diff, the test outcome and a reference solution, and not which model or setup wrote the code. It must cite the lines behind each rating.</p>
+          </li>
+          <li>
+            <h3>Reference solutions, not a ceiling</h3>
+            <p>Each stage has a reference solution for the reviewer to compare against. So far all were written by Fable 5.2 (medium) with the design rules, then reviewed blind and revised. A reference is not scored as 100: in their last review the current ones scored 92 on boltons, 85 on tinydb and 81 on websockets.</p>
+          </li>
+          <li>
+            <h3>Reported together, design first</h3>
+            <p>The overall quality score is the reviewer’s score minus a tenth of what the analyzers found: clean analyzers change nothing, and findings cost at most 10 points. It is given only for stages that passed. Cost, time and tokens are reported next to it, never folded in. Runs scored before v0.4 used other formulas and are labelled with their version.</p>
+          </li>
+          <li>
+            <h3>Checks on the checks</h3>
+            <p>We count false passes, where the agent’s own tests pass while the hidden ones fail. The reviewer flags edited or gamed tests separately. The reviewer is not yet calibrated against human ratings, so small gaps mean little.</p>
+          </li>
+        </ol>
+      <p class="method-link"><a class="btn btn--quiet" href="/docs/scoring">Scoring and limitations</a></p>
+    </div>
+  </section>
+
+  <section class="found" id="found" aria-labelledby="found-heading">
+    <div class="container">
+      <header class="split-head">
+        <div class="split-a">
+          <h2 id="found-heading">What we found{% if study.version %} <span class="m version">{{ study.version }}</span>{% endif %}</h2>
+          <p class="m stamp">{{ study_icon(study.icon) }}{% if study.name %}{{ study.name }} · {% endif %}<time datetime="{{ study.date }}">{{ study.date }}</time></p>
+        </div>
+        <p class="lead split-b">{{ study.title }}</p>
+      </header>
+      {{ found_body(study, found, "") }}
+      <p class="method-link">
+        {% if study.detail %}<a class="btn btn--quiet" href="/studies/{{ study.earlier|length + 1 }}/{{ study.detail.page }}">{{ study.detail.label }}</a>{% endif %}
+        <a class="btn btn--quiet" href="/docs/your-repo">Use it in your repo</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="evidence" aria-labelledby="evidence-heading">
+    <div class="container">
+      <h2 id="evidence-heading">The evidence</h2>
+      {{ evidence_tables(sections) }}
+    </div>
+  </section>
+
+  <section class="limits" id="limits" aria-labelledby="limits-heading">
+    <div class="container">
+      <h2 id="limits-heading">What limits these results</h2>
+      {{ limits_list(study.limits, study.earlier|length + 1) }}
+    </div>
+  </section>
+
+  <section class="purpose" id="pilots" aria-labelledby="pilots-heading">
+    <div class="container">
+      <div class="purpose-copy">
+        <h2 id="pilots-heading">What we want to run next</h2>
+        <p class="lead">Each limit above is a pilot we have not been able to pay for. They are listed in the order we would run them, with the reason for each. Fund one, or tell us the model, harness or instruction file you want tested on the same tasks.</p>
+      </div>
+      <ol class="goals pilots">
+        <li>
+          <h3>Does thinking longer do the same job?</h3>
+          <p>The same tasks with no instruction file, at high effort. We do not know whether the principles file helps because of what it says or only because it makes the model think longer. Nothing is written for this one, so nothing can be fitted to our three repositories. <span class="m pilot-size">9 runs · 24 stage reviews</span></p>
+        </li>
+        <li>
+          <h3>A fourth principle, aimed at the weakest quality</h3>
+          <p>Boundaries is the lowest-rated quality in every setup, 64 to 71 out of 100, and a quarter of the review score. Three models drafted principle lists separately and agreed on only three; a rule about checking inputs at real boundaries was first on the list to add. One item is added, so a change in the score can be traced to it. <span class="m pilot-size">9 runs · 24 stage reviews</span></p>
+        </li>
+        <li>
+          <h3>A repository the rules have never seen</h3>
+          <p>The principles were drafted while looking at these three projects. A gain that does not carry over to an unseen repository is a fitted rule, not a principle. This needs a new staged task with hidden tests and a reviewed reference solution first. <span class="m pilot-size">1 new task · 27 runs</span></p>
+        </li>
+        <li>
+          <h3>The model or harness you care about</h3>
+          <p>Every result so far is one model in one harness. The tasks, hidden tests and blind reviewer stay the same, so another model, another coding agent or your own instruction file can be set beside these numbers directly. <span class="m pilot-size">9 runs per setup</span></p>
+        </li>
+        <li>
+          <h3>Is the reviewer right?</h3>
+          <p>Two reviews of the same stage by the same reviewer differ by 3.6 points on average, and no person has rated any of this code. A second review of every stage cuts that noise cheaply; human ratings of a sample would show whether the reviewer rewards good design or only likeness to the reference. <span class="m pilot-size">72 stage reviews · human ratings of a sample</span></p>
+        </li>
+        <li>
+          <h3>A larger task in place of the noisiest one</h3>
+          <p>The Boltons task is small, and its three plain runs ranged from 73 to 90, which hides any effect smaller than that. A task with more stages and more design decisions would give each run more to be judged on. <span class="m pilot-size">1 new task · 27 runs</span></p>
+        </li>
+      </ol>
+      <div class="purpose-fund">
+        <h3>Fund a pilot</h3>
+        <p>In the latest study one setup, three tasks run three times each and every stage reviewed, cost about $65 of model use at list prices: about $16 for the coding and about $50 for the reviews. Results are reported with their limits, whichever way they come out.</p>
+        <p class="fund-actions">
+          <a class="btn btn--primary" href="https://buymeacoffee.com/arielfrischer" target="_blank" rel="noopener">Fund a pilot</a>
+          <a class="btn btn--quiet" href="https://arielf.pages.dev/#/contact.md" target="_blank" rel="noopener">Suggest a model or setup</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {% include "homepage_navigation.html" %}
+</main>
+{% endblock %}

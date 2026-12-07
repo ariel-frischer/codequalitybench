@@ -1,0 +1,8 @@
+{
+  "files": {
+    "headermap.go": "package headermap\n\nfunc Value() int { return 2 }\n"
+  },
+  "language": "go",
+  "outcome_id": "ffb:treatment-outcome:sha256:4444444444444444444444444444444444444444444444444444444444444444",
+  "submitted_patch_digest": "sha256:193bfe6c0ebc5adc40c117a74ad7d2e0252f5234be9a7126a26183f3a424f1a9"
+}

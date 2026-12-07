@@ -1,0 +1,354 @@
+[
+  {
+    "analysis_plan_id": "ffb:analysis-plan:sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "expected_treatment_ids": [
+      "ffb:treatment:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "ffb:treatment:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+      "ffb:treatment:sha256:7777777777777777777777777777777777777777777777777777777777777777"
+    ],
+    "experiment_id": "ffb:experiment:sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "matched_replicate_ids": [
+      "ffb:matched-replicate:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "ffb:matched-replicate:sha256:4444444444444444444444444444444444444444444444444444444444444444"
+    ],
+    "profile": {
+      "level": "core",
+      "version": "1.0.0"
+    },
+    "record_kind": "study",
+    "schema_version": "1.0.0"
+  },
+  {
+    "expected_arms": [
+      {
+        "disposition": "completed",
+        "outcome_id": "ffb:treatment-outcome:sha256:8888888888888888888888888888888888888888888888888888888888888888",
+        "treatment_id": "ffb:treatment:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+      },
+      {
+        "disposition": "partially_observed",
+        "outcome_id": "ffb:treatment-outcome:sha256:9999999999999999999999999999999999999999999999999999999999999999",
+        "treatment_id": "ffb:treatment:sha256:6666666666666666666666666666666666666666666666666666666666666666"
+      },
+      {
+        "disposition": "partially_observed",
+        "outcome_id": "ffb:treatment-outcome:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "treatment_id": "ffb:treatment:sha256:7777777777777777777777777777777777777777777777777777777777777777"
+      }
+    ],
+    "id": "ffb:matched-replicate:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "record_kind": "matched-replicate",
+    "replicate_id": "replicate-0001",
+    "schema_version": "1.0.0",
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "task_lifecycle_id": "ffb:task-lifecycle:sha256:2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  {
+    "expected_arms": [
+      {
+        "disposition": "missing",
+        "treatment_id": "ffb:treatment:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+      },
+      {
+        "disposition": "unmatched",
+        "treatment_id": "ffb:treatment:sha256:6666666666666666666666666666666666666666666666666666666666666666"
+      },
+      {
+        "disposition": "failed",
+        "treatment_id": "ffb:treatment:sha256:7777777777777777777777777777777777777777777777777777777777777777"
+      }
+    ],
+    "id": "ffb:matched-replicate:sha256:4444444444444444444444444444444444444444444444444444444444444444",
+    "record_kind": "matched-replicate",
+    "replicate_id": "replicate-0002",
+    "schema_version": "1.0.0",
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "task_lifecycle_id": "ffb:task-lifecycle:sha256:2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  {
+    "attempt_ids": [
+      "ffb:attempt:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "ffb:attempt:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "ffb:attempt:sha256:4444444444444444444444444444444444444444444444444444444444444444"
+    ],
+    "eligibility": {
+      "correctness": true,
+      "eligible": true,
+      "safety": true,
+      "state": "eligible"
+    },
+    "id": "ffb:treatment-outcome:sha256:8888888888888888888888888888888888888888888888888888888888888888",
+    "matched_replicate_id": "ffb:matched-replicate:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "primary_attempt_id": "ffb:attempt:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "primary_attempt_rule": "lowest_ordinal_completed_attempt",
+    "record_kind": "treatment-outcome",
+    "schema_version": "1.0.0",
+    "stage_observation_ids": [
+      "ffb:stage-observation:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "ffb:stage-observation:sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    ],
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "technical_seed": 11,
+    "treatment_id": "ffb:treatment:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+  },
+  {
+    "attempt_ids": [
+      "ffb:attempt:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+    ],
+    "eligibility": {
+      "correctness": false,
+      "eligible": false,
+      "safety": true,
+      "state": "ineligible"
+    },
+    "id": "ffb:treatment-outcome:sha256:9999999999999999999999999999999999999999999999999999999999999999",
+    "matched_replicate_id": "ffb:matched-replicate:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "primary_attempt_id": "ffb:attempt:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+    "primary_attempt_rule": "lowest_ordinal_completed_attempt",
+    "record_kind": "treatment-outcome",
+    "schema_version": "1.0.0",
+    "stage_observation_ids": [
+      "ffb:stage-observation:sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    ],
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "technical_seed": 12,
+    "treatment_id": "ffb:treatment:sha256:6666666666666666666666666666666666666666666666666666666666666666"
+  },
+  {
+    "attempt_ids": [
+      "ffb:attempt:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+      "ffb:attempt:sha256:7777777777777777777777777777777777777777777777777777777777777777"
+    ],
+    "eligibility": {
+      "correctness": true,
+      "eligible": true,
+      "safety": true,
+      "state": "eligible"
+    },
+    "id": "ffb:treatment-outcome:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "matched_replicate_id": "ffb:matched-replicate:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "primary_attempt_id": "ffb:attempt:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+    "primary_attempt_rule": "lowest_ordinal_completed_attempt",
+    "record_kind": "treatment-outcome",
+    "schema_version": "1.0.0",
+    "stage_observation_ids": [
+      "ffb:stage-observation:sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "ffb:stage-observation:sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    ],
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "technical_seed": 13,
+    "treatment_id": "ffb:treatment:sha256:7777777777777777777777777777777777777777777777777777777777777777"
+  },
+  {
+    "attempt_ids": [
+      "ffb:attempt:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "ffb:attempt:sha256:3333333333333333333333333333333333333333333333333333333333333333"
+    ],
+    "censoring_state": "not_censored",
+    "completion_state": "completed",
+    "disclosure_state": "disclosed",
+    "eligibility": {
+      "correctness": true,
+      "eligible": true,
+      "safety": true,
+      "state": "eligible"
+    },
+    "entry_state": "entered",
+    "evidence_ids": [],
+    "id": "ffb:stage-observation:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "lifecycle_stage_id": "ffb:lifecycle-stage:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "record_kind": "stage-observation",
+    "schema_version": "1.0.0",
+    "stage_order": 0,
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "survival_state": "survived",
+    "treatment_outcome_id": "ffb:treatment-outcome:sha256:8888888888888888888888888888888888888888888888888888888888888888"
+  },
+  {
+    "attempt_ids": [
+      "ffb:attempt:sha256:4444444444444444444444444444444444444444444444444444444444444444"
+    ],
+    "censoring_state": "not_censored",
+    "completion_state": "completed",
+    "disclosure_state": "disclosed",
+    "eligibility": {
+      "correctness": true,
+      "eligible": true,
+      "safety": true,
+      "state": "eligible"
+    },
+    "entry_state": "entered",
+    "evidence_ids": [],
+    "id": "ffb:stage-observation:sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "lifecycle_stage_id": "ffb:lifecycle-stage:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "record_kind": "stage-observation",
+    "schema_version": "1.0.0",
+    "stage_order": 1,
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "survival_state": "survived",
+    "treatment_outcome_id": "ffb:treatment-outcome:sha256:8888888888888888888888888888888888888888888888888888888888888888"
+  },
+  {
+    "attempt_ids": [
+      "ffb:attempt:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+    ],
+    "censoring_state": "not_censored",
+    "completion_state": "failed",
+    "disclosure_state": "disclosed",
+    "eligibility": {
+      "correctness": false,
+      "eligible": false,
+      "safety": true,
+      "state": "ineligible"
+    },
+    "entry_state": "entered",
+    "evidence_ids": [],
+    "id": "ffb:stage-observation:sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "lifecycle_stage_id": "ffb:lifecycle-stage:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "record_kind": "stage-observation",
+    "schema_version": "1.0.0",
+    "stage_order": 0,
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "survival_state": "failed",
+    "treatment_outcome_id": "ffb:treatment-outcome:sha256:9999999999999999999999999999999999999999999999999999999999999999"
+  },
+  {
+    "attempt_ids": [
+      "ffb:attempt:sha256:6666666666666666666666666666666666666666666666666666666666666666"
+    ],
+    "censoring_state": "not_censored",
+    "completion_state": "completed",
+    "disclosure_state": "disclosed",
+    "eligibility": {
+      "correctness": true,
+      "eligible": true,
+      "safety": true,
+      "state": "eligible"
+    },
+    "entry_state": "entered",
+    "evidence_ids": [],
+    "id": "ffb:stage-observation:sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "lifecycle_stage_id": "ffb:lifecycle-stage:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "record_kind": "stage-observation",
+    "schema_version": "1.0.0",
+    "stage_order": 0,
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "survival_state": "survived",
+    "treatment_outcome_id": "ffb:treatment-outcome:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+    "attempt_ids": [
+      "ffb:attempt:sha256:7777777777777777777777777777777777777777777777777777777777777777"
+    ],
+    "censoring_state": "censored",
+    "completion_state": "not_completed",
+    "disclosure_state": "disclosed",
+    "eligibility": {
+      "correctness": true,
+      "eligible": true,
+      "safety": true,
+      "state": "eligible"
+    },
+    "entry_state": "entered",
+    "evidence_ids": [],
+    "id": "ffb:stage-observation:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "lifecycle_stage_id": "ffb:lifecycle-stage:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "record_kind": "stage-observation",
+    "schema_version": "1.0.0",
+    "stage_order": 1,
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "survival_state": "censored",
+    "treatment_outcome_id": "ffb:treatment-outcome:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+    "id": "ffb:attempt:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "ordinal": 0,
+    "record_kind": "attempt",
+    "schema_version": "1.0.0",
+    "selection_disposition": "not_selected",
+    "stage_observation_id": "ffb:stage-observation:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "start_state": "started",
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "terminal_state": "stopped",
+    "trajectory_ids": [
+      "ffb:execution-trajectory:sha256:8888888888888888888888888888888888888888888888888888888888888888"
+    ],
+    "treatment_outcome_id": "ffb:treatment-outcome:sha256:8888888888888888888888888888888888888888888888888888888888888888"
+  },
+  {
+    "id": "ffb:attempt:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "ordinal": 1,
+    "record_kind": "attempt",
+    "schema_version": "1.0.0",
+    "selection_disposition": "primary",
+    "stage_observation_id": "ffb:stage-observation:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "start_state": "started",
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "terminal_state": "completed",
+    "trajectory_ids": [
+      "ffb:execution-trajectory:sha256:9999999999999999999999999999999999999999999999999999999999999999"
+    ],
+    "treatment_outcome_id": "ffb:treatment-outcome:sha256:8888888888888888888888888888888888888888888888888888888888888888"
+  },
+  {
+    "id": "ffb:attempt:sha256:4444444444444444444444444444444444444444444444444444444444444444",
+    "ordinal": 2,
+    "record_kind": "attempt",
+    "schema_version": "1.0.0",
+    "selection_disposition": "secondary",
+    "stage_observation_id": "ffb:stage-observation:sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "start_state": "started",
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "terminal_state": "completed",
+    "trajectory_ids": [
+      "ffb:execution-trajectory:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "treatment_outcome_id": "ffb:treatment-outcome:sha256:8888888888888888888888888888888888888888888888888888888888888888"
+  },
+  {
+    "id": "ffb:attempt:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+    "ordinal": 0,
+    "record_kind": "attempt",
+    "schema_version": "1.0.0",
+    "selection_disposition": "primary",
+    "stage_observation_id": "ffb:stage-observation:sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "start_state": "started",
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "terminal_state": "failed",
+    "trajectory_ids": [
+      "ffb:execution-trajectory:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    ],
+    "treatment_outcome_id": "ffb:treatment-outcome:sha256:9999999999999999999999999999999999999999999999999999999999999999"
+  },
+  {
+    "id": "ffb:attempt:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+    "ordinal": 0,
+    "record_kind": "attempt",
+    "schema_version": "1.0.0",
+    "selection_disposition": "primary",
+    "stage_observation_id": "ffb:stage-observation:sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "start_state": "started",
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "terminal_state": "completed",
+    "trajectory_ids": [
+      "ffb:execution-trajectory:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ],
+    "treatment_outcome_id": "ffb:treatment-outcome:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+    "id": "ffb:attempt:sha256:7777777777777777777777777777777777777777777777777777777777777777",
+    "ordinal": 1,
+    "record_kind": "attempt",
+    "schema_version": "1.0.0",
+    "selection_disposition": "secondary",
+    "stage_observation_id": "ffb:stage-observation:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "start_state": "started",
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "terminal_state": "censored",
+    "trajectory_ids": [
+      "ffb:execution-trajectory:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    ],
+    "treatment_outcome_id": "ffb:treatment-outcome:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+]

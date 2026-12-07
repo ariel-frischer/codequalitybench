@@ -1,0 +1,94 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/task.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "evaluation_eligible": {
+      "type": "boolean"
+    },
+    "id": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "implementation_language": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "illustrative_mock",
+        "benchmark_task"
+      ]
+    },
+    "non_executable": {
+      "type": "boolean"
+    },
+    "provenance_id": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "snapshot_id": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "task_lifecycle_id": {
+      "pattern": "^ffb:task-lifecycle:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "verifier_id": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "kind",
+    "title",
+    "snapshot_id",
+    "task_lifecycle_id",
+    "verifier_id",
+    "provenance_id",
+    "evaluation_eligible",
+    "non_executable"
+  ],
+  "title": "Task",
+  "type": "object",
+  "x-compatibility": {
+    "legacy_field": "trajectory_id",
+    "legacy_meaning": "In task schema 1.x, trajectory_id identified the ordered task-change scenario, not an agent event history.",
+    "replacement_field": "task_lifecycle_id",
+    "translation": "Translate only after validating the referenced legacy trajectory against trajectory.schema.json 1.x; preserve its identity mapping in migration provenance. Do not reinterpret it as an agent-execution-trajectory identity."
+  },
+  "x-current-version": "2.0.0",
+  "x-promotion-contract": {
+    "atomic": true,
+    "promotable_candidates": [
+      "medium-001-deterministic-dag-scheduler",
+      "medium-002-idempotent-event-projection"
+    ],
+    "record_kind": "accepted_private_task",
+    "required_identity_fields": [
+      "provisional_candidate_id",
+      "snapshot_id",
+      "task_lifecycle_id",
+      "verifier_set_ids",
+      "reference_solution_id",
+      "provenance_id",
+      "calibration_id",
+      "governance_id",
+      "promotion_id"
+    ],
+    "runner_neutral": true,
+    "schema_version": "promotion-contract-v1"
+  }
+}

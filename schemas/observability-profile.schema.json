@@ -1,0 +1,125 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/observability-profile.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {"properties": {"level": {"const": "smoke"}}, "required": ["level"]},
+      "then": {
+        "properties": {"profile_id": {"const": "smoke-1.0.0"}},
+        "required": ["profile_id"]
+      }
+    },
+    {
+      "if": {"properties": {"level": {"const": "core"}}, "required": ["level"]},
+      "then": {
+        "properties": {"profile_id": {"const": "core-1.0.0"}},
+        "required": ["profile_id"]
+      }
+    },
+    {
+      "if": {"properties": {"level": {"const": "full"}}, "required": ["level"]},
+      "then": {
+        "properties": {"profile_id": {"const": "full-1.0.0"}},
+        "required": ["profile_id"]
+      }
+    }
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "record_kind": {"const": "observability-profile"},
+    "id": {
+      "pattern": "^ffb:observability-profile:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "profile_id": {
+      "enum": ["smoke-1.0.0", "core-1.0.0", "full-1.0.0"],
+      "type": "string"
+    },
+    "profile_version": {"const": "1.0.0"},
+    "level": {"$ref": "observability-common.schema.json#/$defs/profile_level"},
+    "completeness_only": {"const": true},
+    "grants_execution_authority": {"const": false},
+    "required_evidence_classes": {
+      "items": {"$ref": "#/$defs/evidence_class"},
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "optional_evidence_classes": {
+      "items": {"$ref": "#/$defs/evidence_class"},
+      "type": "array",
+      "uniqueItems": true
+    },
+    "allowed_omissions": {
+      "items": {"$ref": "#/$defs/evidence_class"},
+      "type": "array",
+      "uniqueItems": true
+    },
+    "required_controls": {
+      "items": {"$ref": "#/$defs/evidence_class"},
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "report_requirements": {
+      "additionalProperties": false,
+      "properties": {
+        "canonical_json_required": {"const": true},
+        "drill_down_required": {"type": "boolean"},
+        "required_sections": {
+          "items": {"$ref": "#/$defs/evidence_class"},
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "canonical_json_required",
+        "drill_down_required",
+        "required_sections"
+      ],
+      "type": "object"
+    },
+    "compatibility_and_degradation": {
+      "additionalProperties": false,
+      "properties": {
+        "comparison_rule": {"const": "highest_common_satisfied_profile"},
+        "downgrade_rule": {"const": "explicit_warning_no_inference"},
+        "unknown_optional_diagnostics": {"const": "leave_unconsumed_with_warning"},
+        "unknown_required_semantics": {"const": "reject"},
+        "unsupported_version": {"const": "reject"}
+      },
+      "required": [
+        "comparison_rule",
+        "downgrade_rule",
+        "unknown_optional_diagnostics",
+        "unknown_required_semantics",
+        "unsupported_version"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "id",
+    "profile_id",
+    "profile_version",
+    "level",
+    "completeness_only",
+    "grants_execution_authority",
+    "required_evidence_classes",
+    "optional_evidence_classes",
+    "allowed_omissions",
+    "required_controls",
+    "report_requirements",
+    "compatibility_and_degradation"
+  ],
+  "$defs": {
+    "evidence_class": {
+      "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$",
+      "type": "string"
+    }
+  },
+  "type": "object"
+}

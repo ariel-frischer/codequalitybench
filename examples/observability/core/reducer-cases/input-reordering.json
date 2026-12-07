@@ -1,0 +1,14 @@
+{
+  "case": "input-reordering",
+  "expected_same_frozen_bytes": true,
+  "expected_same_receipt_id": true,
+  "forward_source_order": [
+    "ffb:treatment-outcome:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "ffb:treatment-outcome:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  ],
+  "receipt_id": "ffb:metric-receipt:sha256:d61975b63ee54040dde73ab20fec3a9b516a9c78576191f70ddfcd2ea2b50418",
+  "reverse_source_order": [
+    "ffb:treatment-outcome:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "ffb:treatment-outcome:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ]
+}

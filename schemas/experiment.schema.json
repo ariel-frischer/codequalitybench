@@ -1,0 +1,490 @@
+{
+  "$defs": {
+    "identity": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "outer_workflow": {
+      "additionalProperties": false,
+      "properties": {
+        "context_strategy": {
+          "enum": [
+            "single_session",
+            "compaction",
+            "fresh_stages",
+            "artifact_handoff"
+          ]
+        },
+        "id": {
+          "enum": [
+            "direct_single_agent",
+            "plan_then_implement",
+            "implement_review_repair",
+            "artifact_staged_factory",
+            "recovery_aware_controller",
+            "multi_agent_graph_or_swarm"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "context_strategy"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://factoryflowbench.local/schemas/experiment.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "study_kind": {
+            "const": "workflow_comparison"
+          }
+        },
+        "required": [
+          "study_kind"
+        ]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "varied_factors"
+              ]
+            },
+            {
+              "required": [
+                "interpretation_limit"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "controls": {
+            "not": {
+              "required": [
+                "outer_workflow"
+              ]
+            },
+            "required": [
+              "task_lifecycle_id",
+              "repository_snapshot",
+              "environment",
+              "tools",
+              "permissions",
+              "budgets",
+              "model",
+              "inner_harness"
+            ]
+          },
+          "treatment_kind": {
+            "const": "outer_workflow"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "study_kind": {
+            "const": "model_comparison"
+          }
+        },
+        "required": [
+          "study_kind"
+        ]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "varied_factors"
+              ]
+            },
+            {
+              "required": [
+                "interpretation_limit"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "controls": {
+            "not": {
+              "required": [
+                "model"
+              ]
+            },
+            "required": [
+              "task_lifecycle_id",
+              "repository_snapshot",
+              "environment",
+              "tools",
+              "permissions",
+              "budgets",
+              "outer_workflow",
+              "inner_harness"
+            ]
+          },
+          "treatment_kind": {
+            "const": "model"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "study_kind": {
+            "const": "harness_comparison"
+          }
+        },
+        "required": [
+          "study_kind"
+        ]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "varied_factors"
+              ]
+            },
+            {
+              "required": [
+                "interpretation_limit"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "controls": {
+            "not": {
+              "required": [
+                "inner_harness"
+              ]
+            },
+            "required": [
+              "task_lifecycle_id",
+              "repository_snapshot",
+              "environment",
+              "tools",
+              "permissions",
+              "budgets",
+              "outer_workflow",
+              "model"
+            ]
+          },
+          "treatment_kind": {
+            "const": "inner_harness"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "study_kind": {
+            "const": "interaction_generalization"
+          }
+        },
+        "required": [
+          "study_kind"
+        ]
+      },
+      "then": {
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "varied_factors": {
+                  "contains": {
+                    "const": "outer_workflow"
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "controls": {
+                  "not": {
+                    "required": [
+                      "outer_workflow"
+                    ]
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "controls": {
+                  "required": [
+                    "outer_workflow"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "varied_factors": {
+                  "contains": {
+                    "const": "model"
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "controls": {
+                  "not": {
+                    "required": [
+                      "model"
+                    ]
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "controls": {
+                  "required": [
+                    "model"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "varied_factors": {
+                  "contains": {
+                    "const": "inner_harness"
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "controls": {
+                  "not": {
+                    "required": [
+                      "inner_harness"
+                    ]
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "controls": {
+                  "required": [
+                    "inner_harness"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "properties": {
+          "treatment_kind": {
+            "const": "multiple"
+          }
+        },
+        "required": [
+          "varied_factors",
+          "interpretation_limit"
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "analysis_plan_id": {
+      "pattern": "^ffb:analysis-plan:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "controls": {
+      "additionalProperties": false,
+      "properties": {
+        "budgets": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "environment": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "inner_harness": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "model": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "outer_workflow": {
+          "$ref": "#/$defs/outer_workflow",
+          "additionalProperties": false,
+          "properties": {
+            "context_strategy": {
+              "enum": [
+                "single_session",
+                "compaction",
+                "fresh_stages",
+                "artifact_handoff"
+              ]
+            },
+            "id": {
+              "enum": [
+                "direct_single_agent",
+                "plan_then_implement",
+                "implement_review_repair",
+                "artifact_staged_factory",
+                "recovery_aware_controller",
+                "multi_agent_graph_or_swarm"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "context_strategy"
+          ],
+          "type": "object"
+        },
+        "permissions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "repository_snapshot": {
+          "$ref": "#/$defs/identity"
+        },
+        "task_lifecycle_id": {
+          "$ref": "#/$defs/identity",
+          "x-must-equal": "task_lifecycle_id"
+        },
+        "tools": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "task_lifecycle_id",
+        "repository_snapshot",
+        "environment",
+        "tools",
+        "permissions",
+        "budgets"
+      ],
+      "type": "object"
+    },
+    "execution_status": {
+      "const": "future_only"
+    },
+    "id": {
+      "pattern": "^ffb:experiment:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "interpretation_limit": {
+      "const": "interaction_only_no_isolated_treatment_effect",
+      "description": "Prevents multi-factor evidence from being interpreted as an isolated treatment effect."
+    },
+    "replicate_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "run_id": {
+      "$ref": "#/$defs/identity",
+      "x-identity-components": [
+        "task_lifecycle_id",
+        "replicate_id"
+      ]
+    },
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "study_kind": {
+      "enum": [
+        "workflow_comparison",
+        "model_comparison",
+        "harness_comparison",
+        "interaction_generalization"
+      ]
+    },
+    "task_kind": {
+      "const": "benchmark_task"
+    },
+    "task_lifecycle_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "technical_seed": {
+      "description": "Technical repetition input; deliberately excluded from comparison-run identity.",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "treatment_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "treatment_kind": {
+      "enum": [
+        "outer_workflow",
+        "model",
+        "inner_harness",
+        "multiple"
+      ]
+    },
+    "treatment_outcome_id": {
+      "$ref": "#/$defs/identity",
+      "x-identity-components": [
+        "run_id",
+        "study_kind",
+        "treatment_kind",
+        "treatment_id",
+        "technical_seed"
+      ]
+    },
+    "varied_factors": {
+      "items": {
+        "enum": [
+          "outer_workflow",
+          "model",
+          "inner_harness"
+        ]
+      },
+      "minItems": 2,
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "analysis_plan_id",
+    "study_kind",
+    "treatment_kind",
+    "treatment_id",
+    "task_lifecycle_id",
+    "replicate_id",
+    "run_id",
+    "technical_seed",
+    "treatment_outcome_id",
+    "task_kind",
+    "controls",
+    "execution_status"
+  ],
+  "title": "Phased Treatment Experiment",
+  "type": "object"
+}

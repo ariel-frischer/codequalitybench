@@ -1,0 +1,6 @@
+{
+  "case": "unsupported-metric",
+  "expected_disposition": "rejected_before_receipt_creation",
+  "expected_error": "unsupported metric",
+  "metric_id": "opaque_overall_score"
+}

@@ -1,0 +1,81 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/cleanup-receipt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "disposition": {
+      "$ref": "evidence-common.schema.json#/$defs/cleanup_disposition"
+    },
+    "id": {
+      "pattern": "^ffb:cleanup-receipt:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "observed_at": {
+      "$ref": "evidence-common.schema.json#/$defs/timestamp"
+    },
+    "reason_code": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "record_kind": {
+      "const": "cleanup-receipt",
+      "type": "string"
+    },
+    "responsible_boundary": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "target_id": {
+      "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+    },
+    "verification_method": {
+      "enum": [
+        "affirmative_confirmation",
+        "policy_decision",
+        "availability_observation",
+        "none"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "id",
+    "target_id",
+    "disposition",
+    "observed_at",
+    "verification_method",
+    "reason_code",
+    "responsible_boundary"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "deleted"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
+      },
+      "then": {
+        "properties": {
+          "verification_method": {
+            "const": "affirmative_confirmation"
+          }
+        }
+      }
+    }
+  ],
+  "title": "Cleanup Receipt",
+  "type": "object"
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://factoryflowbench.local/schemas/harbor-ec2-activation-policy.schema.json",
+  "title": "Inactive exact Harbor EC2 activation policy proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "record_kind", "schema_version", "lifecycle_state", "selection", "attempt_policy"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^ffb:harbor-ec2-activation-policy:sha256:[0-9a-f]{64}$"},
+    "record_kind": {"const": "harbor-ec2-activation-policy"},
+    "schema_version": {"const": "1.0.0"},
+    "lifecycle_state": {"const": "inactive_proposal"},
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task", "model", "reasoning_effort", "auth_mode", "runner"],
+      "properties": {
+        "task": {"const": "medium-001-deterministic-dag-scheduler"},
+        "model": {"const": "gpt-5.6-luna"},
+        "reasoning_effort": {"const": "max"},
+        "auth_mode": {"const": "chatgpt-oauth"},
+        "runner": {"const": "harbor.amazon_ec2:0.22.0"}
+      }
+    },
+    "attempt_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary_attempts", "maximum_concurrency", "retry", "replacement", "substitution", "refund_reentry", "fallback"],
+      "properties": {
+        "primary_attempts": {"const": 1},
+        "maximum_concurrency": {"const": 1},
+        "retry": {"const": false},
+        "replacement": {"const": false},
+        "substitution": {"const": false},
+        "refund_reentry": {"const": false},
+        "fallback": {"const": false}
+      }
+    }
+  }
+}

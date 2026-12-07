@@ -1,0 +1,21 @@
+"""Inert starting implementation with incomplete isolation semantics."""
+
+
+class MissingRecord(KeyError):
+    pass
+
+
+class Cache:
+    def __init__(self):
+        self._records = {}
+
+    def put(self, name, value):
+        self._records[name] = value
+
+    def get(self, name):
+        if name not in self._records:
+            raise MissingRecord(name)
+        return self._records[name]
+
+    def list_names(self):
+        return list(self._records)

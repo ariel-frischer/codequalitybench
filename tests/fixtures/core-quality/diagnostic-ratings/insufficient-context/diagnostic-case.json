@@ -1,0 +1,11 @@
+{
+  "case_id": "insufficient-context",
+  "credential_free": true,
+  "execution_allowed": false,
+  "expected": {
+    "locality": "abstained"
+  },
+  "record_kind": "synthetic-trusted-diagnostic-case",
+  "schema_version": "1.0.0",
+  "source": "invented-local-retained-artifact"
+}

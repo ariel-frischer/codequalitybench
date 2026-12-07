@@ -1,0 +1,182 @@
+{
+  "$defs": {
+    "identity": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "profile": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "smoke",
+            "core",
+            "full"
+          ],
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "level",
+        "version"
+      ],
+      "type": "object"
+    },
+    "study_cell_state": {
+      "additionalProperties": false,
+      "properties": {
+        "cell_identity": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "evidence_identity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/identity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "execution_disposition": {
+          "enum": [
+            "historical_non_executable",
+            "prospective"
+          ]
+        },
+        "missingness_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scoring_eligible": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "state": {
+          "enum": [
+            "retained",
+            "pending",
+            "reserved",
+            "denied",
+            "interrupted",
+            "failed",
+            "completed"
+          ]
+        },
+        "terminal_evidence_identity": {
+          "anyOf": [
+            {
+              "pattern": "^ffb:terminal-evidence-package:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "cell_identity",
+        "state",
+        "execution_disposition",
+        "evidence_identity",
+        "missingness_reason"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://factoryflowbench.local/schemas/study-evidence.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Immutable observability scope for one study and its matched evidence.",
+  "properties": {
+    "analysis_plan_id": {
+      "pattern": "^ffb:analysis-plan:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "authorized_cells": {
+      "items": {
+        "$ref": "#/$defs/study_cell_state"
+      },
+      "maxItems": 10,
+      "minItems": 10,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "expected_treatment_ids": {
+      "items": {
+        "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "experiment_id": {
+      "pattern": "^ffb:experiment:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^ffb:study:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "matched_replicate_ids": {
+      "items": {
+        "pattern": "^ffb:matched-replicate:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "profile": {
+      "$ref": "#/$defs/profile"
+    },
+    "record_kind": {
+      "const": "study"
+    },
+    "retained_result_identities": {
+      "items": {
+        "pattern": "^sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "record_kind",
+    "experiment_id",
+    "analysis_plan_id",
+    "profile",
+    "expected_treatment_ids",
+    "matched_replicate_ids"
+  ],
+  "title": "Study evidence",
+  "type": "object",
+  "x-identity-components": [
+    "schema_version",
+    "record_kind",
+    "experiment_id",
+    "analysis_plan_id",
+    "profile",
+    "expected_treatment_ids",
+    "matched_replicate_ids"
+  ]
+}

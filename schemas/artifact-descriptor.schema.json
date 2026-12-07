@@ -1,0 +1,157 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/artifact-descriptor.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "availability_state": {
+      "$ref": "evidence-common.schema.json#/$defs/availability_state"
+    },
+    "category": {
+      "$ref": "evidence-common.schema.json#/$defs/artifact_category"
+    },
+    "content": {
+      "additionalProperties": false,
+      "properties": {
+        "byte_size": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "compression": {
+          "$ref": "evidence-common.schema.json#/$defs/compression"
+        },
+        "media_type": {
+          "$ref": "evidence-common.schema.json#/$defs/media_type"
+        },
+        "sha256": {
+          "$ref": "evidence-common.schema.json#/$defs/sha256_digest"
+        }
+      },
+      "required": [
+        "sha256",
+        "byte_size",
+        "media_type",
+        "compression"
+      ],
+      "type": "object"
+    },
+    "content_reference": {
+      "pattern": "^[a-z0-9][a-z0-9._/-]{0,255}$",
+      "type": "string"
+    },
+    "deduplicates_content_of": {
+      "items": {
+        "pattern": "^ffb:artifact-descriptor:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "id": {
+      "pattern": "^ffb:artifact-descriptor:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "limit_accounting": {
+      "$ref": "evidence-common.schema.json#/$defs/limit_accounting"
+    },
+    "logical_identity": {
+      "$ref": "evidence-common.schema.json#/$defs/logical_path"
+    },
+    "provenance": {
+      "$ref": "evidence-common.schema.json#/$defs/provenance"
+    },
+    "record_kind": {
+      "const": "artifact-descriptor",
+      "type": "string"
+    },
+    "redaction_receipt_id": {
+      "pattern": "^ffb:redaction-receipt:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "retention_receipt_id": {
+      "pattern": "^ffb:retention-receipt:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "upload_state": {
+      "$ref": "evidence-common.schema.json#/$defs/upload_state"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "id",
+    "logical_identity",
+    "content",
+    "category",
+    "provenance",
+    "content_reference",
+    "upload_state",
+    "availability_state",
+    "retention_receipt_id",
+    "limit_accounting"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "upload_state": {
+            "const": "complete_verified"
+          }
+        },
+        "required": [
+          "upload_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "availability_state": {
+            "const": "available"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "upload_state": {
+            "const": "partial_verified"
+          }
+        },
+        "required": [
+          "upload_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "availability_state": {
+            "const": "partial"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "upload_state": {
+            "const": "descriptor_only"
+          }
+        },
+        "required": [
+          "upload_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "availability_state": {
+            "const": "descriptor_only"
+          }
+        }
+      }
+    }
+  ],
+  "title": "Artifact Descriptor",
+  "type": "object"
+}

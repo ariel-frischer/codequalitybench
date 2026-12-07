@@ -1,0 +1,26 @@
+{
+  "covered_cases": [
+    "failed_arms",
+    "censoring",
+    "sparse_data",
+    "reviewer_disagreement",
+    "conflicting_pareto_axes",
+    "profile_warning",
+    "complete_drill_down",
+    "no_universal_score"
+  ],
+  "records_path": "records.json",
+  "reports": [
+    {
+      "json_path": "core-report.json",
+      "profile": "core",
+      "text_path": "core-report.txt"
+    },
+    {
+      "json_path": "full-report.json",
+      "profile": "full",
+      "text_path": "full-report.txt"
+    }
+  ],
+  "schema_version": "1.0.0"
+}

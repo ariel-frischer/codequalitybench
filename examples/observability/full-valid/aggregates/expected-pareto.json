@@ -1,0 +1,89 @@
+{
+  "axes": [
+    {
+      "axis_id": "survival",
+      "direction": "maximize",
+      "units": "proportion",
+      "population": "matched_full_replicates",
+      "missingness_policy": "require_observed_for_comparison"
+    },
+    {
+      "axis_id": "review_burden",
+      "direction": "minimize",
+      "units": "minutes",
+      "population": "matched_full_replicates",
+      "missingness_policy": "require_observed_for_comparison"
+    },
+    {
+      "axis_id": "cost",
+      "direction": "minimize",
+      "units": "usd",
+      "population": "matched_full_replicates",
+      "missingness_policy": "require_observed_for_comparison"
+    },
+    {
+      "axis_id": "latency",
+      "direction": "minimize",
+      "units": "seconds",
+      "population": "matched_full_replicates",
+      "missingness_policy": "require_observed_for_comparison"
+    }
+  ],
+  "subjects": [
+    {
+      "subject_id": "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "receipt_ids": [
+        "ffb:metric-receipt:sha256:4444444444444444444444444444444444444444444444444444444444444444"
+      ]
+    },
+    {
+      "subject_id": "ffb:treatment:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "receipt_ids": [
+        "ffb:metric-receipt:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+      ]
+    },
+    {
+      "subject_id": "ffb:treatment:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "receipt_ids": [
+        "ffb:metric-receipt:sha256:6666666666666666666666666666666666666666666666666666666666666666"
+      ]
+    },
+    {
+      "subject_id": "ffb:treatment:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "receipt_ids": [
+        "ffb:metric-receipt:sha256:7777777777777777777777777777777777777777777777777777777777777777"
+      ]
+    }
+  ],
+  "dominance": [],
+  "ties": [
+    [
+      "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ffb:treatment:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ]
+  ],
+  "incomparable": [
+    [
+      "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ffb:treatment:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    ],
+    [
+      "ffb:treatment:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "ffb:treatment:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    ],
+    [
+      "ffb:treatment:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ffb:treatment:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    ]
+  ],
+  "non_dominated": [
+    [
+      "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ffb:treatment:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    ],
+    [
+      "ffb:treatment:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "ffb:treatment:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    ]
+  ]
+}

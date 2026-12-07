@@ -1,0 +1,130 @@
+{% extends "browser_base.html" %}
+{% from "site_chrome.html" import github_mark %}
+{% set title = task.title %}
+{% set lede = "What the task asks for, stage by stage: a plain summary first, the full text behind it." if operator_stages else "Read the repository context, task prompt, and initial stage." %}
+{% block content %}
+<div class="browser-prose task-explainer">
+  <section class="report-section" aria-labelledby="overview-heading">
+    <p class="section-index">Task brief</p>
+    <h2 id="overview-heading">Overview</h2>
+    {% if task.summary_html %}{{ task.summary_html|safe }}{% elif task.goal_html %}{{ task.goal_html|safe }}{% endif %}
+    {% if task.repository and task.repository_href %}
+    <div class="task-repository">
+      <p class="field-label">Repository</p>
+      <a href="{{ task.repository_href }}" target="_blank" rel="noopener">{{ github_mark() }}{{ task.repository }}<span class="visually-hidden"> (opens in a new tab)</span></a>{% if task.commit_href %} · <a href="{{ task.commit_href }}" target="_blank" rel="noopener">pinned commit<span class="visually-hidden"> (opens in a new tab)</span></a> <code>{{ task.upstream_commit[:12] }}</code>{% endif %}
+    </div>
+    {% endif %}
+    <dl class="detail-list task-metadata">
+      <div><dt>Task ID</dt><dd><code>{{ task.task_id }}</code></dd></div>
+      {% if task.language %}<div><dt>Language</dt><dd>{{ task.language }}</dd></div>{% endif %}
+      {% if task.source_supplied %}<div><dt>Starter files</dt><dd>{{ task.source_count_label }}</dd></div>{% endif %}
+      {% if task.stages_supplied %}<div><dt>Lifecycle stages</dt><dd>{{ task.stage_count_label }}</dd></div>{% endif %}
+      {% if task.difficulty %}<div><dt>Difficulty</dt><dd>{{ task.difficulty }}</dd></div>{% endif %}
+    </dl>
+  </section>
+
+  {% if task.contract_html or (task.prompt_html and not task.stages) %}
+  <section class="report-section" aria-labelledby="requirements-heading">
+    <p class="section-index">Task requirements</p>
+    <h2 id="requirements-heading">Requirements</h2>
+    {% if task.prompt_html and not task.stages %}
+    <p class="field-label">Visible prompt</p>
+    {{ task.prompt_html|safe }}
+    {% endif %}
+    {% if task.contract_html %}
+    <div class="task-subsection">
+      <p class="field-label">Interface contract</p>
+      {{ task.contract_html|safe }}
+    </div>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if task.examples_html %}
+  <section class="report-section" aria-labelledby="examples-heading">
+    <p class="section-index">Supplied behavior</p>
+    <h2 id="examples-heading">Examples</h2>
+    {{ task.examples_html|safe }}
+  </section>
+  {% endif %}
+
+  {% if task.source_files %}
+  <section class="report-section" aria-labelledby="source-heading">
+    <p class="section-index">Starting point</p>
+    <h2 id="source-heading">Starter source</h2>
+    {% for source in task.source_files %}
+    <details class="task-source browser-source">
+      <summary>{{ source.path }} · {{ source.language }}</summary>
+      <pre><code>{{ source.content_html|safe }}</code></pre>
+    </details>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if task.stages %}
+  <section class="report-section" aria-labelledby="stages-heading">
+    <p class="section-index">Lifecycle</p>
+    <h2 id="stages-heading">Stages</h2>
+    <ol class="task-stages">
+      {% for stage in task.stages %}
+      {% set sequence = stage.sequence|default(loop.index, true) %}
+      {% set stage_title = stage.title|default(stage.stage_id|default("Stage " ~ sequence, true), true) %}
+      <li class="task-stage-item">
+        {% set sealed = stage.visibility|string|trim|lower in ["sealed", "withheld", "hidden", "not-disclosed", "not disclosed"] %}
+        <div class="task-stage-meta"><span>Stage {{ sequence }}</span>{% if stage.kind %}<span>{{ stage.kind }}</span>{% endif %}{% if stage.visibility %}<span>{% if sealed and operator_stages %}hidden from the agent until stage {{ sequence - 1 }} is saved{% else %}{{ stage.visibility }}{% endif %}</span>{% endif %}</div>
+        <h3>{{ stage_title }}</h3>
+        {% if stage.summary_html %}{{ stage.summary_html|safe }}{% elif stage.summary %}<p class="task-raw-text">{{ stage.summary }}</p>{% endif %}
+        {% if sealed and not operator_stages %}
+        <div class="task-stage-prompt"><p class="field-label">Prompt</p><p class="browser-empty task-empty">Prompt withheld because supplied visibility is {{ stage.visibility }}.</p></div>
+        {% elif stage.prompt_html and operator_stages %}
+        <details class="task-stage-full"><summary>Full task text{% if sequence == 1 %} (what the agent is given){% endif %}</summary>{{ stage.prompt_html|safe }}</details>
+        {% elif stage.prompt_html %}
+        <div class="task-stage-prompt"><p class="field-label">Prompt</p>{{ stage.prompt_html|safe }}</div>
+        {% elif stage.prompt %}
+        <div class="task-stage-prompt"><p class="field-label">Prompt</p><p class="task-raw-text">{{ stage.prompt }}</p></div>
+        {% endif %}
+        {% if stage.checks or stage.check_summaries %}
+        <details class="task-stage-checks"><summary>Checks</summary>
+          <ul>{% for check in stage.checks|default(stage.check_summaries, true) %}<li>{{ check }}</li>{% endfor %}</ul>
+        </details>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% if task.limitations %}
+  <section class="report-section" aria-labelledby="limitations-heading">
+    <p class="section-index">Interpretation boundary</p>
+    <h2 id="limitations-heading">Limitations</h2>
+    {% if task.limitations is string %}
+    <ul class="limitations"><li>{{ task.limitations }}</li></ul>
+    {% else %}
+    <ul class="limitations">{% for item in task.limitations %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if task_reports and not hide_runs %}
+  <section class="report-section" aria-labelledby="reports-heading">
+    <p class="section-index">Retained evidence</p>
+    <h2 id="reports-heading">Saved reports</h2>
+    <ul class="link-list">{% for report in task_reports %}<li><a href="{{ report.report_href }}">{{ report.title }}</a></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% if task.provenance %}
+  <section class="report-section" aria-labelledby="provenance-heading">
+    <p class="section-index">Traceability</p>
+    <h2 id="provenance-heading">Provenance</h2>
+    <details class="task-provenance">
+      <summary>Show provenance</summary>
+      <dl class="detail-list">
+        {% for key, value in task.provenance.items() %}<div><dt>{{ key|replace("_", " ")|replace("-", " ")|title }}</dt><dd><code>{{ value }}</code></dd></div>{% endfor %}
+      </dl>
+    </details>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

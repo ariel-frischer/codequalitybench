@@ -1,0 +1,24 @@
+{
+  "metric_id": "latency_seconds",
+  "population": "eligible_full_outcomes",
+  "units": "seconds",
+  "expected_count": 3,
+  "observed_count": 2,
+  "missing_count": 1,
+  "missingness_counts": {
+    "censored": 1
+  },
+  "values": [
+    "0",
+    "20"
+  ],
+  "minimum": "0",
+  "maximum": "20",
+  "median": "10",
+  "mean": "10",
+  "receipt_ids": [
+    "ffb:metric-receipt:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "ffb:metric-receipt:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "ffb:metric-receipt:sha256:3333333333333333333333333333333333333333333333333333333333333333"
+  ]
+}

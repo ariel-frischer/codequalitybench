@@ -1,0 +1,101 @@
+{# What each arm was told, per study. The text is hand-written, so it is keyed by the study's version label. #}
+{% macro instructions(version) %}
+  {% if version == "v0.4" %}
+  <section class="instructions" id="instructions" aria-labelledby="instructions-heading">
+    <div class="container">
+      <header class="split-head">
+        <h2 id="instructions-heading" class="split-a">What the agent was told</h2>
+        <p class="lead split-b">Each arm got the same task. The only difference was a short instruction file placed before it. The full files are in <code>benchmarks/instruction-sets/</code>.</p>
+      </header>
+      <ol class="arms arms--current">
+          <li class="arm a-plain">
+            <h3>Plain</h3>
+            <p>The task and nothing else. Every study compares against this.</p>
+          </li>
+          <li class="arm a-rules">
+            <h3>Principles: three named design principles, 211 words</h3>
+            <p>Used in study v0.4. The file opens by saying the task’s instructions take precedence, and that each principle comes with its reason so the agent can judge when it applies. It does not mention the reviewer or its rubric.</p>
+            <p class="arm-origin"><strong>Where they came from.</strong> They are long-standing general principles, not written from these three tasks. That is the difference from the feedback rules of study v0.3, which were written from reviewer comments on the same tasks.</p>
+            <ol class="rules">
+              <li>Single source of truth (DRY). Keep a rule or fact in one place when its uses must change together. Why: when the rule changes, a second copy is the one that gets missed, and the two then disagree silently. Similar code that serves different rules should stay separate, because merging it ties together changes that have nothing to do with each other.</li>
+              <li>Information hiding. Keep decisions about a representation with the code that owns it. Why: callers that know how data is stored must all be found and edited when the storage changes, and until then they can break its invariants. Expose the representation when callers are meant to use it directly; a wrapper that just passes it through adds code to read and hides nothing.</li>
+              <li>YAGNI. Solve the cases the task requires. Why: a layer built for an imagined variant must be read, tested and kept working by everyone who touches the code, and the variant that eventually arrives rarely has the shape that was guessed. Add indirection when it simplifies a current case or fulfills an explicit contract; otherwise leave that decision to the change that needs it.</li>
+            </ol>
+          </li>
+        </ol>
+    </div>
+  </section>
+  {% endif %}
+  {% if version == "v0.1" %}
+  <section class="instructions" aria-labelledby="instructions-heading">
+    <div class="container">
+      <header class="split-head">
+        <h2 id="instructions-heading" class="split-a">What the agent was told</h2>
+        <p class="lead split-b">Each arm got the same task. The only difference was a short instruction file placed before it.</p>
+      </header>
+      <ol class="arms">
+          <li class="arm a-plain">
+            <h3>Plain</h3>
+            <p>The task and nothing else. This is the baseline the other two are compared with.</p>
+          </li>
+          <li class="arm a-plan">
+            <h3>Plan first: write <code>plan.md</code> before any code</h3>
+            <p>The agent must finish a written plan before it edits a file. The plan lists every requirement with a concrete scenario that would break it, the code that owns the state involved and how the design holds it. It lists each existing public behaviour the change touches, and each rejected alternative with the requirement it would fail. Every breaking scenario then gets a test, and the plan is deleted before the agent finishes.</p>
+          </li>
+          <li class="arm a-rules">
+            <h3>Design rules: eight rules, about a page</h3>
+            <p>The rules say they win over the habit of keeping changes small.</p>
+            <ol class="rules">
+              <li>Existing tests stay green and untouched.</li>
+              <li>Existing public behaviour and extension points are preserved.</li>
+              <li>No new dependencies.</li>
+              <li>Each invariant has one owner. If existing code keeps state in the wrong place, restructure it instead of reconciling copies; a smaller diff is not a reason to keep it.</li>
+              <li>Proportionate design: no abstractions, hooks or settings for requirements nobody stated.</li>
+              <li>Every new behaviour has focused tests, including its failure paths, that assert public behaviour.</li>
+              <li>Intent and non-obvious invariants are documented where they are used.</li>
+              <li>Fix root causes; no duplicated logic and no special cases for tests.</li>
+            </ol>
+          </li>
+        </ol>
+        <div class="arms-note panels">
+          <div>
+            <h3>What differed for the strong model</h3>
+            <p>Fable’s rules were a longer version of the same file. It also named the reviewer’s six qualities as the design target and set limits on complexity and duplication. Its plan-first version added the plan as one more rule. DeepSeek’s files left the reviewer’s qualities out.</p>
+          </div>
+        </div>
+    </div>
+  </section>
+  {% endif %}
+  {% if version == "v0.3" %}
+  <section class="instructions" aria-labelledby="instructions-heading">
+    <div class="container">
+      <header class="split-head">
+        <h2 id="instructions-heading" class="split-a">What the agent was told</h2>
+        <p class="lead split-b">Each arm got the same task. The only difference was a short instruction file placed before it.</p>
+      </header>
+      <ol class="arms arms--current">
+          <li class="arm a-plain">
+            <h3>Plain</h3>
+            <p>The task and nothing else. This is the baseline the rules arm is compared with.</p>
+          </li>
+          <li class="arm a-rules">
+            <h3>Feedback rules: eight working instructions, under 200 words</h3>
+            <p>Each rule names one concrete habit instead of a quality to aim for, and none of them mentions the reviewer or its rubric.</p>
+            <p class="arm-origin"><strong>Where they came from.</strong> From review feedback on these same three repositories. We read all 80 low-scored reviewer comments from the cheap-model runs of study v0.1; six faults kept repeating, and each became one of rules 1 to 6. Rules 7 and 8, on scope and tests, were not traced to those comments.</p>
+            <p class="arm-origin"><strong>What that limits.</strong> The rules were written from these three tasks and then tested on them, so part of the gain is circular. They have not been tried on other repositories, and rules 5 and 6 only matter for code that keeps state, runs concurrently or hands out handles.</p>
+            <ol class="rules">
+              <li>Store each fact once. Before adding a field, flag or counter, check whether it can be computed from state that already exists.</li>
+              <li>A helper finishes the job. If callers must remember a follow-up step after calling it, move that step inside.</li>
+              <li>Keep your bookkeeping in your own object. Do not add fields to objects you were handed, read another class’s private fields or check its concrete type.</li>
+              <li>One implementation per rule. If the code base already computes something, call it.</li>
+              <li>Steps that must stay consistent happen together: under one lock, or in a cleanup that still completes when a callback raises.</li>
+              <li>What you return to callers is opaque. Never hand out the internal record itself.</li>
+              <li>Add nothing that was not asked for: no extra setters, aliases, modes or options.</li>
+              <li>New behaviour gets tests that check public behaviour, including the failure paths. Existing tests stay as they are.</li>
+            </ol>
+          </li>
+        </ol>
+    </div>
+  </section>
+  {% endif %}
+{% endmacro %}

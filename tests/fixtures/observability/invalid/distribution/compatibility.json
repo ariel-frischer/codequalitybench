@@ -1,0 +1,189 @@
+{
+  "bundle": {
+    "as_of": "2026-08-27T00:00:00Z",
+    "compatibility_metadata": {
+      "adapter": "1.0.0",
+      "bundle": "1.0.0",
+      "consumer": "2.0.0",
+      "producer": "1.0.0",
+      "profile": "1.0.0",
+      "receipt": "1.0.0",
+      "reducer": "1.0.0",
+      "report": "1.0.0",
+      "schema": "1.0.0"
+    },
+    "drill_down": {
+      "artifact_ids": [
+        "ffb:evidence-artifact:sha256:2222222222222222222222222222222222222222222222222222222222222222"
+      ],
+      "receipt_ids": [
+        "ffb:metric-receipt:sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      ],
+      "report_ids": [
+        "ffb:aggregate-report:sha256:4444444444444444444444444444444444444444444444444444444444444444"
+      ]
+    },
+    "entries": [
+      {
+        "byte_size": 23,
+        "checksum": "sha256:ab72b8e3be67e65290bef7ba9fbe2bce2d9bc69f7100907b9502a4aba2945a5f",
+        "content_kind": "artifact",
+        "logical_path": "artifacts/result.txt",
+        "media_type": "text/plain",
+        "policy": {
+          "deletion_eligible": false,
+          "distribution": "distributable",
+          "expires_at": null,
+          "legal_hold": false,
+          "redaction": "not_required",
+          "retention": "standard",
+          "review_status": "approved"
+        },
+        "record_id": "ffb:evidence-artifact:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "redaction_attestation_id": null,
+        "secret_scan": {
+          "finding_count": 0,
+          "rule_set": "factoryflowbench-offline-secrets-v1",
+          "status": "clean"
+        }
+      },
+      {
+        "byte_size": 20,
+        "checksum": "sha256:705f5e244229493ee06e69f5af0b066b5d0aa1eb92548a8d1d98bd81953371ea",
+        "content_kind": "compatibility-metadata",
+        "logical_path": "compatibility/versions.json",
+        "media_type": "application/json",
+        "policy": {
+          "deletion_eligible": false,
+          "distribution": "distributable",
+          "expires_at": null,
+          "legal_hold": false,
+          "redaction": "not_required",
+          "retention": "standard",
+          "review_status": "approved"
+        },
+        "record_id": null,
+        "redaction_attestation_id": null,
+        "secret_scan": {
+          "finding_count": 0,
+          "rule_set": "factoryflowbench-offline-secrets-v1",
+          "status": "clean"
+        }
+      },
+      {
+        "byte_size": 33,
+        "checksum": "sha256:ef940097ed7bb54b63bcaa7d7f08ac7c2df169e7cd1e5e0a407586f19e16ebc1",
+        "content_kind": "policy",
+        "logical_path": "policies/distribution.json",
+        "media_type": "application/json",
+        "policy": {
+          "deletion_eligible": false,
+          "distribution": "distributable",
+          "expires_at": null,
+          "legal_hold": false,
+          "redaction": "not_required",
+          "retention": "standard",
+          "review_status": "approved"
+        },
+        "record_id": null,
+        "redaction_attestation_id": null,
+        "secret_scan": {
+          "finding_count": 0,
+          "rule_set": "factoryflowbench-offline-secrets-v1",
+          "status": "clean"
+        }
+      },
+      {
+        "byte_size": 26,
+        "checksum": "sha256:f2fc28aec45ce01edbb84be6ce386182acce543a0d1779828669085e56678091",
+        "content_kind": "receipt",
+        "logical_path": "receipts/metric.json",
+        "media_type": "application/json",
+        "policy": {
+          "deletion_eligible": false,
+          "distribution": "distributable",
+          "expires_at": null,
+          "legal_hold": false,
+          "redaction": "not_required",
+          "retention": "standard",
+          "review_status": "approved"
+        },
+        "record_id": "ffb:metric-receipt:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "redaction_attestation_id": null,
+        "secret_scan": {
+          "finding_count": 0,
+          "rule_set": "factoryflowbench-offline-secrets-v1",
+          "status": "clean"
+        }
+      },
+      {
+        "byte_size": 28,
+        "checksum": "sha256:d40b7298adee12c8994fe51740af230317a573e038c8aa2976c47bc428bd0c3e",
+        "content_kind": "report",
+        "logical_path": "reports/aggregate.json",
+        "media_type": "application/json",
+        "policy": {
+          "deletion_eligible": false,
+          "distribution": "distributable",
+          "expires_at": null,
+          "legal_hold": false,
+          "redaction": "not_required",
+          "retention": "standard",
+          "review_status": "approved"
+        },
+        "record_id": "ffb:aggregate-report:sha256:4444444444444444444444444444444444444444444444444444444444444444",
+        "redaction_attestation_id": null,
+        "secret_scan": {
+          "finding_count": 0,
+          "rule_set": "factoryflowbench-offline-secrets-v1",
+          "status": "clean"
+        }
+      },
+      {
+        "byte_size": 18,
+        "checksum": "sha256:9091a8164f97eaca182b3d06d0e5a59e923c880ebc0148056c453c651f5b46cb",
+        "content_kind": "schema",
+        "logical_path": "schemas/report.schema.json",
+        "media_type": "application/json",
+        "policy": {
+          "deletion_eligible": false,
+          "distribution": "distributable",
+          "expires_at": null,
+          "legal_hold": false,
+          "redaction": "not_required",
+          "retention": "standard",
+          "review_status": "approved"
+        },
+        "record_id": null,
+        "redaction_attestation_id": null,
+        "secret_scan": {
+          "finding_count": 0,
+          "rule_set": "factoryflowbench-offline-secrets-v1",
+          "status": "clean"
+        }
+      }
+    ],
+    "id": "ffb:distributable-bundle:sha256:d92c9ec8517e04099fbc995517daa0334ee6fe00ed53c75711b95b3ccb93fded",
+    "inventory_checksum": "sha256:3ca97671ab5bc2cdf5c489337f406fc832be0a401df9f7e0eb3198f0f5f64dda",
+    "profile": {
+      "level": "core",
+      "version": "1.0.0"
+    },
+    "record_kind": "distributable-bundle",
+    "redaction_attestations": [],
+    "schema_version": "1.0.0",
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "case": "compatibility",
+  "content_utf8": {
+    "artifacts/result.txt": "safe invented artifact\n",
+    "compatibility/versions.json": "{\"version\":\"1.0.0\"}\n",
+    "policies/distribution.json": "{\"distribution\":\"distributable\"}\n",
+    "receipts/metric.json": "{\"kind\":\"metric-receipt\"}\n",
+    "reports/aggregate.json": "{\"kind\":\"aggregate-report\"}\n",
+    "schemas/report.schema.json": "{\"type\":\"object\"}\n"
+  },
+  "expected_codes": [
+    "CHECK-DISTRIBUTABLE-BUNDLE"
+  ]
+}

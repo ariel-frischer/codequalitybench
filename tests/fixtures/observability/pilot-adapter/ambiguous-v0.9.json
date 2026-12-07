@@ -1,0 +1,10 @@
+{
+  "artifact_kind": "factoryflowbench-pilot-observation",
+  "schema_version": "0.9.0",
+  "study_name": "invented-pilot-study",
+  "task": "parcel-status-lifecycle",
+  "run_number": 2,
+  "arm": "direct-workflow",
+  "result_status": "completed",
+  "score": "1"
+}

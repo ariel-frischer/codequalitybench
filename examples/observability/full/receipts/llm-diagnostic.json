@@ -1,0 +1,69 @@
+{
+  "eligibility": {
+    "correctness": true,
+    "eligible": false,
+    "reason": "source-specific judgment cannot set scoring eligibility",
+    "safety": true,
+    "state": "indeterminate"
+  },
+  "id": "ffb:metric-receipt:sha256:58be2a12c977cef974a4553361c8a6a6ce6516caaabb7e110ee3d625371134d5",
+  "inputs": [
+    {
+      "eligibility": {
+        "correctness": true,
+        "eligible": false,
+        "reason": "review evidence is diagnostic until gate-first aggregation",
+        "safety": true,
+        "state": "indeterminate"
+      },
+      "missingness": {
+        "reason": "source artifact is cited rather than numerically reduced",
+        "state": "not_applicable"
+      },
+      "source_id": "ffb:evidence-artifact:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "units": "judgment"
+    }
+  ],
+  "method_contract": {
+    "analysis_plan_id": "ffb:analysis-plan:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "authority": "diagnostic_only",
+    "calibration": "not_calibrated; diagnostic fixture only",
+    "configuration": {
+      "temperature": "0"
+    },
+    "diagnostic_only": true,
+    "method_id": "diagnostic-llm-rubric",
+    "method_version": "1.0.0",
+    "model_id": "offline-fixture-model",
+    "model_version": "fixture-1",
+    "predeclared": true,
+    "presentation_order": [
+      "ffb:evidence-artifact:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+    ],
+    "prompt_checksum": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "repetition": 0,
+    "rubric_id": "ffb:rubric:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+    "rubric_version": "1.0.0"
+  },
+  "metric_id": "maintainer_review",
+  "record_kind": "metric-receipt",
+  "result": {
+    "judgment": "prefers_failed_outcome",
+    "missingness": {
+      "reason": "diagnostic judgment present",
+      "state": "observed"
+    },
+    "rationale": "Preference is retained only to test the authority boundary.",
+    "uncertainty": "uncalibrated"
+  },
+  "schema_version": "1.0.0",
+  "source_kind": "diagnostic_llm_judgment",
+  "source_references": [
+    "ffb:evidence-artifact:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+  ],
+  "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "uncertainty_contribution": {
+    "reason": "individual source receipt remains available to aggregation",
+    "status": "contributes"
+  }
+}

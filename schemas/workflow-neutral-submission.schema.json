@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://factoryflowbench.local/schemas/workflow-neutral-submission.schema.json",
+  "$defs": {
+    "identity": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "description": "Optional versioned workflow-neutral submission and comparison declaration; no execution authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "workflow-neutral-submission-v1"
+    },
+    "repository_snapshot": {
+      "$ref": "#/$defs/identity"
+    },
+    "stage_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "stage_prompt_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "final_repository_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "stage_2_disclosure": {
+      "const": "sealed_until_authorized_transition"
+    },
+    "verifier_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "scoring_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "artifact_adaptability",
+            "workflow"
+          ]
+        },
+        "arms": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "controls": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "harness": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "environment": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "tools": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "uniqueItems": true
+                  },
+                  "permissions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "uniqueItems": true
+                  },
+                  "context": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "human_steering": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "budgets": {
+                    "type": "object",
+                    "minProperties": 1
+                  }
+                },
+                "required": [
+                  "model",
+                  "harness",
+                  "environment",
+                  "tools",
+                  "permissions",
+                  "budgets",
+                  "context",
+                  "human_steering"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "controls"
+            ]
+          }
+        },
+        "unequal_controls": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "model",
+              "harness",
+              "environment",
+              "tools",
+              "permissions",
+              "budgets",
+              "context",
+              "human_steering"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "matched": {
+          "type": "boolean"
+        },
+        "handoff": {
+          "enum": [
+            "requirements_and_stage_prompt_only",
+            "declared_workflow_context"
+          ]
+        },
+        "treatment_dimensions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "harness",
+              "context"
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "arms",
+        "unequal_controls",
+        "matched",
+        "handoff"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "workflow"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "treatment_dimensions"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "treatment_dimensions"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "version",
+    "repository_snapshot",
+    "stage_id",
+    "stage_prompt_digest",
+    "final_repository_digest",
+    "stage_2_disclosure",
+    "verifier_id",
+    "scoring_id"
+  ]
+}

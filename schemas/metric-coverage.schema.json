@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://factoryflowbench.dev/schemas/metric-coverage.schema.json",
+  "title": "Metric coverage presentation",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "presentation",
+    "rows",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "presentation": {
+      "const": "non-canonical-diagnostic"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "dimension",
+          "metric_key",
+          "raw_value",
+          "unit",
+          "baseline",
+          "class",
+          "field_state",
+          "availability",
+          "reason",
+          "available_coverage",
+          "required_coverage",
+          "references",
+          "limitations",
+          "calibration",
+          "provenance",
+          "raw_value_reason",
+          "unit_reason",
+          "baseline_reason",
+          "class_reason",
+          "coverage_reason",
+          "available_sources",
+          "required_sources"
+        ],
+        "properties": {
+          "dimension": {
+            "type": "string"
+          },
+          "metric_key": {
+            "type": "string"
+          },
+          "raw_value": {},
+          "unit": {
+            "type": [
+              "string",
+              "object",
+              "null"
+            ]
+          },
+          "baseline": {
+            "type": "null"
+          },
+          "class": {
+            "enum": [
+              "measured",
+              "proxy",
+              "deferred"
+            ]
+          },
+          "field_state": {
+            "type": "string"
+          },
+          "availability": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "available_coverage": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "required_coverage": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "calibration": {
+            "type": "object",
+            "properties": {
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "state": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "quality_score_state": {
+                "type": "string",
+                "minLength": 1
+              },
+              "quality_score_reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "identity": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "purpose",
+              "state",
+              "reason",
+              "quality_score_state",
+              "quality_score_reason",
+              "identity"
+            ]
+          },
+          "provenance": {
+            "type": "string"
+          },
+          "raw_value_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "unit_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "baseline_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "class_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "coverage_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "available_sources": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "required_sources": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

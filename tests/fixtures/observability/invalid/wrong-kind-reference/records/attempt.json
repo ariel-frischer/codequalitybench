@@ -1,0 +1,15 @@
+{
+  "id": "ffb:attempt:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+  "ordinal": 0,
+  "record_kind": "attempt",
+  "schema_version": "1.0.0",
+  "selection_disposition": "primary",
+  "stage_observation_id": "ffb:stage-observation:sha256:4444444444444444444444444444444444444444444444444444444444444444",
+  "start_state": "started",
+  "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "terminal_state": "completed",
+  "trajectory_ids": [
+    "ffb:execution-trajectory:sha256:6666666666666666666666666666666666666666666666666666666666666666"
+  ],
+  "treatment_outcome_id": "ffb:treatment-outcome:sha256:3333333333333333333333333333333333333333333333333333333333333333"
+}

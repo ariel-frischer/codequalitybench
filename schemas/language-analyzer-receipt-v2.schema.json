@@ -1,0 +1,742 @@
+{
+  "$defs": {
+    "metric": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "state": {
+                "const": "observed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "ranges": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "end_line": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "path": {
+                "maxLength": 4096,
+                "minLength": 1,
+                "type": "string"
+              },
+              "start_line": {
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "path",
+              "start_line",
+              "end_line"
+            ],
+            "type": "object"
+          },
+          "maxItems": 10000,
+          "type": "array"
+        },
+        "reason": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "observed",
+            "unsupported",
+            "error",
+            "not_requested"
+          ]
+        },
+        "tool": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {}
+      },
+      "required": [
+        "state",
+        "value",
+        "unit",
+        "tool",
+        "reason",
+        "ranges"
+      ],
+      "type": "object"
+    },
+    "repository_profile": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "repository-aware-analysis-profile-v1"
+        },
+        "name": {
+          "const": "repository-aware-v1"
+        },
+        "language": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_paths": {
+          "additionalProperties": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$",
+            "type": "string"
+          },
+          "maxProperties": 256,
+          "propertyNames": {
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$"
+          },
+          "type": "object"
+        },
+        "support_files": {
+          "items": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$",
+            "type": "string"
+          },
+          "maxItems": 256,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "config_files": {
+          "items": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$",
+            "type": "string"
+          },
+          "maxItems": 256,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "network": {
+          "const": "disabled"
+        },
+        "candidate_config_execution": {
+          "const": "disabled"
+        },
+        "plugins": {
+          "const": "disabled"
+        },
+        "id": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "name",
+        "language",
+        "source_paths",
+        "support_files",
+        "config_files",
+        "network",
+        "candidate_config_execution",
+        "plugins",
+        "id"
+      ],
+      "type": "object"
+    },
+    "comparison_scope": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "comparable",
+            "withheld"
+          ]
+        },
+        "unchanged": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "introduced": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resolved": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "unchanged",
+        "introduced",
+        "resolved",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "upstream_comparison": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "language-analyzer-upstream-comparison-v1"
+        },
+        "state": {
+          "enum": [
+            "comparable",
+            "withheld",
+            "unavailable"
+          ]
+        },
+        "baseline_receipt_id": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "baseline_source_digest": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "profile_digest": {
+          "anyOf": [
+            {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scopes": {
+          "additionalProperties": false,
+          "properties": {
+            "lint_findings": {
+              "$ref": "#/$defs/comparison_scope"
+            },
+            "type_findings": {
+              "$ref": "#/$defs/comparison_scope"
+            },
+            "duplication": {
+              "$ref": "#/$defs/comparison_scope"
+            }
+          },
+          "required": [
+            "lint_findings",
+            "type_findings",
+            "duplication"
+          ],
+          "type": "object"
+        },
+        "limitations": {
+          "items": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "state",
+        "baseline_receipt_id",
+        "baseline_source_digest",
+        "profile_digest",
+        "scopes",
+        "limitations"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://factoryflowbench.local/schemas/language-analyzer-receipt-v2.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Shape validation for repository-aware analyzer evidence. The pure receipt validator additionally verifies content identities, source/configuration/baseline/upstream binding, exact selection and source ranges. No calibrated quality score or gate authority.",
+  "properties": {
+    "baseline_analysis_digest": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "baseline_digest": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "baseline_files": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "additionalProperties": false,
+            "properties": {
+              "digest": {
+                "pattern": "^sha256:[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "lines": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "digest",
+              "lines"
+            ],
+            "type": "object"
+          },
+          "maxProperties": 256,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "baseline_receipt_id": {
+      "anyOf": [
+        {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "churn": {
+      "$ref": "#/$defs/metric"
+    },
+    "context": {
+      "additionalProperties": false,
+      "properties": {
+        "lifecycle_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "stage_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "stage_identity": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        },
+        "task_id": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "lifecycle_id",
+        "stage_id",
+        "stage_identity"
+      ],
+      "type": "object"
+    },
+    "deltas": {
+      "additionalProperties": false,
+      "properties": {
+        "blank_loc": {
+          "$ref": "#/$defs/metric"
+        },
+        "cognitive_complexity": {
+          "$ref": "#/$defs/metric"
+        },
+        "comment_loc": {
+          "$ref": "#/$defs/metric"
+        },
+        "coupling": {
+          "$ref": "#/$defs/metric"
+        },
+        "coverage": {
+          "$ref": "#/$defs/metric"
+        },
+        "cyclomatic_complexity": {
+          "$ref": "#/$defs/metric"
+        },
+        "dependency_cycles": {
+          "$ref": "#/$defs/metric"
+        },
+        "duplication": {
+          "$ref": "#/$defs/metric"
+        },
+        "file_size": {
+          "$ref": "#/$defs/metric"
+        },
+        "function_size": {
+          "$ref": "#/$defs/metric"
+        },
+        "lint_findings": {
+          "$ref": "#/$defs/metric"
+        },
+        "maintainability_index": {
+          "$ref": "#/$defs/metric"
+        },
+        "mutation": {
+          "$ref": "#/$defs/metric"
+        },
+        "nesting_depth": {
+          "$ref": "#/$defs/metric"
+        },
+        "physical_loc": {
+          "$ref": "#/$defs/metric"
+        },
+        "source_loc": {
+          "$ref": "#/$defs/metric"
+        },
+        "type_findings": {
+          "$ref": "#/$defs/metric"
+        }
+      },
+      "required": [
+        "physical_loc",
+        "source_loc",
+        "comment_loc",
+        "blank_loc",
+        "file_size",
+        "function_size",
+        "cyclomatic_complexity",
+        "nesting_depth",
+        "duplication",
+        "lint_findings",
+        "type_findings",
+        "cognitive_complexity",
+        "dependency_cycles",
+        "coupling",
+        "coverage",
+        "mutation",
+        "maintainability_index"
+      ],
+      "type": "object"
+    },
+    "files": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "digest": {
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "lines": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "digest",
+          "lines"
+        ],
+        "type": "object"
+      },
+      "maxProperties": 256,
+      "type": "object"
+    },
+    "id": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "language": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "type": "string"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "blank_loc": {
+          "$ref": "#/$defs/metric"
+        },
+        "cognitive_complexity": {
+          "$ref": "#/$defs/metric"
+        },
+        "comment_loc": {
+          "$ref": "#/$defs/metric"
+        },
+        "coupling": {
+          "$ref": "#/$defs/metric"
+        },
+        "coverage": {
+          "$ref": "#/$defs/metric"
+        },
+        "cyclomatic_complexity": {
+          "$ref": "#/$defs/metric"
+        },
+        "dependency_cycles": {
+          "$ref": "#/$defs/metric"
+        },
+        "duplication": {
+          "$ref": "#/$defs/metric"
+        },
+        "file_size": {
+          "$ref": "#/$defs/metric"
+        },
+        "function_size": {
+          "$ref": "#/$defs/metric"
+        },
+        "lint_findings": {
+          "$ref": "#/$defs/metric"
+        },
+        "maintainability_index": {
+          "$ref": "#/$defs/metric"
+        },
+        "mutation": {
+          "$ref": "#/$defs/metric"
+        },
+        "nesting_depth": {
+          "$ref": "#/$defs/metric"
+        },
+        "physical_loc": {
+          "$ref": "#/$defs/metric"
+        },
+        "source_loc": {
+          "$ref": "#/$defs/metric"
+        },
+        "type_findings": {
+          "$ref": "#/$defs/metric"
+        }
+      },
+      "required": [
+        "physical_loc",
+        "source_loc",
+        "comment_loc",
+        "blank_loc",
+        "file_size",
+        "function_size",
+        "cyclomatic_complexity",
+        "nesting_depth",
+        "duplication",
+        "lint_findings",
+        "type_findings",
+        "cognitive_complexity",
+        "dependency_cycles",
+        "coupling",
+        "coverage",
+        "mutation",
+        "maintainability_index"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "language-analyzer-receipt-v2"
+    },
+    "selection": {
+      "additionalProperties": false,
+      "properties": {
+        "excluded": {
+          "additionalProperties": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "included": {
+          "items": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "profile": {
+          "const": "source-only-v1"
+        }
+      },
+      "required": [
+        "profile",
+        "included",
+        "excluded"
+      ],
+      "type": "object"
+    },
+    "source_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "tools": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "version": {
+                  "const": "unknown"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "output": {
+                  "properties": {
+                    "state": {
+                      "const": "error"
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ]
+                }
+              }
+            }
+          }
+        ],
+        "properties": {
+          "configuration": {
+            "type": "object"
+          },
+          "configuration_digest": {
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "normalized_output_digest": {
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "output": {
+            "type": "object"
+          },
+          "version": {
+            "pattern": "^(?:(?:go)?[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?|unknown)$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "configuration",
+          "output",
+          "configuration_digest",
+          "normalized_output_digest"
+        ],
+        "type": "object"
+      },
+      "maxProperties": 20,
+      "type": "object"
+    },
+    "analysis_profile": {
+      "$ref": "#/$defs/repository_profile"
+    },
+    "upstream_comparison": {
+      "$ref": "#/$defs/upstream_comparison"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "context",
+    "language",
+    "source_digest",
+    "files",
+    "baseline_digest",
+    "baseline_receipt_id",
+    "baseline_analysis_digest",
+    "baseline_files",
+    "selection",
+    "tools",
+    "metrics",
+    "deltas",
+    "churn",
+    "limitations",
+    "analysis_profile",
+    "upstream_comparison"
+  ],
+  "title": "Repository-aware raw language analyzer receipt",
+  "type": "object"
+}

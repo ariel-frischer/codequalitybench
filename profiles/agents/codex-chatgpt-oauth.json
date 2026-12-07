@@ -1,0 +1,13 @@
+{
+  "schema_version": "1",
+  "profile_id": "codex-chatgpt-oauth",
+  "status": "future-only-disabled",
+  "agent": "codex-cli",
+  "auth_mode": "chatgpt-oauth",
+  "enabled": false,
+  "execution_authorized": false,
+  "credential_material": "absent",
+  "credential_source": "existing-user-codex-login-at-authorized-runtime",
+  "model_policy": "pin-explicitly-before-authorized-run",
+  "runner_boundary": "adapter-only"
+}

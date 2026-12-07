@@ -1,0 +1,178 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/analysis-plan.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "identity": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "treatment": {
+      "additionalProperties": false,
+      "properties": {
+        "treatment_id": {
+          "$ref": "#/$defs/identity"
+        },
+        "treatment_kind": {
+          "enum": [
+            "outer_workflow",
+            "model",
+            "inner_harness",
+            "multiple"
+          ]
+        }
+      },
+      "required": [
+        "treatment_kind",
+        "treatment_id"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Immutable, outcome-independent selection and interpretation rules for one controlled study.",
+  "properties": {
+    "created_before_outcomes": {
+      "const": true
+    },
+    "exclusion_rules": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "condition": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "disposition": {
+            "enum": [
+              "retain_as_failed",
+              "retain_as_missing",
+              "exclude_before_outcomes"
+            ]
+          },
+          "rule_id": {
+            "$ref": "#/$defs/identity"
+          }
+        },
+        "required": [
+          "rule_id",
+          "condition",
+          "disposition"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "id": {
+      "pattern": "^ffb:analysis-plan:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "metric_ids": {
+      "items": {
+        "$ref": "#/$defs/identity"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "missingness_policy": {
+      "const": "retain_all_predeclared_arms_with_explicit_disposition"
+    },
+    "non_executable": {
+      "const": true
+    },
+    "replicate_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "required_lifecycle_stage_ids": {
+      "items": {
+        "pattern": "^ffb:lifecycle-stage:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "review_protocol_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "rubric_ids": {
+      "items": {
+        "$ref": "#/$defs/identity"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "selection_locked": {
+      "const": true
+    },
+    "study_kind": {
+      "enum": [
+        "workflow_comparison",
+        "model_comparison",
+        "harness_comparison",
+        "interaction_generalization"
+      ]
+    },
+    "task_lifecycle_ids": {
+      "items": {
+        "pattern": "^ffb:task-lifecycle:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "treatments": {
+      "items": {
+        "$ref": "#/$defs/treatment"
+      },
+      "minItems": 2,
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "created_before_outcomes",
+    "selection_locked",
+    "study_kind",
+    "task_lifecycle_ids",
+    "replicate_ids",
+    "required_lifecycle_stage_ids",
+    "metric_ids",
+    "rubric_ids",
+    "review_protocol_id",
+    "exclusion_rules",
+    "missingness_policy",
+    "treatments",
+    "non_executable"
+  ],
+  "title": "Predeclared analysis plan",
+  "type": "object",
+  "x-identity-components": [
+    "schema_version",
+    "created_before_outcomes",
+    "selection_locked",
+    "study_kind",
+    "task_lifecycle_ids",
+    "replicate_ids",
+    "required_lifecycle_stage_ids",
+    "metric_ids",
+    "rubric_ids",
+    "review_protocol_id",
+    "exclusion_rules",
+    "missingness_policy",
+    "treatments",
+    "non_executable"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "reserved": {
+    "sha256:8e95511cf5308b985045edb76d8edde8837bea445570bb0f5a64a81b00e5a803": {
+      "model": "gpt-5.6-luna",
+      "status": "active"
+    },
+    "sha256:902003a05f5dc3ac121578c55769061268ede702ac64b7b083190696e546a1c9": {
+      "model": "gpt-5.6-luna",
+      "status": "active"
+    }
+  }
+}

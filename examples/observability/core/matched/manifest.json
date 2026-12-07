@@ -1,0 +1,27 @@
+{
+  "covered_cases": [
+    "completed",
+    "failed_correctness",
+    "partially_observed",
+    "censored",
+    "missing",
+    "unmatched",
+    "multiple_attempts",
+    "stopped_attempt",
+    "primary_attempt",
+    "later_stage_structural_missingness"
+  ],
+  "expected_matched_summary_path": "expected-matched-summary.json",
+  "expected_stage_summary_path": "expected-stage-summary.json",
+  "fixture_id": "core-matched-longitudinal-v1",
+  "identity_separation": [
+    "matched_replicate",
+    "treatment_outcome",
+    "technical_seed",
+    "attempt",
+    "execution_trajectory"
+  ],
+  "profile": "core",
+  "records_path": "records.json",
+  "schema_version": "1.0.0"
+}

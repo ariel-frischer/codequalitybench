@@ -1,0 +1,518 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/metric-receipt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "eligibility": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {"state": {"const": "eligible"}},
+            "required": ["state"]
+          },
+          "then": {
+            "properties": {
+              "correctness": {"const": true},
+              "eligible": {"const": true},
+              "safety": {"const": true}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {"state": {"enum": ["ineligible", "indeterminate"]}},
+            "required": ["state"]
+          },
+          "then": {"properties": {"eligible": {"const": false}}}
+        }
+      ],
+      "properties": {
+        "correctness": {"type": "boolean"},
+        "eligible": {"type": "boolean"},
+        "reason": {"minLength": 1, "type": "string"},
+        "safety": {"type": "boolean"},
+        "state": {
+          "enum": ["eligible", "ineligible", "indeterminate"],
+          "type": "string"
+        }
+      },
+      "required": ["correctness", "safety", "state", "eligible", "reason"],
+      "type": "object"
+    },
+    "missingness": {
+      "$ref": "observability-common.schema.json#/$defs/missingness_disposition"
+    },
+    "identity": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "decimal_string": {
+      "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?$",
+      "type": "string"
+    },
+    "scalar": {
+      "type": ["boolean", "integer", "string"]
+    },
+    "configuration": {
+      "additionalProperties": {"$ref": "#/$defs/scalar"},
+      "type": "object"
+    },
+    "reducer_input": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "missingness": {
+                "properties": {"state": {"const": "observed"}},
+                "required": ["state"]
+              }
+            },
+            "required": ["missingness"]
+          },
+          "then": {"required": ["value"]},
+          "else": {"not": {"required": ["value"]}}
+        }
+      ],
+      "properties": {
+        "eligibility": {"$ref": "#/$defs/eligibility"},
+        "missingness": {"$ref": "#/$defs/missingness"},
+        "source_id": {"$ref": "#/$defs/identity"},
+        "units": {"minLength": 1, "type": "string"},
+        "value": {"$ref": "#/$defs/decimal_string"}
+      },
+      "required": ["source_id", "units", "eligibility", "missingness"],
+      "type": "object"
+    },
+    "common_method_properties": {
+      "analysis_plan_id": {
+        "pattern": "^ffb:analysis-plan:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "configuration": {"$ref": "#/$defs/configuration"},
+      "input_order": {"const": "source_identity_ascending"},
+      "input_selection": {"const": "all_declared_inputs"},
+      "method_id": {"minLength": 1, "type": "string"},
+      "method_version": {
+        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+        "type": "string"
+      },
+      "output_definition": {"minLength": 1, "type": "string"},
+      "predeclared": {"const": true},
+      "rounding": {"minLength": 1, "type": "string"}
+    },
+    "analyzer_method": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_plan_id": {
+          "pattern": "^ffb:analysis-plan:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "applicability": {
+          "additionalProperties": false,
+          "properties": {
+            "domains": {
+              "items": {"minLength": 1, "type": "string"},
+              "type": "array"
+            },
+            "languages": {
+              "items": {"minLength": 1, "type": "string"},
+              "type": "array"
+            },
+            "status": {"enum": ["applicable", "not_applicable"]}
+          },
+          "required": ["status", "languages", "domains"],
+          "type": "object"
+        },
+        "baseline": {
+          "additionalProperties": false,
+          "properties": {
+            "description": {"minLength": 1, "type": "string"},
+            "kind": {"minLength": 1, "type": "string"}
+          },
+          "required": ["kind", "description"],
+          "type": "object"
+        },
+        "configuration": {"$ref": "#/$defs/configuration"},
+        "input_order": {"const": "source_identity_ascending"},
+        "input_selection": {"const": "all_declared_inputs"},
+        "limitations": {
+          "items": {"minLength": 1, "type": "string"},
+          "minItems": 1,
+          "type": "array"
+        },
+        "method_id": {"minLength": 1, "type": "string"},
+        "method_version": {
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "type": "string"
+        },
+        "output_definition": {"minLength": 1, "type": "string"},
+        "predeclared": {"const": true},
+        "rounding": {"minLength": 1, "type": "string"}
+      },
+      "required": [
+        "method_id",
+        "method_version",
+        "analysis_plan_id",
+        "predeclared",
+        "configuration",
+        "input_selection",
+        "input_order",
+        "rounding",
+        "output_definition",
+        "applicability",
+        "baseline",
+        "limitations"
+      ],
+      "type": "object"
+    },
+    "abstention": {
+      "additionalProperties": false,
+      "properties": {
+        "abstained": {"type": "boolean"},
+        "reason": {"minLength": 1, "type": "string"}
+      },
+      "required": ["abstained", "reason"],
+      "type": "object"
+    },
+    "human_method": {
+      "additionalProperties": false,
+      "properties": {
+        "abstention": {"$ref": "#/$defs/abstention"},
+        "analysis_plan_id": {
+          "pattern": "^ffb:analysis-plan:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "assignment_id": {"$ref": "#/$defs/identity"},
+        "blinding_status": {
+          "enum": ["blinded", "compromised", "unblinded"],
+          "type": "string"
+        },
+        "compromise_disposition": {
+          "enum": ["usable", "excluded", "unresolved"],
+          "type": "string"
+        },
+        "configuration": {"$ref": "#/$defs/configuration"},
+        "conflict_status": {
+          "enum": ["none_declared", "conflict_declared"],
+          "type": "string"
+        },
+        "input_order": {"const": "source_identity_ascending"},
+        "input_selection": {"const": "all_declared_inputs"},
+        "method_id": {"minLength": 1, "type": "string"},
+        "method_version": {
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "type": "string"
+        },
+        "output_definition": {"minLength": 1, "type": "string"},
+        "predeclared": {"const": true},
+        "reviewed_artifact_id": {"$ref": "#/$defs/identity"},
+        "reviewer_id": {"$ref": "#/$defs/identity"},
+        "rounding": {"minLength": 1, "type": "string"},
+        "rubric_id": {"$ref": "#/$defs/identity"},
+        "rubric_version": {
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method_id",
+        "method_version",
+        "analysis_plan_id",
+        "predeclared",
+        "configuration",
+        "assignment_id",
+        "reviewer_id",
+        "reviewed_artifact_id",
+        "rubric_id",
+        "rubric_version",
+        "blinding_status",
+        "conflict_status",
+        "abstention",
+        "compromise_disposition"
+      ],
+      "type": "object"
+    },
+    "llm_method": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_plan_id": {
+          "pattern": "^ffb:analysis-plan:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "authority": {"const": "diagnostic_only"},
+        "calibration": {"minLength": 1, "type": "string"},
+        "configuration": {"$ref": "#/$defs/configuration"},
+        "diagnostic_only": {"const": true},
+        "input_order": {"const": "source_identity_ascending"},
+        "input_selection": {"const": "all_declared_inputs"},
+        "method_id": {"minLength": 1, "type": "string"},
+        "method_version": {
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "type": "string"
+        },
+        "model_id": {"minLength": 1, "type": "string"},
+        "model_version": {"minLength": 1, "type": "string"},
+        "output_definition": {"minLength": 1, "type": "string"},
+        "predeclared": {"const": true},
+        "presentation_order": {
+          "items": {"$ref": "#/$defs/identity"},
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "prompt_checksum": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "repetition": {"minimum": 0, "type": "integer"},
+        "rounding": {"minLength": 1, "type": "string"},
+        "rubric_id": {"$ref": "#/$defs/identity"},
+        "rubric_version": {
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method_id",
+        "method_version",
+        "analysis_plan_id",
+        "predeclared",
+        "configuration",
+        "rubric_id",
+        "rubric_version",
+        "prompt_checksum",
+        "model_id",
+        "model_version",
+        "repetition",
+        "presentation_order",
+        "calibration",
+        "diagnostic_only",
+        "authority"
+      ],
+      "type": "object"
+    },
+    "analyzer_result": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "missingness": {
+                "properties": {"state": {"const": "observed"}},
+                "required": ["state"]
+              }
+            },
+            "required": ["missingness"]
+          },
+          "then": {"required": ["value", "units"]},
+          "else": {"not": {"required": ["value"]}}
+        }
+      ],
+      "properties": {
+        "missingness": {"$ref": "#/$defs/missingness"},
+        "units": {"minLength": 1, "type": "string"},
+        "value": {"$ref": "#/$defs/decimal_string"}
+      },
+      "required": ["missingness"],
+      "type": "object"
+    },
+    "human_result": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "missingness": {
+                "properties": {"state": {"const": "observed"}},
+                "required": ["state"]
+              }
+            },
+            "required": ["missingness"]
+          },
+          "then": {
+            "required": [
+              "answers",
+              "judgment",
+              "rationale",
+              "confidence",
+              "duration_seconds"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {"required": ["answers"]},
+                {"required": ["judgment"]}
+              ]
+            }
+          }
+        }
+      ],
+      "properties": {
+        "answers": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "answer": {"minLength": 1, "type": "string"},
+              "question_id": {"minLength": 1, "type": "string"}
+            },
+            "required": ["question_id", "answer"],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "confidence": {"$ref": "#/$defs/decimal_string"},
+        "duration_seconds": {"$ref": "#/$defs/decimal_string"},
+        "judgment": {"minLength": 1, "type": "string"},
+        "missingness": {"$ref": "#/$defs/missingness"},
+        "rationale": {"minLength": 1, "type": "string"}
+      },
+      "required": ["missingness"],
+      "type": "object"
+    },
+    "llm_result": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "missingness": {
+                "properties": {"state": {"const": "observed"}},
+                "required": ["state"]
+              }
+            },
+            "required": ["missingness"]
+          },
+          "then": {"required": ["judgment", "rationale", "uncertainty"]},
+          "else": {"not": {"required": ["judgment"]}}
+        }
+      ],
+      "properties": {
+        "judgment": {"minLength": 1, "type": "string"},
+        "missingness": {"$ref": "#/$defs/missingness"},
+        "rationale": {"minLength": 1, "type": "string"},
+        "uncertainty": {"minLength": 1, "type": "string"}
+      },
+      "required": ["missingness"],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {"source_kind": {"const": "deterministic_analyzer"}},
+        "required": ["source_kind"]
+      },
+      "then": {
+        "properties": {
+          "method_contract": {"$ref": "#/$defs/analyzer_method"},
+          "result": {"$ref": "#/$defs/analyzer_result"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"source_kind": {"const": "blinded_human_review"}},
+        "required": ["source_kind"]
+      },
+      "then": {
+        "properties": {
+          "method_contract": {"$ref": "#/$defs/human_method"},
+          "result": {"$ref": "#/$defs/human_result"}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"source_kind": {"const": "diagnostic_llm_judgment"}},
+        "required": ["source_kind"]
+      },
+      "then": {
+        "properties": {
+          "method_contract": {"$ref": "#/$defs/llm_method"},
+          "result": {"$ref": "#/$defs/llm_result"}
+        }
+      }
+    }
+  ],
+  "description": "Frozen immutable receipt linking a predeclared deterministic reduction or source-specific judgment to exact evidence.",
+  "properties": {
+    "eligibility": {"$ref": "#/$defs/eligibility"},
+    "id": {
+      "pattern": "^ffb:metric-receipt:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "inputs": {
+      "items": {"$ref": "#/$defs/reducer_input"},
+      "minItems": 1,
+      "type": "array"
+    },
+    "method_contract": {"type": "object"},
+    "metric_id": {"minLength": 1, "type": "string"},
+    "record_kind": {"const": "metric-receipt"},
+    "result": {"type": "object"},
+    "schema_version": {"const": "1.0.0"},
+    "source_kind": {
+      "enum": [
+        "deterministic_analyzer",
+        "blinded_human_review",
+        "diagnostic_llm_judgment"
+      ],
+      "type": "string"
+    },
+    "source_references": {
+      "items": {"$ref": "#/$defs/identity"},
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "study_id": {
+      "pattern": "^ffb:study:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "uncertainty_contribution": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {"minLength": 1, "type": "string"},
+        "status": {
+          "enum": ["not_computed", "contributes", "not_applicable"],
+          "type": "string"
+        }
+      },
+      "required": ["status", "reason"],
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "record_kind",
+    "study_id",
+    "metric_id",
+    "source_kind",
+    "source_references",
+    "inputs",
+    "method_contract",
+    "eligibility",
+    "result",
+    "uncertainty_contribution"
+  ],
+  "title": "Metric receipt",
+  "type": "object",
+  "x-identity-components": [
+    "schema_version",
+    "record_kind",
+    "study_id",
+    "metric_id",
+    "source_kind",
+    "source_references",
+    "inputs",
+    "method_contract",
+    "eligibility",
+    "result",
+    "uncertainty_contribution"
+  ]
+}

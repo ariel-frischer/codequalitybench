@@ -1,0 +1,114 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/matched-replicate.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "expected_arm": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "disposition": {
+                "enum": ["observed", "completed", "partially_observed"]
+              }
+            },
+            "required": ["disposition"]
+          },
+          "then": {
+            "required": ["outcome_id"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "disposition": {
+                "enum": ["failed", "missing", "unmatched", "censored"]
+              }
+            },
+            "required": ["disposition"]
+          },
+          "then": {
+            "not": {
+              "required": ["outcome_id"]
+            }
+          }
+        }
+      ],
+      "properties": {
+        "disposition": {
+          "enum": [
+            "observed",
+            "completed",
+            "failed",
+            "missing",
+            "unmatched",
+            "partially_observed",
+            "censored"
+          ],
+          "type": "string"
+        },
+        "outcome_id": {
+          "pattern": "^ffb:treatment-outcome:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "treatment_id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": ["treatment_id", "disposition"],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Matched task-lifecycle replicate with explicit accounting for every expected treatment arm.",
+  "properties": {
+    "expected_arms": {
+      "items": {
+        "$ref": "#/$defs/expected_arm"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "id": {
+      "pattern": "^ffb:matched-replicate:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "record_kind": {
+      "const": "matched-replicate"
+    },
+    "replicate_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "study_id": {
+      "pattern": "^ffb:study:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "task_lifecycle_id": {
+      "pattern": "^ffb:task-lifecycle:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "record_kind",
+    "study_id",
+    "task_lifecycle_id",
+    "replicate_id",
+    "expected_arms"
+  ],
+  "title": "Matched observability replicate",
+  "type": "object",
+  "x-identity-components": [
+    "schema_version",
+    "record_kind",
+    "task_lifecycle_id",
+    "replicate_id"
+  ]
+}

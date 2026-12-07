@@ -1,0 +1,265 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/pilot-adapter-receipt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "identity": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "legacy_source": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_kind": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "checksum": {
+          "$ref": "#/$defs/digest"
+        },
+        "inventory_class": {
+          "enum": [
+            "structured_summary",
+            "trajectory",
+            "restricted_reference",
+            "integrity_metadata",
+            "fixture",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "path": {
+          "pattern": "^(?!/)(?!~)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$",
+          "type": "string"
+        },
+        "schema_version": {
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "path",
+        "checksum",
+        "size_bytes",
+        "schema_version"
+      ],
+      "type": "object"
+    },
+    "missingness": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "observed",
+            "not_collected",
+            "unavailable",
+            "not_applicable",
+            "invalid",
+            "redacted",
+            "censored",
+            "structurally_missing"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "state",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "operation": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "mapping",
+            "default",
+            "omission",
+            "transformation",
+            "warning",
+            "missingness"
+          ],
+          "type": "string"
+        },
+        "canonical_field": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "code": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "field": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "legacy_field": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "state": {
+          "enum": [
+            "observed",
+            "not_collected",
+            "unavailable",
+            "not_applicable",
+            "invalid",
+            "redacted",
+            "censored",
+            "structurally_missing"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "sequence",
+        "action"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Immutable provenance receipt for a one-way, offline view over untouched legacy pilot evidence.",
+  "properties": {
+    "adapter_version": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string"
+    },
+    "adapted_view_id": {
+      "anyOf": [
+        {
+          "pattern": "^ffb:pilot-adapted-view:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "disposition": {
+      "enum": [
+        "supported",
+        "lossy",
+        "restricted_reference",
+        "ambiguous",
+        "unknown",
+        "rejected",
+        "unsupported",
+        "metadata_only"
+      ],
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^ffb:pilot-adapter-receipt:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "introduced_missingness": {
+      "items": {
+        "$ref": "#/$defs/missingness"
+      },
+      "type": "array"
+    },
+    "legacy_source": {
+      "$ref": "#/$defs/legacy_source"
+    },
+    "operations": {
+      "items": {
+        "$ref": "#/$defs/operation"
+      },
+      "type": "array"
+    },
+    "mapping_log": {
+      "items": {
+        "$ref": "#/$defs/operation"
+      },
+      "type": "array"
+    },
+    "record_kind": {
+      "const": "pilot-adapter-receipt"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "source": {
+      "$ref": "#/$defs/legacy_source"
+    },
+    "warnings": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "required": ["source"]
+        },
+        {
+          "required": ["legacy_source"]
+        }
+      ]
+    },
+    {
+      "anyOf": [
+        {
+          "required": ["operations"]
+        },
+        {
+          "required": ["mapping_log"]
+        }
+      ]
+    }
+  ],
+  "required": [
+    "id",
+    "schema_version",
+    "record_kind",
+    "adapter_version",
+    "disposition",
+    "introduced_missingness",
+    "adapted_view_id"
+  ],
+  "title": "Pilot observability adapter receipt",
+  "type": "object",
+  "x-identity-components": [
+    "schema_version",
+    "record_kind",
+    "adapter_version",
+    "disposition",
+    "source",
+    "legacy_source",
+    "operations",
+    "mapping_log",
+    "introduced_missingness",
+    "adapted_view_id",
+    "warnings"
+  ]
+}

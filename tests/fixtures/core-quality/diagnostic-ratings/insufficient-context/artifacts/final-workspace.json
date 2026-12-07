@@ -1,0 +1,9 @@
+{
+  "diagnostic_context": {},
+  "files": {
+    "src/widget.py": "def value():\n    return 2\n"
+  },
+  "language": "python",
+  "outcome_id": "ffb:treatment-outcome:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+  "submitted_patch_digest": "sha256:ecc46e4854644f394d4b498bdcfedbfc1d09e01a39cf5a546cd376713f4a6ffa"
+}

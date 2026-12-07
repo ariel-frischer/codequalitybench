@@ -1,0 +1,102 @@
+{% extends "browser_base.html" %}
+{% set title = "Benchmarks" %}
+{% set lede = "Saved run evidence, not a ranked comparison. No ranking is inferred here." %}
+{% macro repository_version(report, first=false) %}
+<div class="browse-row-meta">
+  <a href="{{ report.report_href }}">Report {{ report.report_id }}</a>{% if first %}<span>First by report ID</span>{% endif %}
+  <span>Model {{ report.model }}</span><span>{{ report.effort }} effort</span>
+  <span>{{ report.lifecycle_label }}</span>
+  {% if report.stage_rows %}
+    {% for stage in report.stage_rows %}
+    <span>Stage {{ stage.id }} ({{ stage.coverage }}): correctness {{ stage.correctness }}; diagnostics deterministic {{ stage.deterministic }}, judge {{ stage.judge }}{% if stage.judge_dimensions %} ({{ stage.judge_dimensions }}){% endif %}{% if stage.judge_integrity %}, integrity concern {{ stage.judge_integrity }}{% endif %}{% if stage.false_pass %}, false pass (visible tests passed, hidden checks failed){% elif stage.visible %}, visible tests {{ stage.visible }}{% endif %}{% if stage.judge_samples > 1 %}, judge mean of {{ stage.judge_samples }} compatible samples{% endif %}; quality composite {{ stage.final }}</span>
+    {% endfor %}
+  {% else %}<span>Stage and observed metrics: Unavailable</span>{% endif %}
+</div>
+{% endmacro %}
+{% block content %}
+<details class="score-disclosure">
+  <summary>Entirely AI-generated, with no human review.</summary>
+  <p>CodeQualityBench is intended for AI-automated development, operation, and evaluation. This does not change upstream authorship, licensing, or benchmark eligibility.</p>
+</details>
+{% for section in report_sections %}
+{% if section.id != "unclassified-benchmarks" or section["items"] %}
+{% if section.id == "microbenchmarks" %}<details id="microbenchmarks" class="report-section browse-collection">
+  <summary><h2>Microbenchmarks</h2> ({{ section["items"]|length }} retained reports)</summary>
+  <section aria-label="Microbenchmark reports">
+{% else %}<section class="report-section browse-collection" aria-labelledby="{{ section.id }}">
+  <div class="browse-section-heading"><div><p class="section-index">{{ section["items"]|length }} retained reports</p><h2 id="{{ section.id }}">{{ section.title }}</h2></div></div>{% endif %}
+  {% if section.id == "repository-benchmarks" %}<p>Reports are displayed in descending report ID order. Report ID order does not establish run chronology. <a href="/benchmarks#microbenchmarks">Jump to Microbenchmarks</a> for optional quick diagnostics.</p>{% endif %}
+  {% if section.id == "microbenchmarks" %}<p>Actual retained microtask runs, preserved as optional quick diagnostics and excluded from the main leaderboard.</p>{% endif %}
+  {% if section.id == "unclassified-benchmarks" %}<p>Classification not supplied. These reports are excluded from repository counts and rankings.</p>{% endif %}
+  {% if section.id == "microbenchmarks" %}
+  <section class="score-projection" aria-labelledby="microbenchmark-score-heading">
+    <p class="section-index">Correctness first, then diagnostics</p>
+    <h3 id="microbenchmark-score-heading">Correctness and diagnostic scores</h3>
+    <p class="section-intro">Correctness leads each row: stage behavioral checks and preserved regression checks. The retained deterministic score and native LLM judge mean are diagnostics shown for passing and failing runs. The secondary quality composite is the normalized LLM judge score minus a tenth of the deterministic shortfall from bench scoring v0.4 (80% judge and 20% deterministic in v0.3, 50% each before) and is computed only for passing stages with valid evidence; a correctness failure, missing evidence or an invalid judge rating withholds it with a reason. Older registrations that stored a zero penalty for failed stages show it as not measured. Display order is deterministic and is not a rank.</p>
+    <p>Rated dimension and stage coverage, including rubric-permitted abstentions, remain visible in each linked report. These experimental display scores do not establish calibrated quality or human validation.</p>
+    <div class="data-table-wrap">
+      <table class="microbenchmark-score-table">
+        <caption>Measured microbenchmark score components. Each report title links to its canonical retained report.</caption>
+        <thead><tr>
+          <th scope="col">Report</th><th scope="col">Model / effort</th>
+          <th scope="col">Correctness</th>
+          <th scope="col">Deterministic 0–100</th><th scope="col">LLM judge 1–5</th>
+          <th scope="col">Quality composite 0–100</th><th scope="col">Score state</th>
+        </tr></thead>
+        <tbody>
+          {% for row in microbenchmark_rows %}
+          <tr>
+            <th scope="row"><a href="{{ row.report_href }}">{{ row.title }}</a><span class="metric-note">{{ row.task_id }}</span></th>
+            <td>{{ row.model }}<span class="metric-note">{{ row.effort }}</span></td>
+            <td>{{ row.correctness }}</td>
+            <td><span class="score-value">{{ row.deterministic }}</span></td>
+            <td><span class="score-value">{{ row.judge }}</span></td>
+            <td><span class="score-value">{{ row.final }}</span></td>
+            <td><span class="score-state {{ row.state_class }}">{{ row.state }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {{ microbenchmark_chart|safe }}
+  </section>
+  {% endif %}
+  {% if section.id == "repository-benchmarks" %}
+    {% if repository_groups %}<ul class="browse-list" aria-label="Repository benchmarks">
+      {% for group in repository_groups %}
+      <li class="browse-row">
+        <div class="browse-row-main">
+          <h3 class="browse-row-title"><a href="{{ group.versions[0].report_href }}">{{ group.versions[0].title }}</a></h3>
+          <p class="browse-row-meta"><code>{{ group.task_id }}</code></p>
+          {{ repository_version(group.versions[0], first=true) }}
+          {% if group.versions|length > 1 %}<details class="report-versions">
+            <summary>Other report versions (report ID order): {{ group.versions|length - 1 }}</summary>
+            {% for report in group.versions[1:] %}{{ repository_version(report) }}{% endfor %}
+          </details>{% endif %}
+        </div>
+        <div class="browse-row-actions" aria-label="Links for {{ group.versions[0].title }}">
+          {% if group.versions[0].task_href %}<a class="browse-row-action" href="{{ group.versions[0].task_href }}">Task explainer</a>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>{% else %}<p class="browser-empty">No benchmark reports have been registered in this collection. Task availability does not imply a completed run.</p>{% endif %}
+  {% elif section["items"] %}
+  <ul class="browse-list" aria-label="{{ section.title }}">
+    {% for report in section["items"] %}
+    <li class="browse-row">
+      <div class="browse-row-main">
+        <h3 class="browse-row-title"><a href="{{ report.report_href }}">{{ report.title }}</a></h3>
+        <p class="browse-row-meta"><span>Model {{ report.model }}</span><span>{{ report.effort }} effort</span></p>
+      </div>
+      <div class="browse-row-actions" aria-label="Links for {{ report.title }}">
+        <a class="browse-row-action" href="{{ report.report_href }}">Report</a>
+        {% if report.task_href %}<a class="browse-row-action" href="{{ report.task_href }}">Task explainer</a>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="browser-empty">No benchmark reports have been registered in this collection. Task availability does not imply a completed run.</p>{% endif %}
+{% if section.id == "microbenchmarks" %}</section></details>{% else %}</section>{% endif %}
+{% endif %}
+{% endfor %}
+{% endblock %}

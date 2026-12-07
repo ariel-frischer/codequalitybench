@@ -1,0 +1,182 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/diagnostic-rating-profile.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Non-canonical diagnostic rating profile",
+  "type": "object",
+  "additionalProperties": false,
+  "propertyNames": {
+    "not": {
+      "enum": ["winner", "ranking", "score", "canonical_score", "imputation", "model", "judge", "provider", "execution"]
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "profile_id",
+    "profile_version",
+    "status",
+    "presentation",
+    "analyzer",
+    "components",
+    "evidence_state_rules",
+    "anchors",
+    "normalization",
+    "comparison_policy",
+    "weight_sensitivity",
+    "compatibility",
+    "review"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "record_kind": {"const": "diagnostic-rating-profile"},
+    "profile_id": {"const": "core-diagnostic-ratings-v2.0.0"},
+    "profile_version": {"const": "2.0.0"},
+    "status": {"enum": ["active", "exploratory-legacy"]},
+    "presentation": {"const": "non-canonical-diagnostic"},
+    "analyzer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "identity"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "identity": {"type": "string", "minLength": 1}
+      }
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/component"}
+    },
+    "evidence_state_rules": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/evidenceRule"}
+    },
+    "anchors": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/anchor"}
+    },
+    "normalization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minimum_coverage_percent", "rating_minimum", "rating_maximum", "abstention_limits"],
+      "properties": {
+        "minimum_coverage_percent": {"type": "number", "minimum": 0, "maximum": 100},
+        "rating_minimum": {"const": 0},
+        "rating_maximum": {"const": 100},
+        "abstention_limits": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "comparison_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minimum_common_coverage_percent", "common_component_method", "failed_gate_state", "unequal_coverage_state", "missing_value_policy"],
+      "properties": {
+        "minimum_common_coverage_percent": {"type": "number", "minimum": 0, "maximum": 100},
+        "common_component_method": {"const": "declared-intersection-only"},
+        "failed_gate_state": {"const": "hard-gate-ineligible"},
+        "unequal_coverage_state": {"enum": ["restricted-common-components", "incomparable"]},
+        "missing_value_policy": {"const": "never-impute"}
+      }
+    },
+    "weight_sensitivity": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/sensitivity"}
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["legacy_profile_id", "legacy_status", "migration_policy", "historical_output_policy"],
+      "properties": {
+        "legacy_profile_id": {"const": "core-diagnostic-ratings-v1.0.0"},
+        "legacy_status": {"const": "exploratory-legacy"},
+        "migration_policy": {"const": "explicit-selection-only"},
+        "historical_output_policy": {"const": "preserve-identity-and-bytes"}
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "review_reference", "calibration_cases", "limitations"],
+      "properties": {
+        "status": {"const": "reviewed-local-synthetic-evidence"},
+        "review_reference": {"type": "string", "minLength": 1},
+        "calibration_cases": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "limitations": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    }
+  },
+  "$defs": {
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "propertyNames": {"not": {"enum": ["winner", "ranking", "score", "canonical_score", "imputation", "model", "judge", "provider", "execution"]}},
+      "required": ["id", "name", "dimensions", "weight", "role", "interpretation", "limits"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "name": {"type": "string", "minLength": 1},
+        "dimensions": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}},
+        "weight": {"type": "integer", "minimum": 0, "maximum": 100},
+        "role": {"enum": ["intrinsic", "evidence-integrity"]},
+        "interpretation": {"type": "string", "minLength": 1},
+        "limits": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "evidenceRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "observed_state", "required_types", "interpretation", "rating_limit"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "observed_state": {"enum": ["missing", "observed_zero", "observed_false", "weak", "strong", "malformed", "contradictory"]},
+        "required_types": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "interpretation": {"type": "string", "minLength": 1},
+        "rating_limit": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0, "maximum": 100}}
+      }
+    },
+    "anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["anchor_id", "scenario", "applicability", "rating", "state", "rationale", "normalization_limits", "review_provenance"],
+      "properties": {
+        "anchor_id": {"type": "string", "pattern": "^anchor-[a-z0-9-]+-v2$"},
+        "scenario": {"enum": ["necessary-large", "modular", "test-rich", "tiny-opaque", "gratuitous-churn"]},
+        "applicability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required_context", "change_shape", "test_support", "opaque", "unrelated_files_allowed"],
+          "properties": {
+            "required_context": {"const": true},
+            "change_shape": {"type": "string", "minLength": 1},
+            "test_support": {"type": "string", "minLength": 1},
+            "opaque": {"type": "boolean"},
+            "unrelated_files_allowed": {"type": "boolean"}
+          }
+        },
+        "rating": {"type": "integer", "minimum": 0, "maximum": 100},
+        "state": {"enum": ["rated", "abstained"]},
+        "rationale": {"type": "string", "minLength": 1},
+        "normalization_limits": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "review_provenance": {"type": "string", "minLength": 1}
+      }
+    },
+    "sensitivity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["variant_id", "weight_adjustments", "bounded_effect", "non_canonical"],
+      "properties": {
+        "variant_id": {"type": "string", "pattern": "^[a-z][a-z0-9-]+$"},
+        "weight_adjustments": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "integer", "minimum": -100, "maximum": 100}},
+        "bounded_effect": {"type": "string", "minLength": 1},
+        "non_canonical": {"const": true}
+      }
+    }
+  }
+}

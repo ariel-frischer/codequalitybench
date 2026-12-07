@@ -1,0 +1,24 @@
+{
+  "artifact_checksum": "sha256:c17c025fb9ed44eae8a9d5c9df0312af5c6161bd79bd669692364fc5ecaf108a",
+  "byte_size": 14,
+  "id": "ffb:evidence-artifact:sha256:8888888888888888888888888888888888888888888888888888888888888888",
+  "logical_path": "evidence/output.json",
+  "media_type": "application/json",
+  "policy": {
+    "distribution": "restricted",
+    "legal_hold": false,
+    "redaction": "not_required",
+    "retention": "standard"
+  },
+  "producing_event_id": "ffb:raw-event:sha256:7777777777777777777777777777777777777777777777777777777777777777",
+  "provenance": [
+    {
+      "record_id": "ffb:raw-event:sha256:7777777777777777777777777777777777777777777777777777777777777777",
+      "record_kind": "raw-event",
+      "relationship": "produced_by"
+    }
+  ],
+  "record_kind": "evidence-artifact",
+  "schema_version": "1.0.0",
+  "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111"
+}

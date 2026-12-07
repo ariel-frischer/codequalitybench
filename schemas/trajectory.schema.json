@@ -1,0 +1,50 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/trajectory.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "non_executable": {
+      "const": true
+    },
+    "schema_version": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string"
+    },
+    "seed_policy": {
+      "const": "explicit_and_immutable"
+    },
+    "stages": {
+      "items": {
+        "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minItems": 2,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "visibility_policy": {
+      "const": "sealed_future_stages"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "visibility_policy",
+    "seed_policy",
+    "stages",
+    "non_executable"
+  ],
+  "title": "Legacy Task Trajectory Compatibility Contract",
+  "type": "object",
+  "x-compatibility": {
+    "deprecated": true,
+    "legacy_meaning": "This 1.x trajectory is an ordered task-change lifecycle, not an agent execution event history.",
+    "replacement_schema": "task-lifecycle.schema.json",
+    "translation": "Map stages to stage_ids, preserve the legacy trajectory-to-task-lifecycle identity mapping in migration provenance, and never reinterpret this identity as an agent-execution-trajectory identity."
+  },
+  "x-current-version": "1.0.0"
+}

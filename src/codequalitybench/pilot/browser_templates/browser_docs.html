@@ -1,0 +1,10 @@
+{% extends "browser_base.html" %}
+{% block content %}
+<nav aria-label="Public documentation" class="browser-actions">
+  <a href="/docs"{% if current_doc == "index" %} aria-current="page"{% endif %}>Overview</a>
+  <a href="/docs/quickstart"{% if current_doc == "quickstart" %} aria-current="page"{% endif %}>Quickstart</a>
+  <a href="/docs/scoring"{% if current_doc == "scoring" %} aria-current="page"{% endif %}>Scoring</a>
+  <a href="/docs/your-repo"{% if current_doc == "your-repo" %} aria-current="page"{% endif %}>Use it in your repo</a>
+</nav>
+<article class="browser-prose">{{ body_html }}</article>
+{% endblock %}

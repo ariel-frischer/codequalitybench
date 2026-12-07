@@ -1,0 +1,11 @@
+{
+  "attempt_id": "ffb:attempt:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+  "event_ids": [],
+  "id": "ffb:execution-trajectory:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+  "record_kind": "execution-trajectory",
+  "schema_version": "1.0.0",
+  "stream_id": "trusted-stream-0001",
+  "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "terminal_disposition": "completed",
+  "treatment_outcome_id": "ffb:treatment-outcome:sha256:3333333333333333333333333333333333333333333333333333333333333333"
+}

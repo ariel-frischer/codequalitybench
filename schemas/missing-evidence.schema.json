@@ -1,0 +1,90 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/missing-evidence.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "capture_stage": {
+      "enum": [
+        "pre_collection",
+        "collection",
+        "acceptance",
+        "upload",
+        "retention",
+        "cleanup",
+        "validation",
+        "regrade"
+      ],
+      "type": "string"
+    },
+    "completeness_impact": {
+      "const": "blocks_complete",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^ffb:missing-evidence:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "evidence-common.schema.json#/$defs/missing_evidence_kind"
+    },
+    "obligation_kind": {
+      "$ref": "evidence-common.schema.json#/$defs/obligation_kind"
+    },
+    "observed_partial_evidence_ids": {
+      "items": {
+        "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "observed_at": {
+      "$ref": "evidence-common.schema.json#/$defs/timestamp"
+    },
+    "policy_id": {
+      "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+    },
+    "provenance": {
+      "$ref": "evidence-common.schema.json#/$defs/provenance"
+    },
+    "reason_code": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "record_kind": {
+      "const": "missing-evidence",
+      "type": "string"
+    },
+    "recoverability": {
+      "enum": [
+        "retry_permitted",
+        "operator_review",
+        "recapture",
+        "retention_action",
+        "none"
+      ],
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "id",
+    "kind",
+    "obligation_kind",
+    "reason_code",
+    "capture_stage",
+    "observed_at",
+    "policy_id",
+    "provenance",
+    "observed_partial_evidence_ids",
+    "recoverability",
+    "completeness_impact"
+  ],
+  "title": "Missing Evidence",
+  "type": "object"
+}

@@ -1,0 +1,17 @@
+{
+  "analysis_plan_id": "ffb:analysis-plan:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "expected_treatment_ids": [
+    "ffb:treatment:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  ],
+  "experiment_id": "ffb:experiment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "matched_replicate_ids": [
+    "ffb:matched-replicate:sha256:2222222222222222222222222222222222222222222222222222222222222222"
+  ],
+  "profile": {
+    "level": "smoke",
+    "version": "1.0.0"
+  },
+  "record_kind": "study",
+  "schema_version": "1.0.0"
+}

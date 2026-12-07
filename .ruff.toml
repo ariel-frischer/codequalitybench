@@ -1,0 +1,20 @@
+# Immutable evaluator examples and deliberate analyzer diagnostics are test data.
+# These retained repository evaluators and vendored upstream code have their own
+# identity/behavior checks. Never reformat them to satisfy host-repository style.
+# Repository task draft evaluator/gold trees are sealed assets: their bytes feed
+# pinned digests and task identity, so any lint fix or reformat would change the
+# task identity and invalidate registered runs. Exclude them wholesale.
+extend-exclude = [
+    "evaluator-references/**",
+    "tests/fixtures/language-tools/**",
+    "benchmarks/repository-task-drafts/*/evaluator/**",
+    "benchmarks/repository-task-drafts/*/gold/**",
+    "benchmarks/repository-task-drafts/h11-strict-trailer-lifecycle-v1/initial/verifier/**",
+    "benchmarks/repository-task-drafts/h11-strict-trailer-lifecycle-v1/sealed/verifier/**",
+    "benchmarks/repository-task-drafts/towncrier-collision-lifecycle-v1/initial/verifier/**",
+    "benchmarks/repository-task-drafts/towncrier-collision-lifecycle-v1/sealed/verifier/**",
+    "benchmarks/repository-task-drafts/towncrier-collision-lifecycle-v1/sealed/TASK.md",
+    "benchmarks/repository-task-drafts/networkx-key-reservation-lifecycle-v1/initial/verifier/**",
+    "src/codequalitybench/pilot/pyproject_hooks/**",
+    "benchmarks/repository-tasks/repo-medium-002-websockets-byte-budget-lifecycle-v1/verifier/test_task.py",
+]

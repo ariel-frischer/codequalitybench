@@ -1,0 +1,86 @@
+{
+  "cells": [
+    {
+      "cell_identity": "sha256:f2b3de26327e41c43261eaff38a87c5b4960993b741b435c0b5894060f11ed42",
+      "model": "gpt-5.6-terra",
+      "path": "cell-01/package.json",
+      "reasoning_effort": "xhigh",
+      "task_id": "simple-001-diagnostic-bag",
+      "terminal_state": "retained"
+    },
+    {
+      "cell_identity": "sha256:6591214d2084f989047d55ef19d863155af112c5d7b11240565e8faa7a949505",
+      "model": "gpt-5.6-terra",
+      "path": "cell-02/package.json",
+      "reasoning_effort": "xhigh",
+      "task_id": "simple-002-canonical-header-map",
+      "terminal_state": "denied"
+    },
+    {
+      "cell_identity": "sha256:f4e26b9b88d8642e4ae44cc9d9522e502f485dedcedbbfdd0cb47881a47f834a",
+      "model": "gpt-5.6-terra",
+      "path": "cell-03/package.json",
+      "reasoning_effort": "xhigh",
+      "task_id": "medium-001-deterministic-dag-scheduler",
+      "terminal_state": "interrupted"
+    },
+    {
+      "cell_identity": "sha256:704841c5ee61bc2e200dc98ce3c1a0d19e3b2396017a5ea48d88559335fddcb7",
+      "model": "gpt-5.6-terra",
+      "path": "cell-04/package.json",
+      "reasoning_effort": "xhigh",
+      "task_id": "medium-002-idempotent-event-projection",
+      "terminal_state": "failed"
+    },
+    {
+      "cell_identity": "sha256:8fb94261abed046c24bfe034e7321938f7415e2992ec061f8e5b39053896e526",
+      "model": "gpt-5.6-sol",
+      "path": "cell-05/package.json",
+      "reasoning_effort": "medium",
+      "task_id": "simple-001-diagnostic-bag",
+      "terminal_state": "failed"
+    },
+    {
+      "cell_identity": "sha256:64484e5fce36829597564180305323f725dea5468d848cc2578c3a5da0388bd5",
+      "model": "gpt-5.6-sol",
+      "path": "cell-06/package.json",
+      "reasoning_effort": "medium",
+      "task_id": "simple-002-canonical-header-map",
+      "terminal_state": "completed"
+    },
+    {
+      "cell_identity": "sha256:0770e6f4d40c882ce90738c29483ab64dbf97837a074c88775ab9f887d5aec91",
+      "model": "gpt-5.6-sol",
+      "path": "cell-07/package.json",
+      "reasoning_effort": "medium",
+      "task_id": "medium-001-deterministic-dag-scheduler",
+      "terminal_state": "completed"
+    },
+    {
+      "cell_identity": "sha256:0fa68669594983c72b149371e6b273361294814311c54db9bdab3458fad2fd64",
+      "model": "gpt-5.6-sol",
+      "path": "cell-08/package.json",
+      "reasoning_effort": "medium",
+      "task_id": "medium-002-idempotent-event-projection",
+      "terminal_state": "completed"
+    },
+    {
+      "cell_identity": "sha256:0d144a4861a7689b8414e9f83b61b02fa81f810151d785b8349781d435c3ea34",
+      "model": "gpt-5.6-luna",
+      "path": "cell-09/package.json",
+      "reasoning_effort": "max",
+      "task_id": "medium-001-deterministic-dag-scheduler",
+      "terminal_state": "completed"
+    },
+    {
+      "cell_identity": "sha256:6e9e3ce6b4fd633e76d674a4e95fdcb240dd770cbb186c9b0b3ce128a3cb68ba",
+      "model": "gpt-5.6-luna",
+      "path": "cell-10/package.json",
+      "reasoning_effort": "max",
+      "task_id": "medium-002-idempotent-event-projection",
+      "terminal_state": "completed"
+    }
+  ],
+  "matrix_digest": "sha256:274afb02a31aaca5dbe0523489987ff59fc67b4f3e2a21648bbfc6c6a34a784c",
+  "schema_version": "1.0.0"
+}

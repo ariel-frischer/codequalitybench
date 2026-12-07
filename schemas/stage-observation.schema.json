@@ -1,0 +1,149 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/stage-observation.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "eligibility": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {"state": {"const": "eligible"}},
+            "required": ["state"]
+          },
+          "then": {
+            "properties": {
+              "correctness": {"const": true},
+              "eligible": {"const": true},
+              "safety": {"const": true}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {"enum": ["ineligible", "indeterminate"]}
+            },
+            "required": ["state"]
+          },
+          "then": {"properties": {"eligible": {"const": false}}}
+        }
+      ],
+      "properties": {
+        "correctness": {"type": "boolean"},
+        "eligible": {"type": "boolean"},
+        "reason": {"minLength": 1, "type": "string"},
+        "safety": {"type": "boolean"},
+        "state": {
+          "enum": ["eligible", "ineligible", "indeterminate"],
+          "type": "string"
+        }
+      },
+      "required": ["correctness", "safety", "state", "eligible"],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Outcome-specific observation of one ordered lifecycle stage.",
+  "properties": {
+    "attempt_ids": {
+      "items": {
+        "pattern": "^ffb:attempt:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "censoring_state": {
+      "enum": ["not_censored", "censored"],
+      "type": "string"
+    },
+    "completion_state": {
+      "enum": ["completed", "failed", "not_completed", "not_applicable"],
+      "type": "string"
+    },
+    "disclosure_state": {
+      "enum": ["undisclosed", "disclosed", "sealed"],
+      "type": "string"
+    },
+    "evidence_ids": {
+      "items": {
+        "pattern": "^ffb:evidence-artifact:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "eligibility": {
+      "$ref": "#/$defs/eligibility"
+    },
+    "entry_state": {
+      "enum": ["entered", "not_entered", "not_applicable"],
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^ffb:stage-observation:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "lifecycle_stage_id": {
+      "pattern": "^ffb:lifecycle-stage:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "record_kind": {
+      "const": "stage-observation"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "stage_order": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "study_id": {
+      "pattern": "^ffb:study:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "survival_state": {
+      "enum": ["survived", "failed", "censored", "not_observed"],
+      "type": "string"
+    },
+    "treatment_outcome_id": {
+      "pattern": "^ffb:treatment-outcome:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "record_kind",
+    "study_id",
+    "treatment_outcome_id",
+    "lifecycle_stage_id",
+    "stage_order",
+    "disclosure_state",
+    "entry_state",
+    "completion_state",
+    "survival_state",
+    "censoring_state",
+    "eligibility",
+    "attempt_ids",
+    "evidence_ids"
+  ],
+  "title": "Lifecycle stage observation",
+  "type": "object",
+  "x-identity-components": [
+    "schema_version",
+    "record_kind",
+    "treatment_outcome_id",
+    "lifecycle_stage_id",
+    "stage_order",
+    "disclosure_state",
+    "entry_state",
+    "completion_state",
+    "survival_state",
+    "censoring_state",
+    "eligibility",
+    "attempt_ids",
+    "evidence_ids"
+  ]
+}

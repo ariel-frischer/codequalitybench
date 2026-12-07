@@ -1,0 +1,55 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/question.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "authoring_status": {
+      "enum": [
+        "illustrative_only",
+        "draft",
+        "reviewed",
+        "rejected"
+      ]
+    },
+    "id": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "review_gates": {
+      "items": {
+        "enum": [
+          "source_eligibility",
+          "provenance",
+          "license",
+          "contamination",
+          "future_change",
+          "recovery",
+          "deterministic_tests",
+          "reference_solution",
+          "difficulty",
+          "reviewer_checklist",
+          "identity"
+        ]
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string"
+    },
+    "task_id": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "task_id",
+    "authoring_status",
+    "review_gates"
+  ],
+  "title": "Question",
+  "type": "object"
+}

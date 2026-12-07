@@ -1,0 +1,41 @@
+FactoryFlowBench shared-header fonts
+========================================
+
+Purpose
+-------
+These locally served WOFF2 files provide deterministic offline typography for the
+shared homepage, routed browser and standalone report header. They are exact copies of the
+documentation-site assets. Header rendering performs no runtime font fetches.
+
+Families and upstream projects
+------------------------------
+- Source Sans 3 variable, Adobe Fonts
+  https://github.com/adobe-fonts/source-sans
+- Source Serif 4 variable, Adobe Fonts
+  https://github.com/adobe-fonts/source-serif
+- Source Code Pro variable, Adobe Fonts
+  https://github.com/adobe-fonts/source-code-pro
+
+License
+-------
+Each family is distributed under the SIL Open Font License 1.1. The complete
+license text is stored beside this file as OFL-1.1.txt.
+
+Local source
+------------
+The WOFF2 bytes were copied from the locally cached Streamlit 1.55.0 static asset
+bundle on 2026-08-27. No network request was made during repository authoring.
+Font metadata was inspected locally with fc-scan before inclusion.
+
+Leaderboard mark
+----------------
+The shared pilot/header_mark.svg and matching homepage inline SVG outline the
+Source Code Pro U+0192 glyph at weight 650 from the unchanged local font above.
+The outline was exported with FontTools on 2026-09-10 and scaled into a 32px
+icon. It is a static logo asset, not a replacement font or runtime dependency.
+
+Immutable SHA-256 digests
+-------------------------
+d95dc751b4d82141259f5c00c9838addaadd3b4eac30dd7db4a0da4921d77792  source-code-pro-variable.woff2
+5f16566f7a40d39b339ad26be151fa5a1ab1f0c2574c7a2e619765584a1acbd8  source-sans-3-variable.woff2
+940a76eda1388de39d38c8e7a79bf6ea058a387faee0a9f33c8d25c6ba05e1be  source-serif-4-variable.woff2

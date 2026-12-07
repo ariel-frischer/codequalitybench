@@ -1,0 +1,309 @@
+{
+  "$defs": {
+    "compatibility_disposition": {
+      "enum": [
+        "supported",
+        "migrated",
+        "degraded",
+        "warning",
+        "rejected",
+        "unsupported"
+      ],
+      "type": "string"
+    },
+    "content_checksum": {
+      "$ref": "#/$defs/digest"
+    },
+    "digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "distribution_class": {
+      "enum": [
+        "distributable",
+        "restricted",
+        "prohibited",
+        "pending_review",
+        "expired"
+      ],
+      "type": "string"
+    },
+    "drill_down_reference": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "$ref": "#/$defs/identity"
+        },
+        "source_ids": {
+          "items": {
+            "$ref": "#/$defs/identity"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "claim_id",
+        "source_ids"
+      ],
+      "type": "object"
+    },
+    "eligibility_decision": {
+      "additionalProperties": false,
+      "properties": {
+        "correctness": {
+          "type": "boolean"
+        },
+        "eligible": {
+          "type": "boolean"
+        },
+        "safety": {
+          "type": "boolean"
+        },
+        "state": {
+          "$ref": "#/$defs/eligibility_state"
+        }
+      },
+      "required": [
+        "correctness",
+        "safety",
+        "state",
+        "eligible"
+      ],
+      "type": "object"
+    },
+    "eligibility_state": {
+      "enum": [
+        "eligible",
+        "ineligible_correctness",
+        "ineligible_safety",
+        "ineligible_correctness_and_safety",
+        "diagnostic_only",
+        "not_applicable"
+      ],
+      "type": "string"
+    },
+    "event_reference": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/identity"
+        },
+        "sequence": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "event_id",
+        "sequence"
+      ],
+      "type": "object"
+    },
+    "evidence_policy": {
+      "additionalProperties": false,
+      "properties": {
+        "distribution": {
+          "$ref": "#/$defs/distribution_class"
+        },
+        "legal_hold": {
+          "type": "boolean"
+        },
+        "redaction": {
+          "$ref": "#/$defs/redaction_state"
+        },
+        "retention": {
+          "$ref": "#/$defs/retention_class"
+        }
+      },
+      "required": [
+        "retention",
+        "distribution",
+        "redaction",
+        "legal_hold"
+      ],
+      "type": "object"
+    },
+    "identity": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "logical_path": {
+      "pattern": "^(?!/)(?!~)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$",
+      "type": "string"
+    },
+    "missingness_disposition": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/missingness_state"
+        }
+      },
+      "required": [
+        "state",
+        "reason"
+      ],
+      "type": "object"
+    },
+    "missingness_state": {
+      "enum": [
+        "observed",
+        "not_collected",
+        "unavailable",
+        "not_applicable",
+        "invalid",
+        "redacted",
+        "censored",
+        "structurally_missing"
+      ],
+      "type": "string"
+    },
+    "profile_level": {
+      "enum": [
+        "smoke",
+        "core",
+        "full"
+      ],
+      "type": "string"
+    },
+    "receipt_source_kind": {
+      "enum": [
+        "analyzer",
+        "blinded_human_review",
+        "diagnostic_llm_judgment"
+      ],
+      "type": "string"
+    },
+    "record_kind": {
+      "pattern": "^[a-z0-9-]+$",
+      "type": "string"
+    },
+    "redaction_state": {
+      "enum": [
+        "not_required",
+        "redacted",
+        "partially_redacted",
+        "tokenized",
+        "failed",
+        "pending_review"
+      ],
+      "type": "string"
+    },
+    "retention_class": {
+      "enum": [
+        "standard",
+        "restricted",
+        "review_required",
+        "deletion_eligible",
+        "expired"
+      ],
+      "type": "string"
+    },
+    "schema_version": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string"
+    },
+    "source_reference": {
+      "additionalProperties": false,
+      "properties": {
+        "record_id": {
+          "$ref": "#/$defs/identity"
+        },
+        "record_kind": {
+          "$ref": "#/$defs/record_kind"
+        },
+        "relationship": {
+          "enum": [
+            "derived_from",
+            "produced_by",
+            "documents",
+            "supersedes",
+            "redacts"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "record_id",
+        "record_kind",
+        "relationship"
+      ],
+      "type": "object"
+    },
+    "time_point": {
+      "additionalProperties": false,
+      "properties": {
+        "semantics": {
+          "enum": [
+            "producer_declared",
+            "observer_recorded"
+          ],
+          "type": "string"
+        },
+        "value": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "semantics"
+      ],
+      "type": "object"
+    },
+    "uncertainty": {
+      "additionalProperties": false,
+      "properties": {
+        "assumptions": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "effective_sample_size": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "interval": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "method": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "assumptions",
+        "effective_sample_size",
+        "interval"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://factoryflowbench.local/schemas/observability-common.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version"
+  ],
+  "title": "Observability Common Definitions",
+  "type": "object"
+}

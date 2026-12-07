@@ -1,0 +1,212 @@
+{
+  "distribution": {
+    "expected_count": 3,
+    "maximum": "20",
+    "mean": "10",
+    "median": "10",
+    "metric_id": "latency_seconds",
+    "minimum": "0",
+    "missing_count": 1,
+    "missingness_counts": {
+      "censored": 1
+    },
+    "observed_count": 2,
+    "population": "eligible_full_outcomes",
+    "receipt_ids": [
+      "ffb:metric-receipt:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "ffb:metric-receipt:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "ffb:metric-receipt:sha256:3333333333333333333333333333333333333333333333333333333333333333"
+    ],
+    "units": "seconds",
+    "values": [
+      "0",
+      "20"
+    ]
+  },
+  "pareto": {
+    "axes": [
+      {
+        "axis_id": "survival",
+        "direction": "maximize",
+        "missingness_policy": "require_observed_for_comparison",
+        "population": "matched_full_replicates",
+        "units": "proportion"
+      },
+      {
+        "axis_id": "review_burden",
+        "direction": "minimize",
+        "missingness_policy": "require_observed_for_comparison",
+        "population": "matched_full_replicates",
+        "units": "minutes"
+      },
+      {
+        "axis_id": "cost",
+        "direction": "minimize",
+        "missingness_policy": "require_observed_for_comparison",
+        "population": "matched_full_replicates",
+        "units": "usd"
+      },
+      {
+        "axis_id": "latency",
+        "direction": "minimize",
+        "missingness_policy": "require_observed_for_comparison",
+        "population": "matched_full_replicates",
+        "units": "seconds"
+      }
+    ],
+    "dominance": [],
+    "incomparable": [
+      [
+        "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "ffb:treatment:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      [
+        "ffb:treatment:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "ffb:treatment:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ],
+      [
+        "ffb:treatment:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "ffb:treatment:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      ]
+    ],
+    "non_dominated": [
+      [
+        "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "ffb:treatment:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      [
+        "ffb:treatment:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "ffb:treatment:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      ]
+    ],
+    "subjects": [
+      {
+        "receipt_ids": [
+          "ffb:metric-receipt:sha256:4444444444444444444444444444444444444444444444444444444444444444"
+        ],
+        "subject_id": "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "receipt_ids": [
+          "ffb:metric-receipt:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+        ],
+        "subject_id": "ffb:treatment:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      {
+        "receipt_ids": [
+          "ffb:metric-receipt:sha256:6666666666666666666666666666666666666666666666666666666666666666"
+        ],
+        "subject_id": "ffb:treatment:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      {
+        "receipt_ids": [
+          "ffb:metric-receipt:sha256:7777777777777777777777777777777777777777777777777777777777777777"
+        ],
+        "subject_id": "ffb:treatment:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    ],
+    "ties": [
+      [
+        "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "ffb:treatment:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      ]
+    ]
+  },
+  "reviewer_agreement": {
+    "abstention_count": 1,
+    "agreement": "0",
+    "agreement_method": "exact_pairwise_judgment_agreement",
+    "agreement_pairs": 0,
+    "agreement_status": "computed",
+    "compromised_count": 1,
+    "conflict_count": 1,
+    "disagreement_pairs": 1,
+    "effective_receipt_ids": [
+      "ffb:metric-receipt:sha256:d3044348f3ab3b4d4a35fb73f4e5569c8bba4317a9d220c888e7535f4a540cb7",
+      "ffb:metric-receipt:sha256:d5b07cbd9f5d03bd216bc181f5ca1123f58beceeb1332208c588026e38d88a6c"
+    ],
+    "effective_reviewer_count": 2,
+    "effective_reviewer_ids": [
+      "ffb:reviewer:sha256:8888888888888888888888888888888888888888888888888888888888888888",
+      "ffb:reviewer:sha256:9999999999999999999999999999999999999999999999999999999999999999"
+    ],
+    "judgment_counts": {
+      "acceptable_with_notes": 1,
+      "needs_changes": 1
+    },
+    "question_answer_counts": {
+      "readable": {
+        "no": 1,
+        "yes": 1
+      }
+    },
+    "receipt_ids": [
+      "ffb:metric-receipt:sha256:72256f5425080761cad360c3c0dbc0e9c6bfd797ba4a07c25924693f8ea1bf8b",
+      "ffb:metric-receipt:sha256:d3044348f3ab3b4d4a35fb73f4e5569c8bba4317a9d220c888e7535f4a540cb7",
+      "ffb:metric-receipt:sha256:d5b07cbd9f5d03bd216bc181f5ca1123f58beceeb1332208c588026e38d88a6c",
+      "ffb:metric-receipt:sha256:dd8e47d3fe4ffac778eb286c817ce05ebd046a19ba8222b2b38f231b98d076f0",
+      "ffb:metric-receipt:sha256:f148cadbc4b42659eef179f14c5542c7ce63e3e3b583ce689c5a738e4271034d"
+    ],
+    "reviewed_artifact_id": "ffb:evidence-artifact:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+    "rubric_id": "ffb:rubric:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+    "rubric_version": "1.0.0",
+    "source_kind": "blinded_human_review",
+    "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "total_receipts": 5
+  },
+  "stage_cases": [
+    {
+      "censored": 0,
+      "entered": 4,
+      "failed": 1,
+      "stage_order": 0,
+      "survived": 3
+    },
+    {
+      "censored": 1,
+      "entered": 2,
+      "failed": 0,
+      "stage_order": 1,
+      "structurally_missing": 2,
+      "survived": 1
+    }
+  ],
+  "uncertainty": {
+    "assumptions": [
+      "predeclared matched pairs",
+      "complete-pair analysis with partial pairs retained diagnostically",
+      "fixed two-sided normal critical value 1.96"
+    ],
+    "effective_sample_size": 2,
+    "estimate": "-5",
+    "expected_pairs": 3,
+    "interval": [
+      "-5",
+      "-5"
+    ],
+    "method": "paired_mean_difference_normal_95",
+    "pairing": "matched_replicate_id",
+    "partial_pairs": [
+      {
+        "matched_replicate_id": "replicate-0003",
+        "missing_treatment_ids": [
+          "ffb:treatment:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        ],
+        "missingness_states": [
+          "structurally_missing"
+        ]
+      }
+    ],
+    "receipt_ids": [
+      "ffb:metric-receipt:sha256:8888888888888888888888888888888888888888888888888888888888888888",
+      "ffb:metric-receipt:sha256:9999999999999999999999999999999999999999999999999999999999999999",
+      "ffb:metric-receipt:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "ffb:metric-receipt:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "ffb:metric-receipt:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ffb:metric-receipt:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    ],
+    "treatment_a_id": "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "treatment_b_id": "ffb:treatment:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "units": "seconds"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/regrade-receipt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "derivation_digest": {
+      "$ref": "evidence-common.schema.json#/$defs/sha256_digest"
+    },
+    "id": {
+      "pattern": "^ffb:regrade-receipt:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "input_descriptor_ids": {
+      "items": {
+        "pattern": "^ffb:artifact-descriptor:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "missing_evidence_ids": {
+      "items": {
+        "pattern": "^ffb:missing-evidence:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "original_manifest_id": {
+      "pattern": "^ffb:evidence-manifest:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "output_descriptor_ids": {
+      "items": {
+        "pattern": "^ffb:artifact-descriptor:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "record_kind": {
+      "const": "regrade-receipt",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "verifier_id": {
+      "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "id",
+    "original_manifest_id",
+    "verifier_id",
+    "input_descriptor_ids",
+    "output_descriptor_ids",
+    "missing_evidence_ids",
+    "derivation_digest"
+  ],
+  "anyOf": [
+    {
+      "properties": {
+        "output_descriptor_ids": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "missing_evidence_ids": {
+          "minItems": 1
+        }
+      }
+    }
+  ],
+  "title": "Regrade Receipt",
+  "type": "object"
+}

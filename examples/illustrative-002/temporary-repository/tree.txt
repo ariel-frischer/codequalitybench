@@ -1,0 +1,15 @@
+metadata-cache-preview/
+├── README.md.txt
+├── pyproject.toml.txt
+├── fixtures/
+│   └── records.json.txt
+├── src/
+│   └── metadata_cache/
+│       ├── __init__.py.txt
+│       └── cache.py.txt
+└── tests/
+    └── test_cache.py.txt
+
+All files are inert text. A future authorized authoring phase would separate the
+task repository from its verifier and event injector, review both independently,
+and assign immutable digests before any calibration proposal.

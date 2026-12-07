@@ -1,0 +1,141 @@
+{
+  "$id": "https://factoryflowbench.dev/schemas/verifier-observation-receipt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Initial trusted verifier observation receipt revision 2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "bindings",
+    "repetitions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^ffb:verifier-observation-receipt:sha256:[0-9a-f]{64}$"
+    },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_lifecycle_id",
+        "stage_id",
+        "contract_digest",
+        "verifier_id",
+        "verifier_closure_id",
+        "case_manifest_id",
+        "environment_id",
+        "implementation_id"
+      ],
+      "properties": {
+        "task_lifecycle_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z-]+:sha256:[0-9a-f]{64}$"
+        },
+        "stage_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z-]+:sha256:[0-9a-f]{64}$"
+        },
+        "contract_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "verifier_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z-]+:sha256:[0-9a-f]{64}$"
+        },
+        "verifier_closure_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "case_manifest_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "environment_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "implementation_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "repetitions": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ordinal",
+          "repetition_id",
+          "observations"
+        ],
+        "properties": {
+          "ordinal": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "repetition_id": {
+            "enum": [
+              "initial-0",
+              "initial-1",
+              "initial-2"
+            ]
+          },
+          "observations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "case_id",
+                "input",
+                "checks"
+              ],
+              "properties": {
+                "case_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "input": {
+                  "type": "object"
+                },
+                "checks": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "requirement",
+                      "expected",
+                      "actual"
+                    ],
+                    "properties": {
+                      "requirement": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "expected": {},
+                      "actual": {}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

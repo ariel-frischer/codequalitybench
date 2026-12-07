@@ -1,0 +1,66 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/core-analysis-configuration.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "analyzer_name": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "analyzer_version": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string"
+    },
+    "calibration_ids": {
+      "items": {
+        "pattern": "^ffb:core-calibration-profile:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "classification_profile_id": {
+      "pattern": "^ffb:core-calibration-profile:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^ffb:core-analysis-configuration:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "record_kind": {
+      "const": "core-analysis-configuration"
+    },
+    "rules": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "record_kind",
+    "analyzer_name",
+    "analyzer_version",
+    "classification_profile_id",
+    "calibration_ids",
+    "rules"
+  ],
+  "title": "Core analysis configuration",
+  "type": "object",
+  "x-identity-components": [
+    "schema_version",
+    "record_kind",
+    "analyzer_name",
+    "analyzer_version",
+    "classification_profile_id",
+    "calibration_ids",
+    "rules"
+  ]
+}

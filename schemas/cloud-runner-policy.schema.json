@@ -1,0 +1,1319 @@
+{
+  "$defs": {
+    "artifactObligations": {
+      "additionalProperties": false,
+      "properties": {
+        "cleanup_evidence_required": {
+          "const": true
+        },
+        "redaction_required": {
+          "const": true
+        },
+        "retain_every_expected_cell": {
+          "const": true
+        }
+      },
+      "required": [
+        "retain_every_expected_cell",
+        "redaction_required",
+        "cleanup_evidence_required"
+      ],
+      "type": "object"
+    },
+    "attemptPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "api_billed_fallback_allowed": {
+          "const": false
+        },
+        "attempts_per_cell": {
+          "const": 1
+        },
+        "authentication_fallback_allowed": {
+          "const": false
+        },
+        "model_fallback_allowed": {
+          "const": false
+        },
+        "provider_fallback_allowed": {
+          "const": false
+        },
+        "replacements_allowed": {
+          "const": false
+        },
+        "retries_allowed": {
+          "const": false
+        },
+        "speculative_duplicates_allowed": {
+          "const": false
+        }
+      },
+      "required": [
+        "attempts_per_cell",
+        "retries_allowed",
+        "replacements_allowed",
+        "speculative_duplicates_allowed",
+        "provider_fallback_allowed",
+        "model_fallback_allowed",
+        "authentication_fallback_allowed",
+        "api_billed_fallback_allowed"
+      ],
+      "type": "object"
+    },
+    "budgetLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "attempts": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "infrastructure_cost_usd": {
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{2})$",
+          "type": "string"
+        },
+        "input_tokens": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "model_cost_equivalent_usd": {
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{2})$",
+          "type": "string"
+        },
+        "output_tokens": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "requests": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "wall_time_seconds": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "requests",
+        "input_tokens",
+        "output_tokens",
+        "wall_time_seconds",
+        "attempts",
+        "model_cost_equivalent_usd",
+        "infrastructure_cost_usd"
+      ],
+      "type": "object"
+    },
+    "controller": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt_number": {
+          "const": 1
+        },
+        "broker_topology_id": {
+          "pattern": "^ffb:trusted-broker-topology:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "cell_id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "controller_role": {
+          "const": "external-mini-swe-agent-controller"
+        },
+        "credential_inputs": {
+          "maxItems": 0,
+          "type": "array"
+        },
+        "harbor_version": {
+          "const": "0.22.0"
+        },
+        "id": {
+          "pattern": "^ffb:harbor-controller-proposal:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "ledger_binding_id": {
+          "pattern": "^ffb:aggregate-budget-ledger-binding:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "mini_swe_agent_version": {
+          "const": "2.4.6"
+        },
+        "record_kind": {
+          "const": "harbor-controller-proposal"
+        },
+        "sandbox_environment_id": {
+          "pattern": "^ffb:ec2-base-environment:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        }
+      },
+      "required": [
+        "id",
+        "schema_version",
+        "record_kind",
+        "controller_role",
+        "harbor_version",
+        "mini_swe_agent_version",
+        "cell_id",
+        "attempt_number",
+        "broker_topology_id",
+        "sandbox_environment_id",
+        "ledger_binding_id",
+        "credential_inputs"
+      ],
+      "type": "object"
+    },
+    "environment": {
+      "additionalProperties": false,
+      "properties": {
+        "harbor_environment_implementation": {
+          "pattern": "^harbor\\.amazon_ec2:[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^ffb:ec2-base-environment:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "image_identity": {
+          "$ref": "#/$defs/imageIdentity"
+        },
+        "instance_configuration": {
+          "$ref": "#/$defs/instanceConfiguration"
+        },
+        "lifetime_cleanup_policy": {
+          "$ref": "#/$defs/lifetimeCleanupPolicy"
+        },
+        "location_identity": {
+          "$ref": "#/$defs/locationIdentity"
+        },
+        "network_policy": {
+          "$ref": "#/$defs/networkPolicy"
+        },
+        "provider": {
+          "const": "amazon-ec2"
+        },
+        "record_kind": {
+          "const": "ec2-base-environment"
+        },
+        "resource_limits": {
+          "$ref": "#/$defs/resourceLimits"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        }
+      },
+      "required": [
+        "id",
+        "schema_version",
+        "record_kind",
+        "provider",
+        "harbor_environment_implementation",
+        "image_identity",
+        "location_identity",
+        "instance_configuration",
+        "resource_limits",
+        "network_policy",
+        "lifetime_cleanup_policy"
+      ],
+      "type": "object"
+    },
+    "imageIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "ami_id": {
+          "pattern": "^ami-[0-9a-f]{17}$",
+          "type": "string"
+        },
+        "build_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "mutable_tags_allowed": {
+          "const": false
+        }
+      },
+      "required": [
+        "ami_id",
+        "build_digest",
+        "mutable_tags_allowed"
+      ],
+      "type": "object"
+    },
+    "instanceConfiguration": {
+      "additionalProperties": false,
+      "properties": {
+        "architecture": {
+          "enum": [
+            "x86_64",
+            "arm64"
+          ]
+        },
+        "bootstrap_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "configuration_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "credential_user_data": {
+          "const": false
+        },
+        "iam_instance_profile": {
+          "type": "null"
+        },
+        "instance_type": {
+          "pattern": "^[a-z0-9]+[a-z0-9.-]*$",
+          "type": "string"
+        },
+        "root_volume_gib": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "instance_type",
+        "architecture",
+        "root_volume_gib",
+        "bootstrap_digest",
+        "configuration_digest",
+        "iam_instance_profile",
+        "credential_user_data"
+      ],
+      "type": "object"
+    },
+    "ledgerBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "atomic_reservations_required": {
+          "const": true
+        },
+        "aws_budget_warning_only": {
+          "const": true
+        },
+        "cost_dimensions_separate": {
+          "const": true
+        },
+        "cross_subsidization_allowed": {
+          "const": false
+        },
+        "authoritative": {
+          "const": true
+        },
+        "id": {
+          "pattern": "^ffb:aggregate-budget-ledger-binding:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "max_concurrency": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "per_cell_limits": {
+          "$ref": "#/$defs/budgetLimits"
+        },
+        "private_controller_ledgers_allowed": {
+          "const": false
+        },
+        "record_kind": {
+          "const": "aggregate-budget-ledger-binding"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "study_id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "study_limits": {
+          "$ref": "#/$defs/budgetLimits"
+        }
+      },
+      "required": [
+        "id",
+        "schema_version",
+        "record_kind",
+        "study_id",
+        "authoritative",
+        "atomic_reservations_required",
+        "private_controller_ledgers_allowed",
+        "cost_dimensions_separate",
+        "cross_subsidization_allowed",
+        "aws_budget_warning_only",
+        "max_concurrency",
+        "per_cell_limits",
+        "study_limits"
+      ],
+      "type": "object"
+    },
+    "lifetimeCleanupPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "agent_timeout_seconds": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "aws_budget_alarm_satisfies_hard_stop": {
+          "const": false
+        },
+        "cleanup_receipt_required": {
+          "const": true
+        },
+        "cleanup_receipt_resource_types": {
+          "items": {
+            "enum": [
+              "instance",
+              "volume",
+              "eni",
+              "public-ip",
+              "snapshot",
+              "other-billable-resource"
+            ]
+          },
+          "maxItems": 6,
+          "minItems": 6,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "cleanup_retry_limit": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "cleanup_timeout_seconds": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "delete_on_termination": {
+          "const": true
+        },
+        "elastic_ips_allowed": {
+          "const": false
+        },
+        "evidence_timeout_seconds": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "expiry_tag_required": {
+          "const": true
+        },
+        "immutable_owner_tag_required": {
+          "const": true
+        },
+        "instance_lease_seconds": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "launch_mode": {
+          "const": "ephemeral"
+        },
+        "nat_gateways_allowed": {
+          "const": false
+        },
+        "persistent_resources_allowed": {
+          "const": false
+        },
+        "retained_ebs_allowed": {
+          "const": false
+        },
+        "sandbox_timeout_seconds": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "snapshots_allowed": {
+          "const": false
+        },
+        "startup_stale_resource_preflight_required": {
+          "const": true
+        },
+        "stale_resource_reaper_required": {
+          "const": true
+        },
+        "termination_action": {
+          "const": "terminate"
+        }
+      },
+      "required": [
+        "launch_mode",
+        "sandbox_timeout_seconds",
+        "agent_timeout_seconds",
+        "evidence_timeout_seconds",
+        "instance_lease_seconds",
+        "cleanup_timeout_seconds",
+        "cleanup_retry_limit",
+        "termination_action",
+        "delete_on_termination",
+        "persistent_resources_allowed",
+        "retained_ebs_allowed",
+        "snapshots_allowed",
+        "elastic_ips_allowed",
+        "nat_gateways_allowed",
+        "immutable_owner_tag_required",
+        "expiry_tag_required",
+        "startup_stale_resource_preflight_required",
+        "stale_resource_reaper_required",
+        "cleanup_receipt_required",
+        "cleanup_receipt_resource_types",
+        "aws_budget_alarm_satisfies_hard_stop"
+      ],
+      "type": "object"
+    },
+    "locationIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "account_or_tenancy_id": {
+          "pattern": "^[0-9]{12}$",
+          "type": "string"
+        },
+        "availability_zone": {
+          "minLength": 2,
+          "type": "string"
+        },
+        "region": {
+          "pattern": "^[a-z]{2}(-gov)?-[a-z]+-[0-9]+$",
+          "type": "string"
+        },
+        "subnet_id": {
+          "pattern": "^subnet-[0-9a-f]{17}$",
+          "type": "string"
+        },
+        "vpc_id": {
+          "pattern": "^vpc-[0-9a-f]{17}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "region",
+        "availability_zone",
+        "account_or_tenancy_id",
+        "vpc_id",
+        "subnet_id"
+      ],
+      "type": "object"
+    },
+    "networkPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "default_action": {
+          "const": "deny"
+        },
+        "rules": {
+          "items": {
+            "$ref": "#/$defs/networkRule"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "sandbox_authentication_egress": {
+          "const": "denied"
+        },
+        "sandbox_model_provider_egress": {
+          "const": "denied"
+        }
+      },
+      "required": [
+        "default_action",
+        "rules",
+        "sandbox_authentication_egress",
+        "sandbox_model_provider_egress"
+      ],
+      "type": "object"
+    },
+    "networkRule": {
+      "additionalProperties": false,
+      "properties": {
+        "destination": {
+          "minLength": 1,
+          "not": {
+            "enum": [
+              "oauth-broker-control",
+              "model-provider",
+              "openrouter"
+            ]
+          },
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "ingress",
+            "egress"
+          ]
+        },
+        "ports": {
+          "items": {
+            "maximum": 65535,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "protocol": {
+          "enum": [
+            "https",
+            "ssh",
+            "tcp",
+            "udp"
+          ]
+        },
+        "purpose": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "direction",
+        "destination",
+        "protocol",
+        "ports",
+        "purpose"
+      ],
+      "type": "object"
+    },
+    "policy": {
+      "additionalProperties": false,
+      "properties": {
+        "api_billing_allowed": {
+          "const": false
+        },
+        "artifact_obligations": {
+          "$ref": "#/$defs/artifactObligations"
+        },
+        "attempt_policy": {
+          "$ref": "#/$defs/attemptPolicy"
+        },
+        "auth_mode": {
+          "const": "chatgpt-oauth"
+        },
+        "environment_id": {
+          "pattern": "^ffb:ec2-base-environment:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^ffb:cloud-runner-policy:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "ledger_binding_id": {
+          "pattern": "^ffb:aggregate-budget-ledger-binding:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "non_authorizing": {
+          "const": true
+        },
+        "record_kind": {
+          "const": "cloud-runner-policy"
+        },
+        "safety_policy_identity": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "topology_id": {
+          "pattern": "^ffb:trusted-broker-topology:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "schema_version",
+        "record_kind",
+        "safety_policy_identity",
+        "auth_mode",
+        "api_billing_allowed",
+        "topology_id",
+        "environment_id",
+        "ledger_binding_id",
+        "attempt_policy",
+        "artifact_obligations",
+        "non_authorizing"
+      ],
+      "type": "object"
+    },
+    "resourceLimits": {
+      "additionalProperties": false,
+      "properties": {
+        "aggregate": {
+          "additionalProperties": false,
+          "properties": {
+            "disk_gib": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "memory_mib": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "processes": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "vcpu": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "vcpu",
+            "memory_mib",
+            "disk_gib",
+            "processes"
+          ],
+          "type": "object"
+        },
+        "per_sandbox": {
+          "additionalProperties": false,
+          "properties": {
+            "disk_gib": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "memory_mib": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "processes": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "vcpu": {
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "vcpu",
+            "memory_mib",
+            "disk_gib",
+            "processes"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "per_sandbox",
+        "aggregate"
+      ],
+      "type": "object"
+    },
+    "topology": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_request_fields": {
+          "items": {
+            "enum": [
+              "conversation_messages",
+              "model_route_id",
+              "request_budget_id"
+            ]
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "allowed_response_fields": {
+          "items": {
+            "enum": [
+              "assistant_message",
+              "request_count",
+              "token_usage",
+              "stop_reason"
+            ]
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "authenticated_egress_owner": {
+          "const": "coordinator-side-broker"
+        },
+        "broker_count": {
+          "const": 1
+        },
+        "controller_location": {
+          "const": "external-to-task-sandbox"
+        },
+        "credential_owner": {
+          "const": "coordinator-side-broker"
+        },
+        "forbidden_data_classes": {
+          "items": {
+            "enum": [
+              "authorization-data",
+              "broker-control",
+              "credentials",
+              "hidden-verifier",
+              "sandbox-handle",
+              "workspace-content"
+            ]
+          },
+          "maxItems": 6,
+          "minItems": 6,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "id": {
+          "pattern": "^ffb:trusted-broker-topology:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "record_kind": {
+          "const": "trusted-broker-topology"
+        },
+        "sandbox_broker_reachability": {
+          "const": "denied"
+        },
+        "sandbox_credential_posture": {
+          "const": "credential-free"
+        },
+        "sandbox_provider_reachability": {
+          "const": "denied"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        }
+      },
+      "required": [
+        "id",
+        "schema_version",
+        "record_kind",
+        "credential_owner",
+        "authenticated_egress_owner",
+        "broker_count",
+        "controller_location",
+        "sandbox_credential_posture",
+        "sandbox_broker_reachability",
+        "sandbox_provider_reachability",
+        "allowed_request_fields",
+        "allowed_response_fields",
+        "forbidden_data_classes"
+      ],
+      "type": "object"
+    },
+    "lease": {
+      "additionalProperties": false,
+      "properties": {
+        "lease_seconds": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "finite": {
+          "const": true
+        },
+        "renewal_allowed": {
+          "const": false
+        },
+        "expiry_required": {
+          "const": true
+        }
+      },
+      "required": [
+        "lease_seconds",
+        "finite",
+        "renewal_allowed",
+        "expiry_required"
+      ],
+      "type": "object"
+    },
+    "ownershipTags": {
+      "additionalProperties": false,
+      "properties": {
+        "owner_tag": {
+          "const": "factoryflowbench-smoke-pilot"
+        },
+        "environment_tag": {
+          "pattern": "^ffb:immutable-ec2-environment:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "expiry_tag": {
+          "const": "required"
+        },
+        "immutable": {
+          "const": true
+        }
+      },
+      "required": [
+        "owner_tag",
+        "environment_tag",
+        "expiry_tag",
+        "immutable"
+      ],
+      "type": "object"
+    },
+    "reaperBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "reaper_id": {
+          "pattern": "^ffb:reaper-binding:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "required": {
+          "const": true
+        },
+        "startup_preflight": {
+          "const": true
+        },
+        "terminate_action": {
+          "const": "terminate"
+        },
+        "absence_check_required": {
+          "const": true
+        }
+      },
+      "required": [
+        "reaper_id",
+        "required",
+        "startup_preflight",
+        "terminate_action",
+        "absence_check_required"
+      ],
+      "type": "object"
+    },
+    "immutableEC2Environment": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^ffb:immutable-ec2-environment:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0.0"
+        },
+        "record_kind": {
+          "const": "immutable-ec2-environment"
+        },
+        "aws_location": {
+          "additionalProperties": false,
+          "properties": {
+            "account_id": {
+              "pattern": "^[0-9]{12}$",
+              "type": "string"
+            },
+            "region": {
+              "pattern": "^[a-z]{2}(-gov)?-[a-z]+-[0-9]+$",
+              "type": "string"
+            },
+            "availability_zone": {
+              "type": "string",
+              "minLength": 1
+            },
+            "vpc_id": {
+              "pattern": "^vpc-[0-9a-f]{17}$",
+              "type": "string"
+            },
+            "subnet_id": {
+              "pattern": "^subnet-[0-9a-f]{17}$",
+              "type": "string"
+            },
+            "security_group_id": {
+              "pattern": "^sg-[0-9a-f]{17}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "account_id",
+            "region",
+            "availability_zone",
+            "vpc_id",
+            "subnet_id",
+            "security_group_id"
+          ],
+          "type": "object"
+        },
+        "image_and_compute": {
+          "additionalProperties": false,
+          "properties": {
+            "ami_id": {
+              "pattern": "^ami-[0-9a-f]{17}$",
+              "type": "string"
+            },
+            "ami_digest": {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "instance_type": {
+              "pattern": "^[a-z0-9][a-z0-9.-]*$",
+              "type": "string"
+            },
+            "architecture": {
+              "enum": [
+                "x86_64",
+                "arm64"
+              ]
+            },
+            "prebuilt_runtime": {
+              "const": true
+            },
+            "mutable_selector_allowed": {
+              "const": false
+            }
+          },
+          "required": [
+            "ami_id",
+            "ami_digest",
+            "instance_type",
+            "architecture",
+            "prebuilt_runtime",
+            "mutable_selector_allowed"
+          ],
+          "type": "object"
+        },
+        "harbor_implementation": {
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "const": "harbor.environments.ec2.EC2Environment"
+            },
+            "version": {
+              "const": "0.22.0"
+            }
+          },
+          "required": [
+            "class",
+            "version"
+          ],
+          "type": "object"
+        },
+        "storage_and_network": {
+          "additionalProperties": false,
+          "properties": {
+            "encrypted_storage": {
+              "const": true
+            },
+            "delete_on_termination": {
+              "const": true
+            },
+            "persistent_storage_allowed": {
+              "const": false
+            },
+            "snapshot_allowed": {
+              "const": false
+            },
+            "public_ip_allowed": {
+              "const": false
+            },
+            "public_ingress_allowed": {
+              "const": false
+            },
+            "default_egress": {
+              "const": "deny"
+            },
+            "metadata_credentials_allowed": {
+              "const": false
+            },
+            "instance_metadata_hop_limit": {
+              "const": 1
+            }
+          },
+          "required": [
+            "encrypted_storage",
+            "delete_on_termination",
+            "persistent_storage_allowed",
+            "snapshot_allowed",
+            "public_ip_allowed",
+            "public_ingress_allowed",
+            "default_egress",
+            "metadata_credentials_allowed",
+            "instance_metadata_hop_limit"
+          ],
+          "type": "object"
+        },
+        "lease": {
+          "$ref": "#/$defs/lease"
+        },
+        "ownership_tags": {
+          "$ref": "#/$defs/ownershipTags"
+        },
+        "reaper": {
+          "$ref": "#/$defs/reaperBinding"
+        },
+        "budget_ref": {
+          "pattern": "^ffb:credit-guard-binding:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "schema_version",
+        "record_kind",
+        "aws_location",
+        "image_and_compute",
+        "harbor_implementation",
+        "storage_and_network",
+        "lease",
+        "ownership_tags",
+        "reaper",
+        "budget_ref"
+      ],
+      "type": "object"
+    },
+    "coordinatorPrincipalBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^ffb:coordinator-principal-binding:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0.0"
+        },
+        "record_kind": {
+          "const": "coordinator-principal-binding"
+        },
+        "principal_arn": {
+          "pattern": "^arn:aws:iam::[0-9]{12}:(user|role)/[A-Za-z0-9+=,.@_-]+$",
+          "type": "string"
+        },
+        "root_allowed": {
+          "const": false
+        },
+        "sandbox_allowed": {
+          "const": false
+        },
+        "permission_set_id": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "credential_source_class": {
+          "const": "trusted-coordinator-broker"
+        }
+      },
+      "required": [
+        "id",
+        "schema_version",
+        "record_kind",
+        "principal_arn",
+        "root_allowed",
+        "sandbox_allowed",
+        "permission_set_id",
+        "credential_source_class"
+      ],
+      "type": "object"
+    },
+    "creditGuardBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^ffb:credit-guard-binding:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0.0"
+        },
+        "record_kind": {
+          "const": "credit-guard-binding"
+        },
+        "allocation_receipt_id": {
+          "pattern": "^ffb:signed-allocation-receipt:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "effective_ceiling_id": {
+          "pattern": "^ffb:effective-credit-ceiling:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "reservation_ledger_id": {
+          "pattern": "^ffb:reservation-ledger:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "divisible_by_five": {
+          "const": true
+        },
+        "single_use": {
+          "const": true
+        },
+        "retries_allowed": {
+          "const": false
+        },
+        "fallback_allowed": {
+          "const": false
+        }
+      },
+      "required": [
+        "id",
+        "schema_version",
+        "record_kind",
+        "allocation_receipt_id",
+        "effective_ceiling_id",
+        "reservation_ledger_id",
+        "divisible_by_five",
+        "single_use",
+        "retries_allowed",
+        "fallback_allowed"
+      ],
+      "type": "object"
+    },
+    "smokePilotPolicyProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^ffb:smoke-pilot-policy-proposal:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "2.0.0"
+        },
+        "record_kind": {
+          "const": "smoke-pilot-policy-proposal"
+        },
+        "status": {
+          "const": "inactive-non-authorizing"
+        },
+        "cell_identity": {
+          "additionalProperties": false,
+          "properties": {
+            "task_id": {
+              "const": "medium-001-deterministic-dag-scheduler"
+            },
+            "model_id": {
+              "const": "gpt-5.6-luna"
+            },
+            "effort": {
+              "const": "max"
+            },
+            "replicate_id": {
+              "const": "replicate-0005"
+            },
+            "authentication": {
+              "const": "chatgpt-oauth"
+            },
+            "attempts": {
+              "const": 1
+            },
+            "concurrency": {
+              "const": 1
+            },
+            "retries_allowed": {
+              "const": false
+            },
+            "replacements_allowed": {
+              "const": false
+            },
+            "fallback_allowed": {
+              "const": false
+            }
+          },
+          "required": [
+            "task_id",
+            "model_id",
+            "effort",
+            "replicate_id",
+            "authentication",
+            "attempts",
+            "concurrency",
+            "retries_allowed",
+            "replacements_allowed",
+            "fallback_allowed"
+          ],
+          "type": "object"
+        },
+        "control_identities": {
+          "additionalProperties": false,
+          "properties": {
+            "workflow_id": {
+              "pattern": "^ffb:workflow:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "harness_id": {
+              "pattern": "^ffb:harness:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "seed_id": {
+              "pattern": "^ffb:seed:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "lifecycle_id": {
+              "pattern": "^ffb:lifecycle:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "verifier_id": {
+              "pattern": "^ffb:verifier:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "evidence_id": {
+              "pattern": "^ffb:evidence:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "environment_id": {
+              "pattern": "^ffb:immutable-ec2-environment:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "principal_binding_id": {
+              "pattern": "^ffb:coordinator-principal-binding:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "credit_guard_id": {
+              "pattern": "^ffb:credit-guard-binding:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "workflow_id",
+            "harness_id",
+            "seed_id",
+            "lifecycle_id",
+            "verifier_id",
+            "evidence_id",
+            "environment_id",
+            "principal_binding_id",
+            "credit_guard_id"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "schema_version",
+        "record_kind",
+        "status",
+        "cell_identity",
+        "control_identities"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://factoryflowbench.local/schemas/cloud-runner-policy.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Closed non-canonical runtime and adapter contracts. Validation only; never authorizes or executes cloud activity.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/topology"
+    },
+    {
+      "$ref": "#/$defs/environment"
+    },
+    {
+      "$ref": "#/$defs/ledgerBinding"
+    },
+    {
+      "$ref": "#/$defs/policy"
+    },
+    {
+      "$ref": "#/$defs/controller"
+    },
+    {
+      "$ref": "#/$defs/smokePilotPolicyProposal"
+    },
+    {
+      "$ref": "#/$defs/immutableEC2Environment"
+    },
+    {
+      "$ref": "#/$defs/coordinatorPrincipalBinding"
+    },
+    {
+      "$ref": "#/$defs/creditGuardBinding"
+    },
+    {
+      "$ref": "#/$defs/lease"
+    },
+    {
+      "$ref": "#/$defs/ownershipTags"
+    },
+    {
+      "$ref": "#/$defs/reaperBinding"
+    }
+  ],
+  "title": "Cloud Runner Runtime Policy Contracts",
+  "x-local-references-only": true,
+  "x-contract-version": "2.0.0"
+}

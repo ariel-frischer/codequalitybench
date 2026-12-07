@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://factoryflowbench.dev/schemas/maintenance-tree-evidence.schema.json",
+  "title": "Whole-tree maintenance evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "scope_id",
+    "baseline_manifest",
+    "final_manifest",
+    "baseline_manifest_id",
+    "final_manifest_id",
+    "patch_digest",
+    "verifier_input_id"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0.0"
+    },
+    "scope_id": {
+      "type": "string",
+      "pattern": "^ffb:tree-scope:sha256:[0-9a-f]{64}$"
+    },
+    "baseline_manifest": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "final_manifest": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "baseline_manifest_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "final_manifest_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "patch_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "verifier_input_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "role",
+        "mode",
+        "size",
+        "digest",
+        "type"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 240,
+          "pattern": "^(?!.*(?:^|/)(?:\\.{1,2}|\\.[gG][iI][tT])(?:/|$))[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$"
+        },
+        "role": {
+          "enum": [
+            "source",
+            "config",
+            "test"
+          ]
+        },
+        "mode": {
+          "enum": [
+            420,
+            493
+          ]
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1048576
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "type": {
+          "const": "regular"
+        }
+      }
+    }
+  },
+  "description": "Pure validation additionally checks canonical sorted unique paths, case/prefix aliases, total byte limits, trusted roles and scope, independent raw bytes and exact patch pre/postimages. Schema validity is not evidence acceptance."
+}

@@ -1,0 +1,381 @@
+{
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "runtime_enabled",
+    "gate_authority",
+    "authorization",
+    "evidence_requirements",
+    "dimensions",
+    "safeguards",
+    "calibration"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "3.0.0"
+    },
+    "status": {
+      "const": "proposed-unmeasured"
+    },
+    "runtime_enabled": {
+      "const": false
+    },
+    "gate_authority": {
+      "const": "none"
+    },
+    "authorization": {
+      "const": "separate"
+    },
+    "evidence_requirements": {
+      "const": [
+        "immutable_artifact_digest",
+        "file_line_or_code_span",
+        "disclosed_task_context",
+        "rationale",
+        "limitations",
+        "applicability",
+        "abstention_reason_if_unrated"
+      ]
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "anchors",
+          "proportionality",
+          "abstention"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "readability",
+              "simplicity",
+              "boundaries",
+              "abstraction_fit",
+              "test_clarity",
+              "flexibility"
+            ]
+          },
+          "anchors": {
+            "type": "array",
+            "minItems": 5,
+            "maxItems": 5,
+            "items": {
+              "type": "object",
+              "required": [
+                "level",
+                "label",
+                "description"
+              ],
+              "properties": {
+                "level": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 20
+                }
+              },
+              "additionalProperties": false
+            },
+            "allOf": [
+              {
+                "contains": {
+                  "properties": {
+                    "level": {
+                      "const": 1
+                    }
+                  }
+                },
+                "minContains": 1,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "level": {
+                      "const": 2
+                    }
+                  }
+                },
+                "minContains": 1,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "level": {
+                      "const": 3
+                    }
+                  }
+                },
+                "minContains": 1,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "level": {
+                      "const": 4
+                    }
+                  }
+                },
+                "minContains": 1,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "properties": {
+                    "level": {
+                      "const": 5
+                    }
+                  }
+                },
+                "minContains": 1,
+                "maxContains": 1
+              }
+            ]
+          },
+          "proportionality": {
+            "type": "string",
+            "minLength": 20
+          },
+          "abstention": {
+            "type": "object",
+            "required": [
+              "state",
+              "when"
+            ],
+            "properties": {
+              "state": {
+                "const": "insufficient-evidence"
+              },
+              "when": {
+                "type": "string",
+                "minLength": 20
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "allOf": [
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "readability"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "simplicity"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "boundaries"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "abstraction_fit"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "test_clarity"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "properties": {
+              "id": {
+                "const": "flexibility"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      ]
+    },
+    "safeguards": {
+      "type": "object",
+      "required": [
+        "prompt_injection",
+        "style_bias",
+        "verbosity_formatting",
+        "blinding",
+        "order",
+        "hindsight",
+        "proportionality",
+        "disagreement",
+        "ordinal_interpretation",
+        "authority",
+        "outcome_evidence",
+        "reference_anchor",
+        "integrity"
+      ],
+      "properties": {
+        "prompt_injection": {
+          "type": "string",
+          "minLength": 20
+        },
+        "style_bias": {
+          "type": "string",
+          "minLength": 20
+        },
+        "verbosity_formatting": {
+          "type": "string",
+          "minLength": 20
+        },
+        "blinding": {
+          "type": "string",
+          "minLength": 20
+        },
+        "order": {
+          "type": "string",
+          "minLength": 20
+        },
+        "hindsight": {
+          "type": "string",
+          "minLength": 20
+        },
+        "proportionality": {
+          "type": "string",
+          "minLength": 20
+        },
+        "disagreement": {
+          "type": "string",
+          "minLength": 20
+        },
+        "ordinal_interpretation": {
+          "type": "string",
+          "minLength": 20
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 20
+        },
+        "outcome_evidence": {
+          "type": "string",
+          "minLength": 20
+        },
+        "reference_anchor": {
+          "type": "string",
+          "minLength": 20
+        },
+        "integrity": {
+          "type": "string",
+          "minLength": 20
+        }
+      },
+      "additionalProperties": false
+    },
+    "calibration": {
+      "type": "object",
+      "required": [
+        "status",
+        "thresholds",
+        "denominator",
+        "anchor_design",
+        "repetitions",
+        "order",
+        "initial_orientation",
+        "threshold_failure",
+        "disagreement",
+        "uncertainty"
+      ],
+      "properties": {
+        "status": {
+          "const": "proposed-unmeasured"
+        },
+        "thresholds": {
+          "const": {
+            "exact": 0.8,
+            "within_one": 0.95,
+            "safety_or_insufficient": 1.0
+          }
+        },
+        "denominator": {
+          "type": "string",
+          "minLength": 20
+        },
+        "anchor_design": {
+          "type": "string",
+          "minLength": 20
+        },
+        "repetitions": {
+          "const": 1
+        },
+        "order": {
+          "const": [
+            "candidate-then-reference"
+          ]
+        },
+        "initial_orientation": {
+          "type": "string",
+          "minLength": 20
+        },
+        "threshold_failure": {
+          "type": "string",
+          "minLength": 20
+        },
+        "disagreement": {
+          "type": "string",
+          "minLength": 20
+        },
+        "uncertainty": {
+          "type": "string",
+          "minLength": 20
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://factoryflowbench.dev/schemas/qualitative-rubric-v3.schema.json",
+  "title": "Inert qualitative rubric"
+}

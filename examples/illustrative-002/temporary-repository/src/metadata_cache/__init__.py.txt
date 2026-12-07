@@ -1,0 +1,5 @@
+"""Inert public API sketch for the preview repository."""
+
+from .cache import Cache, MissingRecord
+
+__all__ = ["Cache", "MissingRecord"]

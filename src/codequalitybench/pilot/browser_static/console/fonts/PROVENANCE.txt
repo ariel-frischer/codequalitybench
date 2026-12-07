@@ -1,0 +1,16 @@
+CodeQualityBench browser fonts
+==============================
+
+Locally served Latin-subset variable WOFF2 files used by the report browser's
+Console theme. The browser makes no runtime font requests.
+
+Files
+-----
+- host-grotesk-latin.woff2: Host Grotesk (variable, weight 300-800).
+- atkinson-mono-latin.woff2: Atkinson Hyperlegible Mono (variable, weight 200-800).
+
+Both are copied unchanged from the approved Console prototype. Host Grotesk and
+Atkinson Hyperlegible Mono are published by their authors under the SIL Open Font
+License 1.1; the license text is in OFL-1.1.txt. Upstream copyright notices are not
+carried in the subset files, so confirm them against the upstream projects before any
+redistribution outside this repository.

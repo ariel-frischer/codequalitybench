@@ -1,0 +1,182 @@
+{
+  "cases": [
+    {
+      "case_id": "absent",
+      "credential_free": true,
+      "execution_allowed": false,
+      "expected": {
+        "test_state": "missing"
+      },
+      "record_kind": "synthetic-trusted-diagnostic-case",
+      "schema_version": "1.0.0",
+      "source": "invented-local-retained-artifact"
+    },
+    {
+      "case_id": "false-zero",
+      "credential_free": true,
+      "execution_allowed": false,
+      "expected": {
+        "test_state": "observed_false_zero"
+      },
+      "record_kind": "synthetic-trusted-diagnostic-case",
+      "schema_version": "1.0.0",
+      "source": "invented-local-retained-artifact"
+    },
+    {
+      "case_id": "zero",
+      "credential_free": true,
+      "execution_allowed": false,
+      "expected": {
+        "test_state": "observed_zero"
+      },
+      "record_kind": "synthetic-trusted-diagnostic-case",
+      "schema_version": "1.0.0",
+      "source": "invented-local-retained-artifact"
+    },
+    {
+      "case_id": "weak",
+      "credential_free": true,
+      "execution_allowed": false,
+      "expected": {
+        "test_state": "weak"
+      },
+      "record_kind": "synthetic-trusted-diagnostic-case",
+      "schema_version": "1.0.0",
+      "source": "invented-local-retained-artifact"
+    },
+    {
+      "case_id": "strong",
+      "credential_free": true,
+      "execution_allowed": false,
+      "expected": {
+        "test_state": "strong"
+      },
+      "record_kind": "synthetic-trusted-diagnostic-case",
+      "schema_version": "1.0.0",
+      "source": "invented-local-retained-artifact"
+    },
+    {
+      "case_id": "malformed",
+      "credential_free": true,
+      "execution_allowed": false,
+      "expected": {
+        "test_state": "malformed"
+      },
+      "record_kind": "synthetic-trusted-diagnostic-case",
+      "schema_version": "1.0.0",
+      "source": "invented-local-retained-artifact"
+    },
+    {
+      "case_id": "contradictory",
+      "credential_free": true,
+      "execution_allowed": false,
+      "expected": {
+        "test_state": "contradictory"
+      },
+      "record_kind": "synthetic-trusted-diagnostic-case",
+      "schema_version": "1.0.0",
+      "source": "invented-local-retained-artifact"
+    },
+    {
+      "case_id": "failed-gate",
+      "credential_free": true,
+      "execution_allowed": false,
+      "expected": {
+        "test_state": "strong"
+      },
+      "record_kind": "synthetic-trusted-diagnostic-case",
+      "schema_version": "1.0.0",
+      "source": "invented-local-retained-artifact"
+    },
+    {
+      "case_id": "unequal-coverage",
+      "credential_free": true,
+      "execution_allowed": false,
+      "expected": {
+        "test_state": "strong"
+      },
+      "record_kind": "synthetic-trusted-diagnostic-case",
+      "schema_version": "1.0.0",
+      "source": "invented-local-retained-artifact"
+    },
+    {
+      "case_id": "necessary-large",
+      "credential_free": true,
+      "execution_allowed": false,
+      "expected": {
+        "locality": "necessary-large"
+      },
+      "record_kind": "synthetic-trusted-diagnostic-case",
+      "schema_version": "1.0.0",
+      "source": "invented-local-retained-artifact"
+    },
+    {
+      "case_id": "modular",
+      "credential_free": true,
+      "execution_allowed": false,
+      "expected": {
+        "locality": "modular"
+      },
+      "record_kind": "synthetic-trusted-diagnostic-case",
+      "schema_version": "1.0.0",
+      "source": "invented-local-retained-artifact"
+    },
+    {
+      "case_id": "test-rich",
+      "credential_free": true,
+      "execution_allowed": false,
+      "expected": {
+        "locality": "test-rich"
+      },
+      "record_kind": "synthetic-trusted-diagnostic-case",
+      "schema_version": "1.0.0",
+      "source": "invented-local-retained-artifact"
+    },
+    {
+      "case_id": "tiny-opaque",
+      "credential_free": true,
+      "execution_allowed": false,
+      "expected": {
+        "locality": "tiny-opaque"
+      },
+      "record_kind": "synthetic-trusted-diagnostic-case",
+      "schema_version": "1.0.0",
+      "source": "invented-local-retained-artifact"
+    },
+    {
+      "case_id": "gratuitous-churn",
+      "credential_free": true,
+      "execution_allowed": false,
+      "expected": {
+        "locality": "gratuitous-churn"
+      },
+      "record_kind": "synthetic-trusted-diagnostic-case",
+      "schema_version": "1.0.0",
+      "source": "invented-local-retained-artifact"
+    },
+    {
+      "case_id": "insufficient-context",
+      "credential_free": true,
+      "execution_allowed": false,
+      "expected": {
+        "locality": "abstained"
+      },
+      "record_kind": "synthetic-trusted-diagnostic-case",
+      "schema_version": "1.0.0",
+      "source": "invented-local-retained-artifact"
+    },
+    {
+      "case_id": "unsafe-text",
+      "credential_free": true,
+      "execution_allowed": false,
+      "expected": {
+        "test_state": "missing"
+      },
+      "record_kind": "synthetic-trusted-diagnostic-case",
+      "schema_version": "1.0.0",
+      "source": "invented-local-retained-artifact"
+    }
+  ],
+  "record_kind": "synthetic-trusted-diagnostic-case-index",
+  "schema_version": "1.0.0"
+}

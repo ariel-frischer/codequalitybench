@@ -1,0 +1,22 @@
+{% extends "browser_base.html" %}
+{% set compact_head = true %}
+{% block content %}
+<section class="about" aria-labelledby="about-name">
+  <img class="about-photo" src="/assets/homepage/ariel-frischer.jpg" alt="Portrait of Ariel Frischer" width="160" height="160">
+  <div class="about-copy">
+    <h2 id="about-name">Ariel Frischer</h2>
+    <p>Software engineer. I build handup, the approval inbox for AI agents, and Rentalot, an AI leasing assistant, plus open-source tools for coding agents.</p>
+    <p>CodeQualityBench is a personal project. I use it to find out which instructions make coding agents write better-designed code. It is built by AI agents and has not been reviewed by a person; <a href="/docs/scoring">Scoring and limitations</a> says what that means for the numbers.</p>
+    <p class="about-actions">
+      <a class="btn btn--primary" href="https://arielf.pages.dev/#/contact.md" target="_blank" rel="noopener">Contact me</a>
+      <a class="btn btn--quiet" href="https://arielf.pages.dev" target="_blank" rel="noopener">arielf.pages.dev</a>
+    </p>
+    <ul class="about-links">
+      <li><a href="https://github.com/ariel-frischer" target="_blank" rel="noopener">{{ chrome_parts.github_mark() }}GitHub</a></li>
+      <li><a href="https://gitlab.com/ariel-frischer" target="_blank" rel="noopener">GitLab</a></li>
+      <li><a href="https://www.linkedin.com/in/arielfrischer/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://x.com/ArielFrischer" target="_blank" rel="noopener">X</a></li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

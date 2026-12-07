@@ -1,0 +1,7 @@
+{
+  "files": {
+    "headermap.go": "package headermap\n\nfunc Value() int { return 1 }\n"
+  },
+  "language": "go",
+  "outcome_id": "ffb:treatment-outcome:sha256:4444444444444444444444444444444444444444444444444444444444444444"
+}

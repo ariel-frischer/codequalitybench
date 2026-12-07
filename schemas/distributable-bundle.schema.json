@@ -1,0 +1,226 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/distributable-bundle.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "compatibility_versions": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter": {"$ref": "observability-common.schema.json#/$defs/schema_version"},
+        "bundle": {"const": "1.0.0", "type": "string"},
+        "consumer": {"$ref": "observability-common.schema.json#/$defs/schema_version"},
+        "producer": {"$ref": "observability-common.schema.json#/$defs/schema_version"},
+        "profile": {"$ref": "observability-common.schema.json#/$defs/schema_version"},
+        "receipt": {"$ref": "observability-common.schema.json#/$defs/schema_version"},
+        "reducer": {"$ref": "observability-common.schema.json#/$defs/schema_version"},
+        "report": {"$ref": "observability-common.schema.json#/$defs/schema_version"},
+        "schema": {"$ref": "observability-common.schema.json#/$defs/schema_version"}
+      },
+      "required": [
+        "producer",
+        "consumer",
+        "schema",
+        "reducer",
+        "receipt",
+        "report",
+        "profile",
+        "bundle",
+        "adapter"
+      ],
+      "type": "object"
+    },
+    "distribution_policy": {
+      "additionalProperties": false,
+      "properties": {
+        "deletion_eligible": {"type": "boolean"},
+        "distribution": {"$ref": "observability-common.schema.json#/$defs/distribution_class"},
+        "expires_at": {"format": "date-time", "type": ["string", "null"]},
+        "legal_hold": {"type": "boolean"},
+        "redaction": {"$ref": "observability-common.schema.json#/$defs/redaction_state"},
+        "retention": {"$ref": "observability-common.schema.json#/$defs/retention_class"},
+        "review_status": {
+          "enum": ["approved", "pending", "rejected"],
+          "type": "string"
+        }
+      },
+      "required": [
+        "retention",
+        "distribution",
+        "redaction",
+        "legal_hold",
+        "deletion_eligible",
+        "review_status",
+        "expires_at"
+      ],
+      "type": "object"
+    },
+    "inventory_entry": {
+      "additionalProperties": false,
+      "properties": {
+        "byte_size": {"minimum": 0, "type": "integer"},
+        "checksum": {"$ref": "observability-common.schema.json#/$defs/digest"},
+        "content_kind": {
+          "enum": [
+            "artifact",
+            "receipt",
+            "report",
+            "schema",
+            "policy",
+            "redaction-attestation",
+            "compatibility-metadata"
+          ],
+          "type": "string"
+        },
+        "logical_path": {"$ref": "observability-common.schema.json#/$defs/logical_path"},
+        "media_type": {"minLength": 3, "type": "string"},
+        "policy": {"$ref": "#/$defs/distribution_policy"},
+        "record_id": {
+          "anyOf": [
+            {"$ref": "observability-common.schema.json#/$defs/identity"},
+            {"type": "null"}
+          ]
+        },
+        "redaction_attestation_id": {
+          "anyOf": [
+            {"$ref": "observability-common.schema.json#/$defs/identity"},
+            {"type": "null"}
+          ]
+        },
+        "secret_scan": {
+          "additionalProperties": false,
+          "properties": {
+            "finding_count": {"const": 0, "type": "integer"},
+            "rule_set": {"const": "factoryflowbench-offline-secrets-v1", "type": "string"},
+            "status": {"const": "clean", "type": "string"}
+          },
+          "required": ["rule_set", "status", "finding_count"],
+          "type": "object"
+        }
+      },
+      "required": [
+        "logical_path",
+        "content_kind",
+        "record_id",
+        "checksum",
+        "byte_size",
+        "media_type",
+        "policy",
+        "secret_scan",
+        "redaction_attestation_id"
+      ],
+      "type": "object"
+    },
+    "redaction_attestation": {
+      "additionalProperties": false,
+      "properties": {
+        "distributed_artifact_id": {
+          "pattern": "^ffb:evidence-artifact:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "distributed_checksum": {"$ref": "observability-common.schema.json#/$defs/digest"},
+        "id": {"$ref": "observability-common.schema.json#/$defs/identity"},
+        "replacement_count": {"minimum": 1, "type": "integer"},
+        "source_artifact_id": {
+          "pattern": "^ffb:evidence-artifact:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "source_checksum": {"$ref": "observability-common.schema.json#/$defs/digest"},
+        "transform_id": {"const": "literal-byte-redaction-v1", "type": "string"}
+      },
+      "required": [
+        "id",
+        "source_artifact_id",
+        "source_checksum",
+        "distributed_artifact_id",
+        "distributed_checksum",
+        "transform_id",
+        "replacement_count"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Closed deterministic inventory of explicitly approved distributable observability bytes. The contract describes validation only and never creates or publishes an archive.",
+  "properties": {
+    "as_of": {"format": "date-time", "type": "string"},
+    "compatibility_metadata": {"$ref": "#/$defs/compatibility_versions"},
+    "drill_down": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_ids": {
+          "items": {
+            "pattern": "^ffb:evidence-artifact:sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "receipt_ids": {
+          "items": {
+            "pattern": "^ffb:metric-receipt:sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "report_ids": {
+          "items": {
+            "pattern": "^ffb:aggregate-report:sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": ["report_ids", "receipt_ids", "artifact_ids"],
+      "type": "object"
+    },
+    "id": {
+      "pattern": "^ffb:distributable-bundle:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "inventory_checksum": {"$ref": "observability-common.schema.json#/$defs/digest"},
+    "entries": {
+      "items": {"$ref": "#/$defs/inventory_entry"},
+      "minItems": 1,
+      "type": "array"
+    },
+    "profile": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {"$ref": "observability-common.schema.json#/$defs/profile_level"},
+        "version": {"const": "1.0.0", "type": "string"}
+      },
+      "required": ["level", "version"],
+      "type": "object"
+    },
+    "record_kind": {"const": "distributable-bundle", "type": "string"},
+    "redaction_attestations": {
+      "items": {"$ref": "#/$defs/redaction_attestation"},
+      "type": "array"
+    },
+    "schema_version": {"const": "1.0.0", "type": "string"},
+    "study_id": {
+      "pattern": "^ffb:study:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "id",
+    "study_id",
+    "profile",
+    "as_of",
+    "entries",
+    "inventory_checksum",
+    "redaction_attestations",
+    "compatibility_metadata",
+    "drill_down"
+  ],
+  "title": "Distributable Observability Bundle",
+  "type": "object",
+  "x-integrity": "Semantic validation recomputes the bundle identity, canonical ordered-inventory checksum, every entry checksum and size, policy decision, secret scan, redaction attestation, compatibility support, and drill-down closure."
+}

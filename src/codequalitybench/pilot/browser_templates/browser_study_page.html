@@ -1,0 +1,8 @@
+{% extends "browser_base.html" %}
+{% block content %}
+<nav aria-label="Study" class="browser-actions">
+  <a href="/studies/{{ study_number }}">Back to the study</a>
+  <a href="/studies">All studies</a>
+</nav>
+<article class="browser-prose">{{ body_html }}</article>
+{% endblock %}

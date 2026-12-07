@@ -1,0 +1,210 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/redaction-receipt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "actions": {
+      "items": {
+        "enum": [
+          "none",
+          "redact",
+          "reject",
+          "review"
+        ],
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "affected_paths": {
+      "items": {
+        "$ref": "evidence-common.schema.json#/$defs/logical_path"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "detector_id": {
+      "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+    },
+    "disposition": {
+      "$ref": "evidence-common.schema.json#/$defs/redaction_disposition"
+    },
+    "finding_categories": {
+      "items": {
+        "enum": [
+          "credential",
+          "authorization_header",
+          "private_key",
+          "remote_url",
+          "username",
+          "home_path",
+          "environment_data",
+          "host_metadata",
+          "git_metadata",
+          "false_positive"
+        ],
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "id": {
+      "pattern": "^ffb:redaction-receipt:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "output_digest": {
+      "oneOf": [
+        {
+          "$ref": "evidence-common.schema.json#/$defs/sha256_digest"
+        },
+        {
+          "$ref": "evidence-common.schema.json#/$defs/typed_not_applicable"
+        }
+      ]
+    },
+    "policy_id": {
+      "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+    },
+    "record_kind": {
+      "const": "redaction-receipt",
+      "type": "string"
+    },
+    "review_required": {
+      "type": "boolean"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "source_digest": {
+      "$ref": "evidence-common.schema.json#/$defs/sha256_digest"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "id",
+    "detector_id",
+    "policy_id",
+    "source_digest",
+    "output_digest",
+    "finding_categories",
+    "affected_paths",
+    "actions",
+    "review_required",
+    "disposition"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "rejected"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
+      },
+      "then": {
+        "properties": {
+          "actions": {
+            "contains": {
+              "const": "reject"
+            }
+          },
+          "output_digest": {
+            "properties": {
+              "kind": {
+                "const": "not_applicable"
+              },
+              "reason_code": {
+                "const": "rejected"
+              }
+            },
+            "required": [
+              "kind",
+              "reason_code"
+            ],
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "partial"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
+      },
+      "then": {
+        "properties": {
+          "review_required": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "disposition": {
+            "const": "not_required"
+          }
+        },
+        "required": [
+          "disposition"
+        ]
+      },
+      "then": {
+        "properties": {
+          "actions": {
+            "const": [
+              "none"
+            ]
+          },
+          "review_required": {
+            "const": false
+          },
+          "affected_paths": {
+            "const": []
+          },
+          "finding_categories": {
+            "const": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "not": {
+          "properties": {
+            "disposition": {
+              "const": "not_required"
+            }
+          },
+          "required": [
+            "disposition"
+          ]
+        }
+      },
+      "then": {
+        "properties": {
+          "affected_paths": {
+            "minItems": 1
+          },
+          "finding_categories": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "title": "Redaction Receipt",
+  "type": "object"
+}

@@ -1,0 +1,752 @@
+{
+  "$defs": {
+    "admission": {
+      "additionalProperties": false,
+      "properties": {
+        "bound_identities": {
+          "$ref": "#/$defs/boundIdentities"
+        },
+        "freshness": {
+          "$ref": "#/$defs/freshness"
+        },
+        "id": {
+          "pattern": "^ffb:cloud-runner-admission:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "non_authorizing_status": {
+          "const": "separate-later-user-approval-required"
+        },
+        "record_kind": {
+          "const": "cloud-runner-admission"
+        },
+        "repository_revision": {
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "signer": {
+          "$ref": "#/$defs/signer"
+        }
+      },
+      "required": [
+        "id",
+        "schema_version",
+        "record_kind",
+        "repository_revision",
+        "bound_identities",
+        "signer",
+        "freshness",
+        "non_authorizing_status"
+      ],
+      "type": "object"
+    },
+    "approval": {
+      "additionalProperties": false,
+      "properties": {
+        "admission_id": {
+          "pattern": "^ffb:cloud-runner-admission:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "approved_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "cloud_bindings": {
+          "$ref": "#/$defs/cloudBindings"
+        },
+        "expires_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "explicit_user_decision": {
+          "const": "approved-exact-bound-proposal"
+        },
+        "id": {
+          "pattern": "^ffb:cloud-runner-user-approval:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "record_kind": {
+          "const": "cloud-runner-user-approval"
+        },
+        "repository_revision": {
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        }
+      },
+      "required": [
+        "id",
+        "schema_version",
+        "record_kind",
+        "admission_id",
+        "repository_revision",
+        "cloud_bindings",
+        "approved_at",
+        "expires_at",
+        "explicit_user_decision"
+      ],
+      "type": "object"
+    },
+    "boundIdentities": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_contract_id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "credit_bindings_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "credit_ledger_identity": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "credit_ledger_state_identity": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "credit_receipt_identity": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "cell_ids": {
+          "items": {
+            "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "cloud_runner_policy_id": {
+          "pattern": "^ffb:cloud-runner-policy:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "environment_id": {
+          "pattern": "^ffb:ec2-base-environment:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "ledger_binding_id": {
+          "pattern": "^ffb:aggregate-budget-ledger-binding:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "safety_policy_identity": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "study_id": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "topology_id": {
+          "pattern": "^ffb:trusted-broker-topology:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "safety_policy_identity",
+        "cloud_runner_policy_id",
+        "topology_id",
+        "environment_id",
+        "ledger_binding_id",
+        "study_id",
+        "cell_ids",
+        "artifact_contract_id"
+      ],
+      "type": "object"
+    },
+    "cloudBindings": {
+      "additionalProperties": false,
+      "properties": {
+        "attempts_per_cell": {
+          "const": 1
+        },
+        "credit_bindings_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "credit_ledger_identity": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "credit_ledger_state_identity": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "credit_receipt_identity": {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "cell_ids": {
+          "items": {
+            "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "cloud_runner_policy_id": {
+          "pattern": "^ffb:cloud-runner-policy:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "environment_id": {
+          "pattern": "^ffb:ec2-base-environment:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "fallback_allowed": {
+          "const": false
+        },
+        "infrastructure_cost_ceiling_usd": {
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{2})$",
+          "type": "string"
+        },
+        "ledger_binding_id": {
+          "pattern": "^ffb:aggregate-budget-ledger-binding:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "lifetime_cleanup_policy_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "max_concurrency": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "network_policy_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "resource_policy_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cloud_runner_policy_id",
+        "environment_id",
+        "ledger_binding_id",
+        "max_concurrency",
+        "infrastructure_cost_ceiling_usd",
+        "network_policy_digest",
+        "resource_policy_digest",
+        "lifetime_cleanup_policy_digest",
+        "cell_ids",
+        "attempts_per_cell",
+        "fallback_allowed"
+      ],
+      "type": "object"
+    },
+    "freshness": {
+      "additionalProperties": false,
+      "properties": {
+        "expires_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "issued_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "nonce": {
+          "maxLength": 128,
+          "minLength": 16,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "type": "string"
+        },
+        "replay_prohibited": {
+          "const": true
+        },
+        "valid_from": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "issued_at",
+        "valid_from",
+        "expires_at",
+        "nonce",
+        "replay_prohibited"
+      ],
+      "type": "object"
+    },
+    "signer": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "const": "ed25519"
+        },
+        "issuer_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "public_key_fingerprint": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "revocation_checked": {
+          "const": true
+        },
+        "signature": {
+          "pattern": "^[A-Za-z0-9+/]{86}==$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "issuer_id",
+        "public_key_fingerprint",
+        "algorithm",
+        "signature",
+        "revocation_checked"
+      ],
+      "type": "object"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "v2Identity": {
+      "type": "string",
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+    },
+    "readinessBindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "proposal_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "environment_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "principal_binding_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "broker_topology_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "reaper_binding_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "credit_receipt_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "model_ceiling_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "infrastructure_ledger_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "cell_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "lifecycle_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "evidence_obligation_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "environment_id",
+        "principal_binding_id",
+        "broker_topology_id",
+        "reaper_binding_id",
+        "credit_receipt_id",
+        "model_ceiling_id",
+        "infrastructure_ledger_id",
+        "cell_id",
+        "lifecycle_id",
+        "evidence_obligation_id"
+      ]
+    },
+    "environmentBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "environment_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "environment_id"
+      ]
+    },
+    "validityRevocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "issued_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "revocation_snapshot_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "revocation_checked": {
+          "const": true
+        }
+      },
+      "required": [
+        "issued_at",
+        "valid_from",
+        "expires_at",
+        "revocation_snapshot_id",
+        "revocation_checked"
+      ]
+    },
+    "readinessSigner": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "public_key_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "algorithm": {
+          "const": "ed25519"
+        }
+      },
+      "required": [
+        "key_id",
+        "public_key_fingerprint",
+        "algorithm"
+      ]
+    },
+    "readinessEnvelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "schema_version": {
+          "const": "2.0.0"
+        },
+        "record_kind": {
+          "const": "readiness-envelope"
+        },
+        "repository_revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "proposal_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "bindings": {
+          "$ref": "#/$defs/readinessBindings"
+        },
+        "environment": {
+          "$ref": "#/$defs/environmentBinding"
+        },
+        "signer": {
+          "$ref": "#/$defs/readinessSigner"
+        },
+        "validity": {
+          "$ref": "#/$defs/validityRevocation"
+        },
+        "non_authorizing": {
+          "const": true
+        }
+      },
+      "required": [
+        "id",
+        "schema_version",
+        "record_kind",
+        "repository_revision",
+        "proposal_digest",
+        "bindings",
+        "environment",
+        "signer",
+        "validity",
+        "non_authorizing"
+      ]
+    },
+    "admissionReplayRevocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "freshness": {
+          "$ref": "#/$defs/freshness"
+        },
+        "replay_prohibited": {
+          "const": true
+        },
+        "revocation_snapshot_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "revocation_checked": {
+          "const": true
+        },
+        "single_use": {
+          "const": true
+        }
+      },
+      "required": [
+        "freshness",
+        "replay_prohibited",
+        "revocation_snapshot_id",
+        "revocation_checked",
+        "single_use"
+      ]
+    },
+    "smokeSignedAdmission": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "schema_version": {
+          "const": "2.0.0"
+        },
+        "record_kind": {
+          "const": "smoke-signed-admission"
+        },
+        "repository_revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "readiness_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "signer": {
+          "$ref": "#/$defs/signer"
+        },
+        "replay_revocation": {
+          "$ref": "#/$defs/admissionReplayRevocation"
+        },
+        "non_authorizing_status": {
+          "const": "separate-later-user-approval-required"
+        }
+      },
+      "required": [
+        "id",
+        "schema_version",
+        "record_kind",
+        "repository_revision",
+        "readiness_digest",
+        "signer",
+        "replay_revocation",
+        "non_authorizing_status"
+      ]
+    },
+    "criticalSmokeCell": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "proposal_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "cell_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "aws_account_or_tenancy_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aws_region": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aws_availability_zone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aws_vpc_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aws_subnet_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "harbor_version": {
+          "const": "0.22.0"
+        },
+        "compute_instance_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "storage_root_volume_gib": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "network_policy_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "lease_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "model_ceiling_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "infrastructure_cost_ceiling_usd": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]{2})$"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "attempt_number": {
+          "const": 1
+        },
+        "max_concurrency": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fallback_allowed": {
+          "const": false
+        }
+      },
+      "required": [
+        "proposal_digest",
+        "cell_id",
+        "aws_account_or_tenancy_id",
+        "aws_region",
+        "aws_availability_zone",
+        "aws_vpc_id",
+        "aws_subnet_id",
+        "harbor_version",
+        "compute_instance_type",
+        "storage_root_volume_gib",
+        "network_policy_digest",
+        "lease_seconds",
+        "model_ceiling_id",
+        "infrastructure_cost_ceiling_usd",
+        "revision",
+        "attempt_number",
+        "max_concurrency",
+        "fallback_allowed"
+      ]
+    },
+    "laterSmokeUserApproval": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "schema_version": {
+          "const": "2.0.0"
+        },
+        "record_kind": {
+          "const": "later-smoke-user-approval"
+        },
+        "admission_id": {
+          "type": "string",
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+        },
+        "readiness_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "repository_revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "critical_cell": {
+          "$ref": "#/$defs/criticalSmokeCell"
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "explicit_user_decision": {
+          "const": "approved-exact-bound-proposal"
+        },
+        "distinct_from_admission": {
+          "const": true
+        },
+        "single_use": {
+          "const": true
+        },
+        "non_substitutable": {
+          "const": true
+        }
+      },
+      "required": [
+        "id",
+        "schema_version",
+        "record_kind",
+        "admission_id",
+        "readiness_digest",
+        "repository_revision",
+        "critical_cell",
+        "approved_at",
+        "expires_at",
+        "explicit_user_decision",
+        "distinct_from_admission",
+        "single_use",
+        "non_substitutable"
+      ]
+    }
+  },
+  "$id": "https://factoryflowbench.local/schemas/cloud-runner-admission.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Separate closed non-authorizing signed admission and exact later user approval records.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/admission"
+    },
+    {
+      "$ref": "#/$defs/approval"
+    },
+    {
+      "$ref": "#/$defs/readinessEnvelope"
+    },
+    {
+      "$ref": "#/$defs/smokeSignedAdmission"
+    },
+    {
+      "$ref": "#/$defs/laterSmokeUserApproval"
+    }
+  ],
+  "title": "Cloud Runner Admission and Later Approval Contracts",
+  "x-local-references-only": true,
+  "x-contract-version": "2.0.0"
+}

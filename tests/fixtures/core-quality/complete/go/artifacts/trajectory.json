@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "events": [
+    {
+      "id": "event-0001",
+      "kind": "edit",
+      "sequence": 0
+    }
+  ],
+  "outcome_id": "ffb:treatment-outcome:sha256:4444444444444444444444444444444444444444444444444444444444444444"
+}

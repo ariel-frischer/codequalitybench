@@ -1,0 +1,9 @@
+<div class="close" id="task-navigation">
+  <div class="container">
+    <nav id="task-navigation-links" class="panels close-links" aria-label="{{ navigation_label|default('Task and benchmark report links') }}">
+      <a href="/tasks">Browse task library</a>
+      {% if navigation_reports|default(true) %}<a href="/benchmarks">Browse benchmark reports</a>{% endif %}
+      <a href="/docs">Read the docs</a>
+    </nav>
+  </div>
+</div>

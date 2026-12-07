@@ -1,0 +1,13 @@
+layered-config-preview/
+├── README.md.txt
+├── pyproject.toml.txt
+├── src/
+│   └── layered_config/
+│       ├── __init__.py.txt
+│       └── resolver.py.txt
+└── tests/
+    └── test_resolver.py.txt
+
+Every file is inert text in FactoryFlowBench. A future authorized authoring
+phase could materialize an independently reviewed repository snapshot from this
+shape, assign it a content digest, and package its verifier separately.

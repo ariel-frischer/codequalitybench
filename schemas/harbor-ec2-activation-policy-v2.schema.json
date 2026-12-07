@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://factoryflowbench.local/schemas/harbor-ec2-activation-policy-v2.schema.json",
+  "title": "Inactive practical OAuth EC2 successor policy contract",
+  "description": "Adapter-only policy meaning. No executable cell, capability assertion, active authorization or subscription quota claim. Legacy schema 1.0.0 is unchanged.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_kind",
+    "schema_version",
+    "policy_id",
+    "authorization_version",
+    "lifecycle_state",
+    "executable_cells",
+    "selection",
+    "eligibility",
+    "attempt_policy",
+    "subscription",
+    "limits",
+    "dispatch",
+    "infrastructure",
+    "approval",
+    "binding_order",
+    "compatibility",
+    "id"
+  ],
+  "properties": {
+    "record_kind": {
+      "const": "harbor-ec2-activation-policy"
+    },
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "policy_id": {
+      "const": "private-pilot-v1"
+    },
+    "authorization_version": {
+      "const": "singular-oauth-ec2-0001"
+    },
+    "lifecycle_state": {
+      "const": "inactive_proposal"
+    },
+    "executable_cells": {
+      "const": []
+    },
+    "selection": {
+      "const": {
+        "task": null,
+        "model": "gpt-5.6-luna",
+        "reasoning_effort": null,
+        "auth_mode": "chatgpt-oauth",
+        "runner": null,
+        "account": null,
+        "region": null
+      }
+    },
+    "eligibility": {
+      "const": {
+        "permitted_task_candidates": [
+          "simple-001-diagnostic-bag",
+          "simple-002-canonical-header-map"
+        ],
+        "accepted_fixture_required": true,
+        "independent_revision_bound_evidence_required": true,
+        "candidate_selection_is_acceptance": false,
+        "repository_runtime_authority": false
+      }
+    },
+    "attempt_policy": {
+      "const": {
+        "primary_attempts": 1,
+        "maximum_concurrency": 1,
+        "retry": false,
+        "replacement": false,
+        "substitution": false,
+        "refund_reentry": false,
+        "fallback": false,
+        "tasks": 1,
+        "instances": 1,
+        "batches": false
+      }
+    },
+    "subscription": {
+      "const": {
+        "oauth_allocation_status": "unavailable",
+        "remaining_allocation": null,
+        "quota_fraction_cap": null,
+        "consumption": "unknown",
+        "subscription_exhaustion_risk": true,
+        "shared_account_availability_risk": true,
+        "api_equivalent_is_subscription_debit": false
+      }
+    },
+    "limits": {
+      "const": {
+        "provider_requests": 10,
+        "total_provider_accounted_tokens": 100000,
+        "output_plus_reasoning_tokens": 20000,
+        "api_equivalent_usd": "5.00",
+        "local_workload_seconds": 900,
+        "deadline_action": "stop_dispatch_and_initiate_owned_cleanup",
+        "immediate_remote_cancellation_guaranteed": false
+      }
+    },
+    "dispatch": {
+      "const": {
+        "boundary": "sole_credential_owning_broker",
+        "count_provider_preflight": true,
+        "hidden_requests_or_reconnect_bypass": false,
+        "request_counter": "crash_safe_irreversible_consume_once_before_dispatch",
+        "reservation": "atomic_durable_conservative_maximum_before_every_dispatch",
+        "required_maxima": [
+          "input",
+          "output",
+          "reasoning",
+          "context_tool_overhead"
+        ],
+        "exact_route_model_units_and_prices_required": true,
+        "unsupported_maximum_or_price": "deny_dispatch",
+        "usage_reconciliation": "after_dispatch_not_overshoot_prevention",
+        "missing_invalid_or_excess_usage": "retain_unknowns_and_full_reservation_stop_attempt",
+        "reservation_refund": false,
+        "accounting_failure_may_block_cleanup": false
+      }
+    },
+    "infrastructure": {
+      "const": {
+        "estimated_guardrail_usd": "1.00",
+        "hard_charge_cap": false,
+        "required_estimate_bindings": [
+          "region",
+          "instance_type",
+          "storage",
+          "network",
+          "price_timestamp",
+          "billing_rounding",
+          "cleanup_headroom"
+        ],
+        "cleanup_overrun_risk": true,
+        "threshold_action": "stop_workload_continue_owned_cleanup",
+        "abandon_resources_at_threshold": false
+      }
+    },
+    "approval": {
+      "const": {
+        "human_approvals": 1,
+        "scope": [
+          "launch",
+          "run",
+          "terminate",
+          "verify_absence"
+        ],
+        "exact_post_binding_approval_required": true,
+        "accept_unknown_subscription_consumption": true,
+        "accept_infrastructure_overrun_risk": true,
+        "unchanged_owned_cleanup_requires_reapproval": false,
+        "drift_action": "deny_new_workload_preserve_owned_cleanup_authority",
+        "independent_trust_signatures_remain_required": true,
+        "discovery_requires_separate_exact_authority": true
+      }
+    },
+    "binding_order": {
+      "const": {
+        "readiness": [
+          "reviewed_policy",
+          "unsigned_request",
+          "fixture_acceptance",
+          "capability_evidence",
+          "environment_evidence",
+          "trust_evidence"
+        ],
+        "approval": [
+          "readiness"
+        ],
+        "admission": [
+          "readiness",
+          "approval"
+        ],
+        "effect_checks": [
+          "admission"
+        ]
+      }
+    },
+    "compatibility": {
+      "const": {
+        "legacy_signed_credit_semantics": "unchanged",
+        "legacy_identities_and_debits": "retain_without_refund_or_reinterpretation",
+        "new_attempt_and_request_identities_required": true,
+        "cross_version_reuse_or_downgrade": false,
+        "retained_stricter_limits": [
+          "profile",
+          "study",
+          "agent_steps",
+          "per_request_output",
+          "network",
+          "storage",
+          "resource_lifetime",
+          "isolation",
+          "artifacts",
+          "cleanup"
+        ],
+        "replaced_successor_dimensions": [
+          "signed_subscription_allocation_and_debit",
+          "request_token_api_equivalent_bounds",
+          "local_workload_deadline",
+          "infrastructure_estimate",
+          "human_approval_order"
+        ],
+        "automatic_supersession_or_activation": false
+      }
+    },
+    "id": {
+      "const": "ffb:harbor-ec2-activation-policy:sha256:ccfd00109e519e925a0d61d360811154894695cff12a69e88c58b47db20b2429"
+    }
+  }
+}

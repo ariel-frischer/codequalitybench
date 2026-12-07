@@ -1,0 +1,29 @@
+{% extends "browser_base.html" %}
+{% set title = "Retained benchmark browser" %}
+{% set lede = "Browse explicitly registered benchmark reports and their supplied task explainers. No benchmark execution or ranking is performed here." %}
+{% block content %}
+<section class="report-section" aria-labelledby="browser-heading">
+  <p class="section-index">Read-only library</p>
+  <h2 id="browser-heading">Retained records</h2>
+  <p class="section-intro">The registry is the only source of browser entries. Missing, changed, or unregistered files stay unavailable.</p>
+  <div class="browser-actions">
+    <a href="/benchmarks">Browse benchmarks</a>
+    <a href="/tasks">Browse tasks</a>
+  </div>
+</section>
+<section class="report-section" aria-labelledby="counts-heading">
+  <p class="section-index">Registry status</p>
+  <h2 id="counts-heading">{{ reports|length }} reports · {{ tasks|length }} tasks</h2>
+  {% if reports %}
+  <div class="browser-grid">
+    {% for report in reports %}
+    <article class="browser-card">
+      <p class="card-kicker">Benchmark record</p>
+      <h3><a href="{{ report.report_href }}">{{ report.title }}</a></h3>
+      <p>{{ report.task_title }} · {{ report.model }} / {{ report.effort }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}<p class="browser-empty">No benchmark reports have been registered.</p>{% endif %}
+</section>
+{% endblock %}

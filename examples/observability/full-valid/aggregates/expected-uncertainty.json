@@ -1,0 +1,38 @@
+{
+  "method": "paired_mean_difference_normal_95",
+  "pairing": "matched_replicate_id",
+  "treatment_a_id": "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "treatment_b_id": "ffb:treatment:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "units": "seconds",
+  "expected_pairs": 3,
+  "effective_sample_size": 2,
+  "estimate": "-5",
+  "interval": [
+    "-5",
+    "-5"
+  ],
+  "assumptions": [
+    "predeclared matched pairs",
+    "complete-pair analysis with partial pairs retained diagnostically",
+    "fixed two-sided normal critical value 1.96"
+  ],
+  "partial_pairs": [
+    {
+      "matched_replicate_id": "replicate-0003",
+      "missing_treatment_ids": [
+        "ffb:treatment:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "missingness_states": [
+        "structurally_missing"
+      ]
+    }
+  ],
+  "receipt_ids": [
+    "ffb:metric-receipt:sha256:8888888888888888888888888888888888888888888888888888888888888888",
+    "ffb:metric-receipt:sha256:9999999999999999999999999999999999999999999999999999999999999999",
+    "ffb:metric-receipt:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "ffb:metric-receipt:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "ffb:metric-receipt:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "ffb:metric-receipt:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  ]
+}

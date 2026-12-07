@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "created_before_outcomes": true,
+  "selection_locked": true,
+  "study_kind": "model_comparison",
+  "task_lifecycle_ids": [
+    "ffb:task-lifecycle:sha256:b8eff044a49b535a7c5c2817314c99ad85ba4408c54b5655227432dfa681c492",
+    "ffb:task-lifecycle:sha256:a4acbdfde2214a95f79d7694922d56903a8641828736107bd0f8a3fc2b3b65fb"
+  ],
+  "replicate_ids": [
+    "replicate-0001"
+  ],
+  "required_lifecycle_stage_ids": [
+    "ffb:lifecycle-stage:sha256:a69c5483ef90a7355d4218d7a945b78b6786de192209068bb708fa6e4e892f84",
+    "ffb:lifecycle-stage:sha256:32b7ac46bd8e9b809d51563aa860c8f40d4ab784c53e3c1c4bb668ab6166a5e4"
+  ],
+  "metric_ids": [
+    "ffb:metric:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "ffb:metric:sha256:2222222222222222222222222222222222222222222222222222222222222222"
+  ],
+  "rubric_ids": [
+    "ffb:rubric:sha256:1111111111111111111111111111111111111111111111111111111111111111"
+  ],
+  "review_protocol_id": "ffb:review-protocol:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "exclusion_rules": [
+    {
+      "rule_id": "ffb:exclusion-rule:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "condition": "never silently exclude a predeclared outcome",
+      "disposition": "retain_as_missing"
+    }
+  ],
+  "missingness_policy": "retain_all_predeclared_arms_with_explicit_disposition",
+  "treatments": [
+    {
+      "treatment_kind": "model",
+      "treatment_id": "ffb:treatment-profile:sha256:1d0bfc5d3d923af8458e83d18232d6a3ec841bf8ceeac2acbe1675b716403a64"
+    },
+    {
+      "treatment_kind": "model",
+      "treatment_id": "ffb:treatment-profile:sha256:b478174312a3fa3bb8b533b69b692699797ca0143ed1265bf74e477d3ffab958"
+    }
+  ],
+  "non_executable": true,
+  "id": "ffb:analysis-plan:sha256:56ef153352f812cd88f2af9367da3a78307a58ce6783a2dc335c0700b0f94a2d"
+}

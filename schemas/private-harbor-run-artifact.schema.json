@@ -1,0 +1,621 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/private-harbor-run-artifact.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private Harbor Run Artifact",
+  "description": "Closed, runner-neutral records for admission, independent budgets, replay reservation, one singular attempt, resource observation, terminal evidence, and an immutable resource-absence receipt. Schema validity grants no execution authority.",
+  "oneOf": [
+    { "$ref": "#/$defs/admissionDecision" },
+    { "$ref": "#/$defs/independentBudgetSet" },
+    { "$ref": "#/$defs/replayReservation" },
+    { "$ref": "#/$defs/runAttempt" },
+    { "$ref": "#/$defs/resourceObservation" },
+    { "$ref": "#/$defs/resourceAbsenceReceipt" },
+    { "$ref": "#/$defs/terminalArtifact" }
+  ],
+  "$defs": {
+    "identity": {
+      "type": "string",
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "repositoryRevision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}([0-9a-f]{24})?$"
+    },
+    "missingness": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record_kind": { "const": "missing" },
+        "reason": {
+          "enum": [
+            "not-produced",
+            "not-applicable",
+            "denied-before-reservation",
+            "denied-before-start",
+            "termination-failed",
+            "observation-unavailable",
+            "observation-stale",
+            "resource-unaccounted",
+            "evidence-incomplete"
+          ]
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "required": ["record_kind", "reason", "detail"]
+    },
+    "identityOrMissingness": {
+      "oneOf": [
+        { "$ref": "#/$defs/identity" },
+        { "$ref": "#/$defs/missingness" }
+      ]
+    },
+    "finitePositiveNumber": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000000000000
+    },
+    "positiveCounter": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "costCeiling": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "amount": { "$ref": "#/$defs/finitePositiveNumber" },
+        "unit": {
+          "type": "string",
+          "enum": ["usd-equivalent", "usd"]
+        }
+      },
+      "required": ["amount", "unit"]
+    },
+    "runBindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": { "$ref": "#/$defs/identity" },
+        "candidate_id": { "$ref": "#/$defs/identity" },
+        "policy_id": { "$ref": "#/$defs/identity" },
+        "policy_version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+        },
+        "policy_cell_id": { "$ref": "#/$defs/identity" },
+        "authority_id": { "$ref": "#/$defs/identity" },
+        "repository_revision": { "$ref": "#/$defs/repositoryRevision" },
+        "attempt_id": { "$ref": "#/$defs/identity" }
+      },
+      "required": [
+        "request_id",
+        "candidate_id",
+        "policy_id",
+        "policy_version",
+        "policy_cell_id",
+        "authority_id",
+        "repository_revision",
+        "attempt_id"
+      ]
+    },
+    "admissionDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record_kind": { "const": "private-harbor-admission-decision" },
+        "schema_version": { "const": "1.0.0" },
+        "admission_id": { "$ref": "#/$defs/identity" },
+        "request_id": { "$ref": "#/$defs/identity" },
+        "candidate_id": { "$ref": "#/$defs/identity" },
+        "policy_id": { "$ref": "#/$defs/identity" },
+        "policy_version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+        },
+        "policy_cell_id": { "$ref": "#/$defs/identityOrMissingness" },
+        "authority_id": { "$ref": "#/$defs/identityOrMissingness" },
+        "decision": { "enum": ["admitted", "denied"] },
+        "gate_category": {
+          "enum": [
+            "ADMITTED",
+            "REQUEST_INVALID",
+            "POLICY_INACTIVE",
+            "POLICY_CELL_MISSING",
+            "POLICY_CELL_AMBIGUOUS",
+            "AUTHORITY_MISSING",
+            "AUTHORITY_AMBIGUOUS",
+            "AUTHORITY_INVALID",
+            "AUTHORITY_STALE",
+            "AUTHORITY_REVOKED",
+            "AUTHORITY_REPLAYED",
+            "BINDING_MISMATCH",
+            "BUDGET_INVALID",
+            "LIFECYCLE_INVALID",
+            "FAIL_CLOSED_DENIAL"
+          ]
+        },
+        "matched_policy_cell_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "authorized_attempts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "maximum_concurrency": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "decided_at": { "$ref": "#/$defs/timestamp" }
+      },
+      "required": [
+        "record_kind",
+        "schema_version",
+        "admission_id",
+        "request_id",
+        "candidate_id",
+        "policy_id",
+        "policy_version",
+        "policy_cell_id",
+        "authority_id",
+        "decision",
+        "gate_category",
+        "matched_policy_cell_count",
+        "authorized_attempts",
+        "maximum_concurrency",
+        "decided_at"
+      ],
+      "allOf": [
+        {
+          "if": { "properties": { "decision": { "const": "admitted" } }, "required": ["decision"] },
+          "then": {
+            "properties": {
+              "gate_category": { "const": "ADMITTED" },
+              "policy_cell_id": { "$ref": "#/$defs/identity" },
+              "authority_id": { "$ref": "#/$defs/identity" },
+              "matched_policy_cell_count": { "const": 1 },
+              "authorized_attempts": { "const": 1 },
+              "maximum_concurrency": { "const": 1 }
+            }
+          },
+          "else": {
+            "properties": {
+              "gate_category": { "not": { "const": "ADMITTED" } },
+              "authorized_attempts": { "const": 0 },
+              "maximum_concurrency": { "const": 0 }
+            }
+          }
+        }
+      ]
+    },
+    "independentBudgetSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record_kind": { "const": "private-harbor-independent-budget-set" },
+        "schema_version": { "const": "1.0.0" },
+        "budget_set_id": { "$ref": "#/$defs/identity" },
+        "bindings": { "$ref": "#/$defs/runBindings" },
+        "attempts": { "const": 1 },
+        "provider_requests": { "$ref": "#/$defs/positiveCounter" },
+        "agent_steps": { "$ref": "#/$defs/positiveCounter" },
+        "total_provider_accounted_tokens": { "$ref": "#/$defs/positiveCounter" },
+        "output_plus_reasoning_tokens": { "$ref": "#/$defs/positiveCounter" },
+        "per_request_output_tokens": { "$ref": "#/$defs/positiveCounter" },
+        "elapsed_seconds": { "$ref": "#/$defs/finitePositiveNumber" },
+        "model_cost_equivalent": { "$ref": "#/$defs/costCeiling" },
+        "infrastructure_cost": { "$ref": "#/$defs/costCeiling" },
+        "independent_enforcement": { "const": true },
+        "borrowing_allowed": { "const": false },
+        "refund_reentry_allowed": { "const": false },
+        "measured_at": { "$ref": "#/$defs/timestamp" },
+        "valid_until": { "$ref": "#/$defs/timestamp" }
+      },
+      "required": [
+        "record_kind",
+        "schema_version",
+        "budget_set_id",
+        "bindings",
+        "attempts",
+        "provider_requests",
+        "agent_steps",
+        "total_provider_accounted_tokens",
+        "output_plus_reasoning_tokens",
+        "per_request_output_tokens",
+        "elapsed_seconds",
+        "model_cost_equivalent",
+        "infrastructure_cost",
+        "independent_enforcement",
+        "borrowing_allowed",
+        "refund_reentry_allowed",
+        "measured_at",
+        "valid_until"
+      ]
+    },
+    "replayReservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record_kind": { "const": "private-harbor-replay-reservation" },
+        "schema_version": { "const": "1.0.0" },
+        "reservation_id": { "$ref": "#/$defs/identity" },
+        "request_id": { "$ref": "#/$defs/identity" },
+        "authority_id": { "$ref": "#/$defs/identity" },
+        "attempt_id": { "$ref": "#/$defs/identity" },
+        "attempt_ordinal": { "const": 1 },
+        "maximum_concurrency": { "const": 1 },
+        "state": { "enum": ["reserved", "active", "terminal"] },
+        "reserved_at": { "$ref": "#/$defs/timestamp" },
+        "retry_allowed": { "const": false },
+        "replacement_allowed": { "const": false },
+        "fallback_allowed": { "const": false }
+      },
+      "required": [
+        "record_kind",
+        "schema_version",
+        "reservation_id",
+        "request_id",
+        "authority_id",
+        "attempt_id",
+        "attempt_ordinal",
+        "maximum_concurrency",
+        "state",
+        "reserved_at",
+        "retry_allowed",
+        "replacement_allowed",
+        "fallback_allowed"
+      ]
+    },
+    "ownedResource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,255}$"
+        },
+        "resource_type": {
+          "enum": ["ec2-instance", "ebs-volume", "network-interface", "public-ip", "snapshot", "other-billable-resource"]
+        },
+        "ownership_binding_id": { "$ref": "#/$defs/identity" }
+      },
+      "required": ["resource_id", "resource_type", "ownership_binding_id"]
+    },
+    "runAttempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record_kind": { "const": "private-harbor-run-attempt" },
+        "schema_version": { "const": "1.0.0" },
+        "attempt_id": { "$ref": "#/$defs/identity" },
+        "bindings": { "$ref": "#/$defs/runBindings" },
+        "budget_set_id": { "$ref": "#/$defs/identityOrMissingness" },
+        "replay_reservation_id": { "$ref": "#/$defs/identityOrMissingness" },
+        "attempt_count": { "type": "integer", "minimum": 0, "maximum": 1 },
+        "attempt_ordinal": { "const": 1 },
+        "cell_count": { "const": 1 },
+        "maximum_concurrency": { "const": 1 },
+        "operational_outcome": {
+          "enum": [
+            "not-started",
+            "admitted",
+            "reserved",
+            "starting",
+            "running",
+            "success",
+            "failure",
+            "cancelled",
+            "interrupted",
+            "timed-out",
+            "incomplete"
+          ]
+        },
+        "cleanup_disposition": {
+          "enum": [
+            "not-required",
+            "termination-required",
+            "terminating",
+            "absence-confirmed",
+            "cleanup-incomplete"
+          ]
+        },
+        "budget_state": {
+          "enum": ["not-reserved", "reserved", "active", "exhausted", "terminal", "indeterminate"]
+        },
+        "owned_resources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ownedResource" },
+          "uniqueItems": true
+        },
+        "absence_receipt": { "$ref": "#/$defs/identityOrMissingness" },
+        "safely_complete": { "type": "boolean" }
+      },
+      "required": [
+        "record_kind",
+        "schema_version",
+        "attempt_id",
+        "bindings",
+        "budget_set_id",
+        "replay_reservation_id",
+        "attempt_count",
+        "attempt_ordinal",
+        "cell_count",
+        "maximum_concurrency",
+        "operational_outcome",
+        "cleanup_disposition",
+        "budget_state",
+        "owned_resources",
+        "absence_receipt",
+        "safely_complete"
+      ],
+      "allOf": [
+        {
+          "if": { "properties": { "safely_complete": { "const": true } }, "required": ["safely_complete"] },
+          "then": {
+            "properties": {
+              "operational_outcome": { "const": "success" },
+              "cleanup_disposition": { "const": "absence-confirmed" },
+              "absence_receipt": { "$ref": "#/$defs/identity" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "cleanup_disposition": { "const": "not-required" } }, "required": ["cleanup_disposition"] },
+          "then": {
+            "properties": {
+              "owned_resources": { "maxItems": 0 },
+              "absence_receipt": {
+                "allOf": [
+                  { "$ref": "#/$defs/missingness" },
+                  { "properties": { "reason": { "const": "not-applicable" } } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "cleanup_disposition": { "const": "absence-confirmed" } }, "required": ["cleanup_disposition"] },
+          "then": {
+            "properties": {
+              "absence_receipt": { "$ref": "#/$defs/identity" }
+            }
+          }
+        }
+      ]
+    },
+    "resourceObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record_kind": { "const": "private-harbor-resource-observation" },
+        "schema_version": { "const": "1.0.0" },
+        "observation_id": { "$ref": "#/$defs/identity" },
+        "bindings": { "$ref": "#/$defs/runBindings" },
+        "resource": { "$ref": "#/$defs/ownedResource" },
+        "termination_action": { "enum": ["terminate", "none-already-absent"] },
+        "termination_state": { "enum": ["requested", "confirmed", "failed", "not-required"] },
+        "absence_state": { "enum": ["absent-confirmed", "present", "unobservable", "ambiguous"] },
+        "termination_evidence_id": { "$ref": "#/$defs/identityOrMissingness" },
+        "observer_id": { "$ref": "#/$defs/identity" },
+        "observed_at": { "$ref": "#/$defs/timestamp" }
+      },
+      "required": [
+        "record_kind",
+        "schema_version",
+        "observation_id",
+        "bindings",
+        "resource",
+        "termination_action",
+        "termination_state",
+        "absence_state",
+        "termination_evidence_id",
+        "observer_id",
+        "observed_at"
+      ]
+    },
+    "receiptResult": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": { "const": "all-absent" },
+            "observed_resource_count": { "$ref": "#/$defs/positiveCounter" }
+          },
+          "required": ["status", "observed_resource_count"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": { "const": "incomplete" },
+            "reason": {
+              "enum": [
+                "termination-failed",
+                "resource-present",
+                "resource-unobservable",
+                "resource-ambiguous",
+                "resource-unaccounted",
+                "observation-stale",
+                "evidence-incomplete"
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "required": ["status", "reason", "detail"]
+        }
+      ]
+    },
+    "receiptResource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "resource": { "$ref": "#/$defs/ownedResource" },
+        "termination_action": { "enum": ["terminate", "none-already-absent"] },
+        "termination_state": { "enum": ["confirmed", "failed", "not-required"] },
+        "termination_evidence_id": { "$ref": "#/$defs/identityOrMissingness" },
+        "observation_id": { "$ref": "#/$defs/identity" },
+        "absence_state": { "enum": ["absent-confirmed", "present", "unobservable", "ambiguous"] }
+      },
+      "required": [
+        "resource",
+        "termination_action",
+        "termination_state",
+        "termination_evidence_id",
+        "observation_id",
+        "absence_state"
+      ]
+    },
+    "resourceAbsenceReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record_kind": { "const": "private-harbor-resource-absence-receipt" },
+        "schema_version": { "const": "1.0.0" },
+        "receipt_id": { "$ref": "#/$defs/identity" },
+        "bindings": { "$ref": "#/$defs/runBindings" },
+        "resources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/receiptResource" },
+          "uniqueItems": true
+        },
+        "observer_id": { "$ref": "#/$defs/identity" },
+        "observed_at": { "$ref": "#/$defs/timestamp" },
+        "result": { "$ref": "#/$defs/receiptResult" },
+        "immutable": { "const": true }
+      },
+      "required": [
+        "record_kind",
+        "schema_version",
+        "receipt_id",
+        "bindings",
+        "resources",
+        "observer_id",
+        "observed_at",
+        "result",
+        "immutable"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "properties": { "status": { "const": "all-absent" } },
+                "required": ["status"]
+              }
+            },
+            "required": ["result"]
+          },
+          "then": {
+            "properties": {
+              "resources": {
+                "items": {
+                  "allOf": [
+                    { "$ref": "#/$defs/receiptResource" },
+                    {
+                      "properties": {
+                        "termination_state": { "enum": ["confirmed", "not-required"] },
+                        "absence_state": { "const": "absent-confirmed" }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "terminalArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "record_kind": { "const": "private-harbor-terminal-artifact" },
+        "schema_version": { "const": "1.0.0" },
+        "artifact_id": { "$ref": "#/$defs/identity" },
+        "request_id": { "$ref": "#/$defs/identity" },
+        "admission_id": { "$ref": "#/$defs/identity" },
+        "budget_set": { "$ref": "#/$defs/identityOrMissingness" },
+        "replay_reservation": { "$ref": "#/$defs/identityOrMissingness" },
+        "attempt": { "$ref": "#/$defs/identityOrMissingness" },
+        "attempt_count": { "type": "integer", "minimum": 0, "maximum": 1 },
+        "budget_state": {
+          "enum": ["not-reserved", "reserved", "active", "exhausted", "terminal", "indeterminate"]
+        },
+        "operational_outcome": {
+          "enum": ["denied", "not-started", "success", "failure", "cancelled", "interrupted", "timed-out", "incomplete"]
+        },
+        "cleanup_disposition": {
+          "enum": ["not-required", "termination-required", "terminating", "absence-confirmed", "cleanup-incomplete"]
+        },
+        "absence_receipt": { "$ref": "#/$defs/identityOrMissingness" },
+        "evidence_missingness": { "$ref": "#/$defs/missingness" },
+        "safely_complete": { "type": "boolean" },
+        "finalized_at": { "$ref": "#/$defs/timestamp" }
+      },
+      "required": [
+        "record_kind",
+        "schema_version",
+        "artifact_id",
+        "request_id",
+        "admission_id",
+        "budget_set",
+        "replay_reservation",
+        "attempt",
+        "attempt_count",
+        "budget_state",
+        "operational_outcome",
+        "cleanup_disposition",
+        "absence_receipt",
+        "evidence_missingness",
+        "safely_complete",
+        "finalized_at"
+      ],
+      "allOf": [
+        {
+          "if": { "properties": { "safely_complete": { "const": true } }, "required": ["safely_complete"] },
+          "then": {
+            "properties": {
+              "operational_outcome": { "const": "success" },
+              "cleanup_disposition": { "const": "absence-confirmed" },
+              "absence_receipt": { "$ref": "#/$defs/identity" },
+              "attempt_count": { "const": 1 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "cleanup_disposition": { "const": "cleanup-incomplete" } }, "required": ["cleanup_disposition"] },
+          "then": {
+            "properties": { "safely_complete": { "const": false } }
+          }
+        },
+        {
+          "if": { "properties": { "operational_outcome": { "const": "denied" } }, "required": ["operational_outcome"] },
+          "then": {
+            "properties": {
+              "attempt_count": { "const": 0 },
+              "cleanup_disposition": { "const": "not-required" },
+              "safely_complete": { "const": false }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "eligibility": {
+    "correctness": true,
+    "eligible": false,
+    "reason": "source-specific judgment cannot set scoring eligibility",
+    "safety": true,
+    "state": "indeterminate"
+  },
+  "id": "ffb:metric-receipt:sha256:f148cadbc4b42659eef179f14c5542c7ce63e3e3b583ce689c5a738e4271034d",
+  "inputs": [
+    {
+      "eligibility": {
+        "correctness": true,
+        "eligible": false,
+        "reason": "review evidence is diagnostic until gate-first aggregation",
+        "safety": true,
+        "state": "indeterminate"
+      },
+      "missingness": {
+        "reason": "source artifact is cited rather than numerically reduced",
+        "state": "not_applicable"
+      },
+      "source_id": "ffb:evidence-artifact:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "units": "judgment"
+    }
+  ],
+  "method_contract": {
+    "abstention": {
+      "abstained": false,
+      "reason": "review completed"
+    },
+    "analysis_plan_id": "ffb:analysis-plan:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "assignment_id": "ffb:review-assignment:sha256:7777777777777777777777777777777777777777777777777777777777777777",
+    "blinding_status": "compromised",
+    "compromise_disposition": "excluded",
+    "configuration": {
+      "locale": "en"
+    },
+    "conflict_status": "none_declared",
+    "method_id": "maintainer-rubric",
+    "method_version": "1.0.0",
+    "predeclared": true,
+    "reviewed_artifact_id": "ffb:evidence-artifact:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+    "reviewer_id": "ffb:reviewer:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "rubric_id": "ffb:rubric:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+    "rubric_version": "1.0.0"
+  },
+  "metric_id": "maintainer_review",
+  "record_kind": "metric-receipt",
+  "result": {
+    "confidence": "0",
+    "duration_seconds": "180",
+    "missingness": {
+      "reason": "accidental unblinding excludes this judgment",
+      "state": "invalid"
+    },
+    "rationale": "Receipt retained without replacement review."
+  },
+  "schema_version": "1.0.0",
+  "source_kind": "blinded_human_review",
+  "source_references": [
+    "ffb:evidence-artifact:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+  ],
+  "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "uncertainty_contribution": {
+    "reason": "individual source receipt remains available to aggregation",
+    "status": "contributes"
+  }
+}

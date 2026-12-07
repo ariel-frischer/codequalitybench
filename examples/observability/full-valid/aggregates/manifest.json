@@ -1,0 +1,29 @@
+{
+  "fixture_id": "full-multidimensional-aggregation-v1",
+  "schema_version": "1.0.0",
+  "profile": "full",
+  "fixture_version": "1.0.0",
+  "description": "Invented inert Full observability aggregation fixture with exact deterministic summaries and no universal ranking.",
+  "universal_score_present": false,
+  "inputs_path": "inputs.json",
+  "expected_path": "expected.json",
+  "expected_distribution_path": "expected-distribution.json",
+  "expected_uncertainty_path": "expected-uncertainty.json",
+  "expected_pareto_path": "expected-pareto.json",
+  "covered_cases": [
+    "censored",
+    "conflicting_tradeoffs",
+    "disagreement",
+    "incomparable_missing_axis",
+    "matched_uncertainty",
+    "missing_axis",
+    "partial_pair",
+    "reviewer_abstention",
+    "reviewer_conflict",
+    "sparse_stage",
+    "structural_missingness",
+    "tie",
+    "no_universal_score",
+    "zero_observation"
+  ]
+}

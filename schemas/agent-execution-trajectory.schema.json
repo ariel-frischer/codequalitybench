@@ -1,0 +1,96 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/agent-execution-trajectory.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "event": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_ids": {
+          "items": {
+            "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "kind": {
+          "enum": [
+            "model_message",
+            "tool_request",
+            "tool_result",
+            "observation",
+            "decision",
+            "artifact",
+            "timing"
+          ]
+        },
+        "payload_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "sequence": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "source_event_id": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "sequence",
+        "kind",
+        "source_event_id",
+        "payload_digest"
+      ],
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Normalized provenance for one treatment outcome. It cannot define or replace task-lifecycle, run, replicate, treatment, or outcome identity.",
+  "properties": {
+    "events": {
+      "items": {
+        "$ref": "#/$defs/event"
+      },
+      "minItems": 1,
+      "type": "array",
+      "x-ordering": "Event sequence values must be strictly increasing without duplicates."
+    },
+    "id": {
+      "pattern": "^ffb:agent-execution-trajectory:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "identity_role": {
+      "const": "provenance_only"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "treatment_outcome_id": {
+      "pattern": "^ffb:treatment-outcome:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "treatment_outcome_id",
+    "identity_role",
+    "events"
+  ],
+  "title": "Agent Execution Trajectory",
+  "type": "object",
+  "x-excluded-identity-roles": [
+    "task_lifecycle",
+    "comparison_run",
+    "replicate",
+    "treatment",
+    "treatment_outcome"
+  ],
+  "x-identity-components": [
+    "schema_version",
+    "treatment_outcome_id",
+    "events"
+  ]
+}

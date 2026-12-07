@@ -1,0 +1,350 @@
+{
+  "accounted_arms": 6,
+  "all_attempt_ids": [
+    "ffb:attempt:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "ffb:attempt:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "ffb:attempt:sha256:4444444444444444444444444444444444444444444444444444444444444444",
+    "ffb:attempt:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+    "ffb:attempt:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+    "ffb:attempt:sha256:7777777777777777777777777777777777777777777777777777777777777777"
+  ],
+  "arm_disposition_counts": {
+    "completed": 1,
+    "failed": 1,
+    "missing": 1,
+    "partially_observed": 2,
+    "unmatched": 1
+  },
+  "arm_dispositions": {
+    "completed": 1,
+    "failed": 1,
+    "missing": 1,
+    "partially_observed": 2,
+    "unmatched": 1
+  },
+  "arms": [
+    {
+      "attempts": [
+        {
+          "id": "ffb:attempt:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+          "ordinal": 0,
+          "selection_disposition": "not_selected",
+          "stage_observation_id": "ffb:stage-observation:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "start_state": "started",
+          "terminal_state": "stopped",
+          "trajectory_ids": [
+            "ffb:execution-trajectory:sha256:8888888888888888888888888888888888888888888888888888888888888888"
+          ]
+        },
+        {
+          "id": "ffb:attempt:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+          "ordinal": 1,
+          "selection_disposition": "primary",
+          "stage_observation_id": "ffb:stage-observation:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "start_state": "started",
+          "terminal_state": "completed",
+          "trajectory_ids": [
+            "ffb:execution-trajectory:sha256:9999999999999999999999999999999999999999999999999999999999999999"
+          ]
+        },
+        {
+          "id": "ffb:attempt:sha256:4444444444444444444444444444444444444444444444444444444444444444",
+          "ordinal": 2,
+          "selection_disposition": "secondary",
+          "stage_observation_id": "ffb:stage-observation:sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "start_state": "started",
+          "terminal_state": "completed",
+          "trajectory_ids": [
+            "ffb:execution-trajectory:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ]
+        }
+      ],
+      "disposition": "completed",
+      "eligibility": {
+        "correctness": true,
+        "eligible": true,
+        "safety": true,
+        "state": "eligible"
+      },
+      "outcome_id": "ffb:treatment-outcome:sha256:8888888888888888888888888888888888888888888888888888888888888888",
+      "primary_attempt_id": "ffb:attempt:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "primary_attempt_rule": "lowest_ordinal_completed_attempt",
+      "technical_seed": 11,
+      "treatment_id": "ffb:treatment:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+    },
+    {
+      "attempts": [
+        {
+          "id": "ffb:attempt:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+          "ordinal": 0,
+          "selection_disposition": "primary",
+          "stage_observation_id": "ffb:stage-observation:sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "start_state": "started",
+          "terminal_state": "failed",
+          "trajectory_ids": [
+            "ffb:execution-trajectory:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          ]
+        }
+      ],
+      "disposition": "partially_observed",
+      "eligibility": {
+        "correctness": false,
+        "eligible": false,
+        "safety": true,
+        "state": "ineligible"
+      },
+      "outcome_id": "ffb:treatment-outcome:sha256:9999999999999999999999999999999999999999999999999999999999999999",
+      "primary_attempt_id": "ffb:attempt:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "primary_attempt_rule": "lowest_ordinal_completed_attempt",
+      "technical_seed": 12,
+      "treatment_id": "ffb:treatment:sha256:6666666666666666666666666666666666666666666666666666666666666666"
+    },
+    {
+      "attempts": [
+        {
+          "id": "ffb:attempt:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+          "ordinal": 0,
+          "selection_disposition": "primary",
+          "stage_observation_id": "ffb:stage-observation:sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "start_state": "started",
+          "terminal_state": "completed",
+          "trajectory_ids": [
+            "ffb:execution-trajectory:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          ]
+        },
+        {
+          "id": "ffb:attempt:sha256:7777777777777777777777777777777777777777777777777777777777777777",
+          "ordinal": 1,
+          "selection_disposition": "secondary",
+          "stage_observation_id": "ffb:stage-observation:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "start_state": "started",
+          "terminal_state": "censored",
+          "trajectory_ids": [
+            "ffb:execution-trajectory:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          ]
+        }
+      ],
+      "disposition": "partially_observed",
+      "eligibility": {
+        "correctness": true,
+        "eligible": true,
+        "safety": true,
+        "state": "eligible"
+      },
+      "outcome_id": "ffb:treatment-outcome:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "primary_attempt_id": "ffb:attempt:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+      "primary_attempt_rule": "lowest_ordinal_completed_attempt",
+      "technical_seed": 13,
+      "treatment_id": "ffb:treatment:sha256:7777777777777777777777777777777777777777777777777777777777777777"
+    },
+    {
+      "disposition": "missing",
+      "missingness": {
+        "expected_subject": "ffb:treatment:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+        "reason": "expected arm has no treatment outcome under disposition missing",
+        "state": "structurally_missing"
+      },
+      "outcome_id": null,
+      "treatment_id": "ffb:treatment:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+    },
+    {
+      "disposition": "unmatched",
+      "missingness": {
+        "expected_subject": "ffb:treatment:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+        "reason": "expected arm has no treatment outcome under disposition unmatched",
+        "state": "structurally_missing"
+      },
+      "outcome_id": null,
+      "treatment_id": "ffb:treatment:sha256:6666666666666666666666666666666666666666666666666666666666666666"
+    },
+    {
+      "disposition": "failed",
+      "missingness": {
+        "expected_subject": "ffb:treatment:sha256:7777777777777777777777777777777777777777777777777777777777777777",
+        "reason": "expected arm has no treatment outcome under disposition failed",
+        "state": "structurally_missing"
+      },
+      "outcome_id": null,
+      "treatment_id": "ffb:treatment:sha256:7777777777777777777777777777777777777777777777777777777777777777"
+    }
+  ],
+  "complete_pairs": 1,
+  "expected_arm_count": 6,
+  "expected_arms": 6,
+  "expected_replicates": 2,
+  "incomplete_pairs": 1,
+  "matched_replicate_count": 2,
+  "matched_replicate_ids": [
+    "ffb:matched-replicate:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "ffb:matched-replicate:sha256:4444444444444444444444444444444444444444444444444444444444444444"
+  ],
+  "matched_replicates": [
+    {
+      "arms": [
+        {
+          "attempts": [
+            {
+              "id": "ffb:attempt:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "ordinal": 0,
+              "selection_disposition": "not_selected",
+              "stage_observation_id": "ffb:stage-observation:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "start_state": "started",
+              "terminal_state": "stopped",
+              "trajectory_ids": [
+                "ffb:execution-trajectory:sha256:8888888888888888888888888888888888888888888888888888888888888888"
+              ]
+            },
+            {
+              "id": "ffb:attempt:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+              "ordinal": 1,
+              "selection_disposition": "primary",
+              "stage_observation_id": "ffb:stage-observation:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "start_state": "started",
+              "terminal_state": "completed",
+              "trajectory_ids": [
+                "ffb:execution-trajectory:sha256:9999999999999999999999999999999999999999999999999999999999999999"
+              ]
+            },
+            {
+              "id": "ffb:attempt:sha256:4444444444444444444444444444444444444444444444444444444444444444",
+              "ordinal": 2,
+              "selection_disposition": "secondary",
+              "stage_observation_id": "ffb:stage-observation:sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "start_state": "started",
+              "terminal_state": "completed",
+              "trajectory_ids": [
+                "ffb:execution-trajectory:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              ]
+            }
+          ],
+          "disposition": "completed",
+          "eligibility": {
+            "correctness": true,
+            "eligible": true,
+            "safety": true,
+            "state": "eligible"
+          },
+          "outcome_id": "ffb:treatment-outcome:sha256:8888888888888888888888888888888888888888888888888888888888888888",
+          "primary_attempt_id": "ffb:attempt:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+          "primary_attempt_rule": "lowest_ordinal_completed_attempt",
+          "technical_seed": 11,
+          "treatment_id": "ffb:treatment:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+        },
+        {
+          "attempts": [
+            {
+              "id": "ffb:attempt:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+              "ordinal": 0,
+              "selection_disposition": "primary",
+              "stage_observation_id": "ffb:stage-observation:sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+              "start_state": "started",
+              "terminal_state": "failed",
+              "trajectory_ids": [
+                "ffb:execution-trajectory:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              ]
+            }
+          ],
+          "disposition": "partially_observed",
+          "eligibility": {
+            "correctness": false,
+            "eligible": false,
+            "safety": true,
+            "state": "ineligible"
+          },
+          "outcome_id": "ffb:treatment-outcome:sha256:9999999999999999999999999999999999999999999999999999999999999999",
+          "primary_attempt_id": "ffb:attempt:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+          "primary_attempt_rule": "lowest_ordinal_completed_attempt",
+          "technical_seed": 12,
+          "treatment_id": "ffb:treatment:sha256:6666666666666666666666666666666666666666666666666666666666666666"
+        },
+        {
+          "attempts": [
+            {
+              "id": "ffb:attempt:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+              "ordinal": 0,
+              "selection_disposition": "primary",
+              "stage_observation_id": "ffb:stage-observation:sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "start_state": "started",
+              "terminal_state": "completed",
+              "trajectory_ids": [
+                "ffb:execution-trajectory:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+              ]
+            },
+            {
+              "id": "ffb:attempt:sha256:7777777777777777777777777777777777777777777777777777777777777777",
+              "ordinal": 1,
+              "selection_disposition": "secondary",
+              "stage_observation_id": "ffb:stage-observation:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+              "start_state": "started",
+              "terminal_state": "censored",
+              "trajectory_ids": [
+                "ffb:execution-trajectory:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+              ]
+            }
+          ],
+          "disposition": "partially_observed",
+          "eligibility": {
+            "correctness": true,
+            "eligible": true,
+            "safety": true,
+            "state": "eligible"
+          },
+          "outcome_id": "ffb:treatment-outcome:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "primary_attempt_id": "ffb:attempt:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+          "primary_attempt_rule": "lowest_ordinal_completed_attempt",
+          "technical_seed": 13,
+          "treatment_id": "ffb:treatment:sha256:7777777777777777777777777777777777777777777777777777777777777777"
+        }
+      ],
+      "matched_replicate_id": "ffb:matched-replicate:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "replicate_id": "replicate-0001",
+      "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "task_lifecycle_id": "ffb:task-lifecycle:sha256:2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    {
+      "arms": [
+        {
+          "disposition": "missing",
+          "missingness": {
+            "expected_subject": "ffb:treatment:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+            "reason": "expected arm has no treatment outcome under disposition missing",
+            "state": "structurally_missing"
+          },
+          "outcome_id": null,
+          "treatment_id": "ffb:treatment:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+        },
+        {
+          "disposition": "unmatched",
+          "missingness": {
+            "expected_subject": "ffb:treatment:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+            "reason": "expected arm has no treatment outcome under disposition unmatched",
+            "state": "structurally_missing"
+          },
+          "outcome_id": null,
+          "treatment_id": "ffb:treatment:sha256:6666666666666666666666666666666666666666666666666666666666666666"
+        },
+        {
+          "disposition": "failed",
+          "missingness": {
+            "expected_subject": "ffb:treatment:sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            "reason": "expected arm has no treatment outcome under disposition failed",
+            "state": "structurally_missing"
+          },
+          "outcome_id": null,
+          "treatment_id": "ffb:treatment:sha256:7777777777777777777777777777777777777777777777777777777777777777"
+        }
+      ],
+      "matched_replicate_id": "ffb:matched-replicate:sha256:4444444444444444444444444444444444444444444444444444444444444444",
+      "replicate_id": "replicate-0002",
+      "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "task_lifecycle_id": "ffb:task-lifecycle:sha256:2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  ],
+  "observed_outcome_count": 3,
+  "primary_attempt_ids": [
+    "ffb:attempt:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "ffb:attempt:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+    "ffb:attempt:sha256:6666666666666666666666666666666666666666666666666666666666666666"
+  ],
+  "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111"
+}

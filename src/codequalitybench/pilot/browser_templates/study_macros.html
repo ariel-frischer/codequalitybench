@@ -1,0 +1,109 @@
+{% from "study_figures.html" import figure, strip %}
+{# Result mark: green up = the tested arm did better on this number, red down = worse, grey = about level. #}
+{% macro mark(direction, large=False) %}<span class="dir {{ direction }}{% if large %} dir--lg{% endif %}"><span aria-hidden="true">{{ {"up": "↑", "down": "↓", "eq": "="}[direction] }}</span>{% if not large %} {{ {"up": "better", "down": "worse", "eq": "about level"}[direction] }}{% else %}<span class="sr-only">{{ {"up": "Better:", "down": "Worse:", "eq": "About level:"}[direction] }}</span>{% endif %}</span>{% endmacro %}
+{# A study's icon, drawn by Lucide (lucide.dev, ISC licence). Names are fixed in featured_study.STUDY_ICONS. #}
+{% macro study_icon(name) %}{% if name %}<svg class="study-icon" viewBox="0 0 24 24" aria-hidden="true">
+{%- if name == "shapes" %}<path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/>
+{%- elif name == "list-checks" %}<path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/>
+{%- elif name == "drafting-compass" %}<path d="m12.99 6.74 1.93 3.44"/><path d="M19.136 12a10 10 0 0 1-14.271 0"/><path d="m21 21-2.16-3.84"/><path d="m3 21 8.02-14.26"/><circle cx="12" cy="5" r="2"/>
+{%- elif name == "layers" %}<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>
+{%- elif name == "ruler" %}<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>
+{%- endif %}</svg>{% endif %}{% endmacro %}
+{% macro found_body(study, found, prefix) %}
+      {% if study.arms %}
+      <p class="tested-label" id="{{ prefix }}tested">Arms tested</p>
+      <ul class="tested" aria-labelledby="{{ prefix }}tested">
+        {% for arm in study.arms %}
+        <li class="tarm a-{{ arm.icon }}">
+          <svg class="tarm-icon" viewBox="0 0 24 24" aria-hidden="true">
+            {% if arm.icon == "plan" %}
+            <rect x="3" y="3" width="7" height="6" rx="1"/><rect x="14" y="15" width="7" height="6" rx="1"/><path d="M6.5 9v5a4 4 0 0 0 4 4H14"/>
+            {% else %}
+            <path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>
+            {% if arm.icon == "rules" %}<path d="M9 11h6M9 14h6M9 17h4"/>{% endif %}
+            {% endif %}
+          </svg>
+          <div>
+            <h3>{{ arm.name }}</h3>
+            <p>{{ arm.what }}</p>
+            {% if arm.points %}
+            <ul class="tarm-points">
+              {% for point in arm.points %}<li>{{ point }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+            <p class="tarm-why"><span>Why test it</span> {{ arm.why }}</p>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      <p class="found-headline">{% if study.direction %}{{ mark(study.direction, true) }}{% endif %}{{ found.headline }}</p>
+      {% if found.cards %}
+      <div class="found-cards">
+        {% for card in found.cards %}
+        <article class="fcard" aria-labelledby="{{ prefix }}fc-{{ loop.index }}">
+          <h3 id="{{ prefix }}fc-{{ loop.index }}"><span class="who">{{ card.role }}</span> {{ card.name }}</h3>
+          {% for row in card.rows %}
+          <section class="frow">
+            <h4>{{ row.heading }}</h4>
+            <div class="fig">
+              {% for item in row.figures %}
+              <p class="cap2{% if not loop.first %} gap{% endif %}">{{ item.caption }}{% if item.direction %} {{ mark(item.direction) }}{% endif %}</p>
+              {{ figure(item.figure, true) }}
+              {% endfor %}
+            </div>
+            <p class="verdict {{ row.verdict.direction }}"><span class="vs" aria-hidden="true">{{ {"up": "↑", "down": "↓", "eq": "="}[row.verdict.direction] }}</span>{{ row.verdict.text }}</p>
+          </section>
+          {% endfor %}
+          {% if card.note %}<p class="fnote">{{ card.note }}</p>{% endif %}
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if found.notes %}
+      <div class="found-notes">
+        {% for note in found.notes %}<p>{{ note }}</p>{% endfor %}
+      </div>
+      {% endif %}
+      <p class="found-caveat">{{ study.caveat }}</p>
+{% endmacro %}
+{% macro evidence_tables(sections) %}
+      {% for section in sections %}
+      <article class="ev" id="{{ section.id }}" aria-labelledby="{{ section.id }}-heading">
+        <header class="ev-head{% if section.summary %} ev-head--fig{% endif %}">
+          <div class="ev-text">
+            <h3 id="{{ section.id }}-heading">{{ section.heading }}</h3>
+            {% if section.note %}<p>{{ section.note }}</p>{% endif %}
+            {% if section.key == "strips" %}
+            <p class="scale-key">{{ strip(["p"]) }}pass {{ strip(["f"]) }}fail {{ strip(["n"]) }}not reached. One cell per stage, in order.</p>
+            {% endif %}
+          </div>
+          {% if section.summary %}
+          <figure class="ev-fig">
+            <figcaption>{{ section.summary_label }}</figcaption>
+            <dl>
+              {% for item in section.summary %}
+              <div class="{{ item.arm }}"><dt>{{ item.label }}</dt><dd><span class="ev-num">{{ item.value }}</span><span class="sb" style="--v:{{ item.value }}" aria-hidden="true"></span></dd></div>
+              {% endfor %}
+            </dl>
+          </figure>
+          {% endif %}
+        </header>
+        <div class="table-scroll" tabindex="0" role="group" aria-labelledby="{{ section.id }}-heading">
+          <table{% if section.table_class %} class="{{ section.table_class }}"{% endif %}>
+            <thead><tr>{% for column in section.columns %}<th scope="col">{{ column }}</th>{% endfor %}</tr></thead>
+            <tbody>
+              {% for row in section.rows %}
+              <tr{% if row.total %} class="total"{% endif %}>{% for cell in row.cells %}<{{ cell.tag }}{% if cell.tag == "th" %} scope="row"{% endif %}{% if cell.cls %} class="{{ cell.cls }}"{% endif %}>{{ cell.html }}</{{ cell.tag }}>{% endfor %}</tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </article>
+      {% endfor %}
+{% endmacro %}
+{% macro limits_list(limits, number) %}
+      <ul class="study-limits">
+        {% for limit in limits %}<li>{{ limit.text }}{% if limit.more %} <a class="limit-more" href="/studies/{{ number }}/{{ limit.more.page }}">{{ limit.more.label }}</a>{% endif %}</li>{% endfor %}
+      </ul>
+{% endmacro %}

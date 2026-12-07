@@ -1,0 +1,58 @@
+[
+  {
+    "analysis_plan_id": "ffb:analysis-plan:sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "experiment_id": "ffb:experiment:sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "id": "ffb:study:sha256:c76295e44af251edfc471e05872c18b2bb1776722ce2c89f9c35d0f15fa2f0af",
+    "profile": {
+      "level": "full",
+      "version": "1.0.0"
+    },
+    "record_kind": "study",
+    "schema_version": "1.0.0"
+  },
+  {
+    "id": "ffb:raw-event:sha256:6853765e7c395e29d1e24552fc21e916723c6cbd8b6ac5eec467bec4f888a3f4",
+    "record_kind": "raw-event",
+    "references": [],
+    "schema_version": "1.0.0",
+    "study_id": "ffb:study:sha256:c76295e44af251edfc471e05872c18b2bb1776722ce2c89f9c35d0f15fa2f0af"
+  },
+  {
+    "id": "ffb:evidence-artifact:sha256:b26ef805a3d64fb30299930056e8c3778e8bde89513447e5dd40cbfa579389f8",
+    "record_kind": "evidence-artifact",
+    "references": [
+      "ffb:raw-event:sha256:6853765e7c395e29d1e24552fc21e916723c6cbd8b6ac5eec467bec4f888a3f4"
+    ],
+    "schema_version": "1.0.0",
+    "study_id": "ffb:study:sha256:c76295e44af251edfc471e05872c18b2bb1776722ce2c89f9c35d0f15fa2f0af"
+  },
+  {
+    "id": "ffb:metric-receipt:sha256:86542db66f6417596c97f3255067cc46fe6ecc287f14bc0e25bdbb8fa942bdab",
+    "record_kind": "metric-receipt",
+    "references": [
+      "ffb:raw-event:sha256:6853765e7c395e29d1e24552fc21e916723c6cbd8b6ac5eec467bec4f888a3f4",
+      "ffb:evidence-artifact:sha256:b26ef805a3d64fb30299930056e8c3778e8bde89513447e5dd40cbfa579389f8"
+    ],
+    "schema_version": "1.0.0",
+    "source_references": [
+      "ffb:raw-event:sha256:6853765e7c395e29d1e24552fc21e916723c6cbd8b6ac5eec467bec4f888a3f4",
+      "ffb:evidence-artifact:sha256:b26ef805a3d64fb30299930056e8c3778e8bde89513447e5dd40cbfa579389f8"
+    ],
+    "study_id": "ffb:study:sha256:c76295e44af251edfc471e05872c18b2bb1776722ce2c89f9c35d0f15fa2f0af"
+  },
+  {
+    "id": "ffb:metric-receipt:sha256:cdbdbe4bc28fd7950872606f7e8831a723d453a9ae5d1648cadfb6905bfe7f12",
+    "method_variant": "full-review-and-uncertainty",
+    "record_kind": "metric-receipt",
+    "references": [
+      "ffb:raw-event:sha256:6853765e7c395e29d1e24552fc21e916723c6cbd8b6ac5eec467bec4f888a3f4",
+      "ffb:evidence-artifact:sha256:b26ef805a3d64fb30299930056e8c3778e8bde89513447e5dd40cbfa579389f8"
+    ],
+    "schema_version": "1.0.0",
+    "source_references": [
+      "ffb:raw-event:sha256:6853765e7c395e29d1e24552fc21e916723c6cbd8b6ac5eec467bec4f888a3f4",
+      "ffb:evidence-artifact:sha256:b26ef805a3d64fb30299930056e8c3778e8bde89513447e5dd40cbfa579389f8"
+    ],
+    "study_id": "ffb:study:sha256:c76295e44af251edfc471e05872c18b2bb1776722ce2c89f9c35d0f15fa2f0af"
+  }
+]

@@ -1,0 +1,58 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/verifier.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "determinism_policy": {
+      "const": "same_input_same_result"
+    },
+    "evidence": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "gate_semantics": {
+      "items": {
+        "enum": [
+          "correctness",
+          "safety",
+          "diagnostic"
+        ]
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "id": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "non_executable": {
+      "const": true
+    },
+    "runtime_neutral": {
+      "const": true
+    },
+    "schema_version": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "evidence",
+    "gate_semantics",
+    "determinism_policy",
+    "runtime_neutral",
+    "non_executable"
+  ],
+  "title": "Verifier",
+  "type": "object",
+  "x-promotion-contract": {
+    "identity_kind": "verifier-set",
+    "requires_deterministic_stage_specific_and_cumulative_checks": true,
+    "schema_version": "promotion-contract-v1"
+  }
+}

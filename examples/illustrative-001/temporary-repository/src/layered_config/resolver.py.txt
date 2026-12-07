@@ -1,0 +1,15 @@
+"""Inert starting implementation with defaults only."""
+
+
+class MissingSetting(KeyError):
+    pass
+
+
+class Resolver:
+    def __init__(self, defaults):
+        self._defaults = dict(defaults)
+
+    def resolve(self, key):
+        if key not in self._defaults:
+            raise MissingSetting(key)
+        return self._defaults[key]

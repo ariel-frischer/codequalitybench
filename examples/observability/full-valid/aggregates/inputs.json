@@ -1,0 +1,105 @@
+{
+  "distribution": {
+    "metric_id": "latency_seconds",
+    "population": "eligible_full_outcomes",
+    "observations": [
+      {
+        "matched_replicate_id": "replicate-0001",
+        "missingness": {"reason": "measured", "state": "observed"},
+        "receipt_id": "ffb:metric-receipt:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "treatment_id": "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "units": "seconds",
+        "value": "0"
+      },
+      {
+        "matched_replicate_id": "replicate-0002",
+        "missingness": {"reason": "measured", "state": "observed"},
+        "receipt_id": "ffb:metric-receipt:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "treatment_id": "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "units": "seconds",
+        "value": "20"
+      },
+      {
+        "matched_replicate_id": "replicate-0003",
+        "missingness": {"reason": "outcome censored before latency completion", "state": "censored"},
+        "receipt_id": "ffb:metric-receipt:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "treatment_id": "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "units": "seconds"
+      }
+    ]
+  },
+  "pareto": {
+    "axes": [
+      {"axis_id": "survival", "direction": "maximize", "missingness_policy": "require_observed_for_comparison", "population": "matched_full_replicates", "units": "proportion"},
+      {"axis_id": "review_burden", "direction": "minimize", "missingness_policy": "require_observed_for_comparison", "population": "matched_full_replicates", "units": "minutes"},
+      {"axis_id": "cost", "direction": "minimize", "missingness_policy": "require_observed_for_comparison", "population": "matched_full_replicates", "units": "usd"},
+      {"axis_id": "latency", "direction": "minimize", "missingness_policy": "require_observed_for_comparison", "population": "matched_full_replicates", "units": "seconds"}
+    ],
+    "subjects": [
+      {
+        "axes": {
+          "cost": {"missingness": {"reason": "measured", "state": "observed"}, "units": "usd", "value": "5"},
+          "latency": {"missingness": {"reason": "measured", "state": "observed"}, "units": "seconds", "value": "20"},
+          "review_burden": {"missingness": {"reason": "measured", "state": "observed"}, "units": "minutes", "value": "10"},
+          "survival": {"missingness": {"reason": "measured", "state": "observed"}, "units": "proportion", "value": "0.9"}
+        },
+        "receipt_ids": ["ffb:metric-receipt:sha256:4444444444444444444444444444444444444444444444444444444444444444"],
+        "subject_id": "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "axes": {
+          "cost": {"missingness": {"reason": "measured", "state": "observed"}, "units": "usd", "value": "4"},
+          "latency": {"missingness": {"reason": "measured", "state": "observed"}, "units": "seconds", "value": "25"},
+          "review_burden": {"missingness": {"reason": "measured", "state": "observed"}, "units": "minutes", "value": "8"},
+          "survival": {"missingness": {"reason": "measured", "state": "observed"}, "units": "proportion", "value": "0.8"}
+        },
+        "receipt_ids": ["ffb:metric-receipt:sha256:5555555555555555555555555555555555555555555555555555555555555555"],
+        "subject_id": "ffb:treatment:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      {
+        "axes": {
+          "cost": {"missingness": {"reason": "measured", "state": "observed"}, "units": "usd", "value": "5"},
+          "latency": {"missingness": {"reason": "measured", "state": "observed"}, "units": "seconds", "value": "20"},
+          "review_burden": {"missingness": {"reason": "measured", "state": "observed"}, "units": "minutes", "value": "10"},
+          "survival": {"missingness": {"reason": "measured", "state": "observed"}, "units": "proportion", "value": "0.9"}
+        },
+        "receipt_ids": ["ffb:metric-receipt:sha256:6666666666666666666666666666666666666666666666666666666666666666"],
+        "subject_id": "ffb:treatment:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      {
+        "axes": {
+          "cost": {"missingness": {"reason": "cost receipt unavailable", "state": "unavailable"}, "units": "usd"},
+          "latency": {"missingness": {"reason": "measured", "state": "observed"}, "units": "seconds", "value": "18"},
+          "review_burden": {"missingness": {"reason": "measured", "state": "observed"}, "units": "minutes", "value": "12"},
+          "survival": {"missingness": {"reason": "measured", "state": "observed"}, "units": "proportion", "value": "0.95"}
+        },
+        "receipt_ids": ["ffb:metric-receipt:sha256:7777777777777777777777777777777777777777777777777777777777777777"],
+        "subject_id": "ffb:treatment:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    ]
+  },
+  "review_receipt_paths": [
+    "../../full/receipts/human-review-a.json",
+    "../../full/receipts/human-review-b.json",
+    "../../full/receipts/human-abstained.json",
+    "../../full/receipts/human-conflicted.json",
+    "../../full/receipts/human-compromised.json"
+  ],
+  "stage_cases": [
+    {"censored": 0, "entered": 4, "failed": 1, "stage_order": 0, "survived": 3},
+    {"censored": 1, "entered": 2, "failed": 0, "stage_order": 1, "structurally_missing": 2, "survived": 1}
+  ],
+  "uncertainty": {
+    "method": "paired_mean_difference_normal_95",
+    "observations": [
+      {"matched_replicate_id": "replicate-0001", "missingness": {"reason": "measured", "state": "observed"}, "receipt_id": "ffb:metric-receipt:sha256:8888888888888888888888888888888888888888888888888888888888888888", "treatment_id": "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "units": "seconds", "value": "20"},
+      {"matched_replicate_id": "replicate-0001", "missingness": {"reason": "measured", "state": "observed"}, "receipt_id": "ffb:metric-receipt:sha256:9999999999999999999999999999999999999999999999999999999999999999", "treatment_id": "ffb:treatment:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "units": "seconds", "value": "25"},
+      {"matched_replicate_id": "replicate-0002", "missingness": {"reason": "measured", "state": "observed"}, "receipt_id": "ffb:metric-receipt:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "treatment_id": "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "units": "seconds", "value": "22"},
+      {"matched_replicate_id": "replicate-0002", "missingness": {"reason": "measured", "state": "observed"}, "receipt_id": "ffb:metric-receipt:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "treatment_id": "ffb:treatment:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "units": "seconds", "value": "27"},
+      {"matched_replicate_id": "replicate-0003", "missingness": {"reason": "measured", "state": "observed"}, "receipt_id": "ffb:metric-receipt:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "treatment_id": "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "units": "seconds", "value": "18"},
+      {"matched_replicate_id": "replicate-0003", "missingness": {"reason": "stage was not reached", "state": "structurally_missing"}, "receipt_id": "ffb:metric-receipt:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "treatment_id": "ffb:treatment:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "units": "seconds"}
+    ],
+    "treatment_a_id": "ffb:treatment:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "treatment_b_id": "ffb:treatment:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}

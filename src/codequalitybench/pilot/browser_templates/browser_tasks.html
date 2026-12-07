@@ -1,0 +1,26 @@
+{% extends "browser_base.html" %}
+{% from "site_chrome.html" import github_mark %}
+{% set title = "Task library" %}
+{% set lede = "The repository tasks this benchmark is built on." if hide_runs else "The three repository tasks behind the current leaderboard." %}
+{% block content %}
+<section class="report-section browse-collection" aria-labelledby="repository-tasks">
+  <div class="browse-section-heading"><div><p class="section-index">{{ current_tasks|length }} task records</p><h2 id="repository-tasks">Repository tasks</h2></div></div>
+  {% if current_tasks %}
+  <ul class="browse-list" aria-label="Repository tasks">
+    {% for task in current_tasks %}
+    <li class="browse-row">
+      <div class="browse-row-main">
+        <h3 class="browse-row-title"><a href="{{ task.task_href }}">{{ task.title }}</a></h3>
+        {% set info = (stage_info|default({})).get(task.task_id, {}) %}
+        <p class="browse-row-meta"><code>{{ task.task_id }}</code>{% if info.stages %}<span>{{ info.stages }} stages</span>{% endif %}{% if not hide_runs %}<span>{{ task.report_ids|length }} saved report{% if task.report_ids|length != 1 %}s{% endif %}</span>{% endif %}</p>
+        {% if info.latest %}<p class="browse-row-meta"><span>Newest version: <a href="{{ info.latest.href }}"><code>{{ info.latest.task_id }}</code></a>{% if info.latest.stages %} · {{ info.latest.stages }} stages{% endif %}</span></p>{% endif %}
+        {% set summary = (repository_summaries|default({})).get(task.repository) %}
+        {% if summary %}<p class="browse-row-summary">{{ summary }}</p>{% endif %}
+        {% if task.repository and task.repository_href %}<p class="browse-row-meta"><a href="{{ task.repository_href }}" target="_blank" rel="noopener">{{ github_mark() }}{{ task.repository }} on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>{% if task.upstream_commit %}<span>at <code>{{ task.upstream_commit[:12] }}</code></span>{% endif %}</p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="browser-empty">No tasks in this collection yet.</p>{% endif %}
+</section>
+{% endblock %}

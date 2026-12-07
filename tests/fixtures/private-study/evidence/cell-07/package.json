@@ -1,0 +1,69 @@
+{
+  "artifacts": {
+    "controls": {
+      "path": "controls.json",
+      "status": "observed"
+    },
+    "cost": {
+      "path": "cost.json",
+      "status": "observed"
+    },
+    "lifecycle": {
+      "path": "lifecycle.json",
+      "status": "observed"
+    },
+    "patch": {
+      "path": "patch.diff",
+      "status": "observed"
+    },
+    "stop_reason": {
+      "path": "stop_reason.json",
+      "status": "observed"
+    },
+    "timing": {
+      "path": "timing.json",
+      "status": "observed"
+    },
+    "trajectory": {
+      "path": "trajectory.json",
+      "status": "observed"
+    },
+    "usage": {
+      "path": "usage.json",
+      "status": "observed"
+    },
+    "verifier": {
+      "path": "verifier.json",
+      "status": "observed"
+    }
+  },
+  "attempt": 1,
+  "attempt_id": "ffb:attempt:sha256:9804dc90c374fd8e83c9b95a75611f9bec6e0c6ecdcbed5319d6491208417521",
+  "cell_identity": "sha256:0770e6f4d40c882ce90738c29483ab64dbf97837a074c88775ab9f887d5aec91",
+  "core_quality": {
+    "reason": "attached during deterministic postprocessing",
+    "status": "missing"
+  },
+  "execution_disposition": "prospective",
+  "gate_results": {
+    "correctness": true,
+    "safety": true
+  },
+  "lifecycle_identity": "ffb:task-lifecycle:sha256:66896ab9601620b63a9e58fc09d911bc7f30b62f335dca4bb7aa85dad7901aba",
+  "model": "gpt-5.6-sol",
+  "policy_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "policy_id": "private-pilot-v1",
+  "reasoning_effort": "medium",
+  "record_kind": "terminal-evidence-package",
+  "replicate_id": "replicate-0004",
+  "report": {
+    "reason": "rendered after validation",
+    "status": "missing"
+  },
+  "schema_version": "1.0.0",
+  "scoring_eligible": true,
+  "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "task_id": "medium-001-deterministic-dag-scheduler",
+  "task_identity": "ffb:task:sha256:f1dd423bcef9b88b1e9b22e94d376269d9f22a6418fcc108d9cf7d4b4ac3d8d7",
+  "terminal_state": "completed"
+}

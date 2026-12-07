@@ -1,0 +1,52 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/core-quality-attachment.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "html_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^ffb:core-quality-attachment:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "json_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "outcome_id": {
+      "pattern": "^ffb:treatment-outcome:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "receipt_id": {
+      "pattern": "^ffb:core-quality-receipt:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "record_kind": {
+      "const": "core-quality-attachment"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "record_kind",
+    "outcome_id",
+    "receipt_id",
+    "json_digest",
+    "html_digest"
+  ],
+  "title": "Core quality report attachment",
+  "type": "object",
+  "x-identity-components": [
+    "schema_version",
+    "record_kind",
+    "outcome_id",
+    "receipt_id",
+    "json_digest",
+    "html_digest"
+  ]
+}

@@ -1,0 +1,28 @@
+{% extends "homepage_base.html" %}
+{% from "study_macros.html" import found_body, evidence_tables, limits_list, study_icon %}
+{% from "study_instructions.html" import instructions %}
+{% set page_title = shown.study.title %}
+{% block content %}
+<main id="main">
+  <section class="found past" aria-labelledby="past-heading">
+    <div class="container">
+      <p class="past-crumb"><a href="/studies">← All studies</a><time class="m" datetime="{{ shown.study.date }}">{{ shown.study.date }}</time></p>
+      <header class="split-head">
+        <div class="split-a">
+          <h1 id="past-heading">{{ study_icon(shown.study.icon) }}{{ shown.study.name or "Study" }}{% if shown.study.version %} <span class="m version">{{ shown.study.version }}</span>{% endif %}</h1>
+        </div>
+        <p class="lead split-b">{{ shown.study.title }}</p>
+      </header>
+      {{ found_body(shown.study, shown.found, "") }}
+      {% if shown.study.detail %}
+      <p class="method-link"><a class="btn btn--quiet" href="/studies/{{ shown.number }}/{{ shown.study.detail.page }}">{{ shown.study.detail.label }}</a></p>
+      {% endif %}
+      <h2 class="earlier-sub">The evidence</h2>
+      {{ evidence_tables(shown.sections) }}
+      <h2 class="earlier-sub">What limits these results</h2>
+      {{ limits_list(shown.study.limits, shown.number) }}
+    </div>
+  </section>
+  {{ instructions(shown.study.version) }}
+</main>
+{% endblock %}

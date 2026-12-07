@@ -1,0 +1,284 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/scoring.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Version 2 scoring contract. Hard gates precede lifecycle-indexed diagnostics; weak proxies cannot decide quality and no aggregate score is required.",
+  "properties": {
+    "aggregate_score_required": {
+      "const": false
+    },
+    "diagnostic_dimensions": {
+      "items": {
+        "enum": [
+          "stage_outcomes",
+          "change_efficiency",
+          "test_strength",
+          "static_diagnostics",
+          "simplicity",
+          "readability",
+          "reviewability",
+          "maintainer_acceptance",
+          "review_burden",
+          "evidence_quality",
+          "cost",
+          "latency",
+          "human_effort"
+        ]
+      },
+      "maxItems": 13,
+      "minItems": 13,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "gate_order": {
+      "const": [
+        "correctness",
+        "safety"
+      ]
+    },
+    "id": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "lifecycle_indexed": {
+      "const": true
+    },
+    "llm_judge": {
+      "additionalProperties": false,
+      "properties": {
+        "calibration_required": {
+          "const": true
+        },
+        "can_replace_maintainers": {
+          "const": false
+        },
+        "can_set_gates": {
+          "const": false
+        },
+        "diagnostic_only": {
+          "const": true
+        },
+        "optional": {
+          "const": true
+        }
+      },
+      "required": [
+        "optional",
+        "diagnostic_only",
+        "can_set_gates",
+        "can_replace_maintainers",
+        "calibration_required"
+      ],
+      "type": "object"
+    },
+    "qualitative_review": {
+      "additionalProperties": false,
+      "properties": {
+        "arm_identity_concealed": {
+          "const": true
+        },
+        "primary_signal": {
+          "const": "blinded_maintainer_review"
+        }
+      },
+      "required": [
+        "primary_signal",
+        "arm_identity_concealed"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "weak_proxies": {
+      "additionalProperties": false,
+      "properties": {
+        "cohesion": {
+          "additionalProperties": false,
+          "properties": {
+            "diagnostic_only": {
+              "const": true
+            },
+            "limitations_required": {
+              "const": true
+            }
+          },
+          "required": [
+            "diagnostic_only",
+            "limitations_required"
+          ],
+          "type": "object"
+        },
+        "complexity": {
+          "additionalProperties": false,
+          "properties": {
+            "diagnostic_only": {
+              "const": true
+            },
+            "limitations_required": {
+              "const": true
+            }
+          },
+          "required": [
+            "diagnostic_only",
+            "limitations_required"
+          ],
+          "type": "object"
+        },
+        "coupling": {
+          "additionalProperties": false,
+          "properties": {
+            "diagnostic_only": {
+              "const": true
+            },
+            "limitations_required": {
+              "const": true
+            }
+          },
+          "required": [
+            "diagnostic_only",
+            "limitations_required"
+          ],
+          "type": "object"
+        },
+        "coverage": {
+          "additionalProperties": false,
+          "properties": {
+            "diagnostic_only": {
+              "const": true
+            },
+            "limitations_required": {
+              "const": true
+            }
+          },
+          "required": [
+            "diagnostic_only",
+            "limitations_required"
+          ],
+          "type": "object"
+        },
+        "diff_size": {
+          "additionalProperties": false,
+          "properties": {
+            "diagnostic_only": {
+              "const": true
+            },
+            "limitations_required": {
+              "const": true
+            }
+          },
+          "required": [
+            "diagnostic_only",
+            "limitations_required"
+          ],
+          "type": "object"
+        },
+        "duplication": {
+          "additionalProperties": false,
+          "properties": {
+            "diagnostic_only": {
+              "const": true
+            },
+            "limitations_required": {
+              "const": true
+            }
+          },
+          "required": [
+            "diagnostic_only",
+            "limitations_required"
+          ],
+          "type": "object"
+        },
+        "maintainability_index": {
+          "additionalProperties": false,
+          "properties": {
+            "diagnostic_only": {
+              "const": true
+            },
+            "limitations_required": {
+              "const": true
+            }
+          },
+          "required": [
+            "diagnostic_only",
+            "limitations_required"
+          ],
+          "type": "object"
+        },
+        "raw_loc": {
+          "additionalProperties": false,
+          "properties": {
+            "diagnostic_only": {
+              "const": true
+            },
+            "limitations_required": {
+              "const": true
+            }
+          },
+          "required": [
+            "diagnostic_only",
+            "limitations_required"
+          ],
+          "type": "object"
+        },
+        "style_grade": {
+          "additionalProperties": false,
+          "properties": {
+            "diagnostic_only": {
+              "const": true
+            },
+            "limitations_required": {
+              "const": true
+            }
+          },
+          "required": [
+            "diagnostic_only",
+            "limitations_required"
+          ],
+          "type": "object"
+        },
+        "test_count": {
+          "additionalProperties": false,
+          "properties": {
+            "diagnostic_only": {
+              "const": true
+            },
+            "limitations_required": {
+              "const": true
+            }
+          },
+          "required": [
+            "diagnostic_only",
+            "limitations_required"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "raw_loc",
+        "diff_size",
+        "complexity",
+        "duplication",
+        "coupling",
+        "cohesion",
+        "coverage",
+        "test_count",
+        "style_grade",
+        "maintainability_index"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "gate_order",
+    "lifecycle_indexed",
+    "diagnostic_dimensions",
+    "weak_proxies",
+    "qualitative_review",
+    "aggregate_score_required"
+  ],
+  "title": "Gate-first multidimensional scoring policy",
+  "type": "object"
+}

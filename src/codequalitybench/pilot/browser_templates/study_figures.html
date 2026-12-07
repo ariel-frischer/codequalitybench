@@ -1,0 +1,19 @@
+{# Graphics for the featured study. Every number comes from the parsed figure, never from this file. #}
+{% macro scale_ticks() %}<span class="scalefig-ticks"><span>0</span><span>50 · middle of scale</span><span>100</span></span>{% endmacro %}
+
+{% macro strip(cells, small=False) %}<span class="strip{% if small %} strip--sm{% endif %}" aria-hidden="true">{% for cell in cells %}<i class="{{ cell }}"></i>{% endfor %}</span>{% endmacro %}
+
+{% macro figure(fig, small=False) %}
+{% if fig.kind == "shift" %}
+<span class="reading{% if small %} reading--sm{% endif %}"><s>{{ fig.a }}</s> → {{ fig.b }}<span class="out"> / 100</span></span>
+{% if fig.cap %}<span class="cap">({{ fig.cap }})</span>{% endif %}
+<span class="scalefig" aria-hidden="true"><span class="sb shift" style="--a:{{ fig.a }};--b:{{ fig.b }}"></span>{{ scale_ticks() }}</span>
+{% elif fig.kind == "dots" %}
+<span class="m">{{ fig.text }}</span>
+<span class="dots" aria-hidden="true">{% for index in range(fig.total) %}<i{% if index < fig.on %} class="on"{% endif %}></i>{% endfor %}</span>
+{% elif fig.kind == "rows" %}
+<span class="rows">{% for row in fig.rows %}<span class="mini{% if row.arm %} {{ row.arm }}{% endif %}"><span class="k">{{ row.label }}</span>{% if row.strip %}{{ strip(row.strip, true) }}{% elif row.delta %}<span class="sb sb--d {{ row.delta.sign }}" style="--v:{{ row.delta.size }}" aria-hidden="true"></span>{% elif row.bar is not none %}<span class="sb" style="--v:{{ row.bar }}" aria-hidden="true"></span>{% else %}<span></span>{% endif %}<span class="m{% if row.delta %} {{ row.delta.sign }}{% endif %}">{% if row.bar is not none %}{{ row.bar }}<span class="out">/100</span>{% else %}{{ row.count }}{% endif %}</span></span>{% endfor %}</span>
+{% else %}
+{{ fig.text }}
+{% endif %}
+{% endmacro %}

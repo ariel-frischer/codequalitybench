@@ -1,0 +1,69 @@
+{
+  "artifacts": {
+    "controls": {
+      "path": "controls.json",
+      "status": "observed"
+    },
+    "cost": {
+      "path": "cost.json",
+      "status": "observed"
+    },
+    "lifecycle": {
+      "path": "lifecycle.json",
+      "status": "observed"
+    },
+    "patch": {
+      "path": "patch.diff",
+      "status": "observed"
+    },
+    "stop_reason": {
+      "path": "stop_reason.json",
+      "status": "observed"
+    },
+    "timing": {
+      "path": "timing.json",
+      "status": "observed"
+    },
+    "trajectory": {
+      "path": "trajectory.json",
+      "status": "observed"
+    },
+    "usage": {
+      "path": "usage.json",
+      "status": "observed"
+    },
+    "verifier": {
+      "path": "verifier.json",
+      "status": "observed"
+    }
+  },
+  "attempt": 1,
+  "attempt_id": "ffb:attempt:sha256:3dafcfaa6218343276ff42263fe100bab5e2b0475a8d98b96abc88c57bfd9992",
+  "cell_identity": "sha256:f2b3de26327e41c43261eaff38a87c5b4960993b741b435c0b5894060f11ed42",
+  "core_quality": {
+    "reason": "attached during deterministic postprocessing",
+    "status": "missing"
+  },
+  "execution_disposition": "prospective",
+  "gate_results": {
+    "correctness": true,
+    "safety": true
+  },
+  "lifecycle_identity": "ffb:task-lifecycle:sha256:b8eff044a49b535a7c5c2817314c99ad85ba4408c54b5655227432dfa681c492",
+  "model": "gpt-5.6-terra",
+  "policy_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "policy_id": "private-pilot-v1",
+  "reasoning_effort": "xhigh",
+  "record_kind": "terminal-evidence-package",
+  "replicate_id": "replicate-0004",
+  "report": {
+    "reason": "rendered after validation",
+    "status": "missing"
+  },
+  "schema_version": "1.0.0",
+  "scoring_eligible": true,
+  "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "task_id": "simple-001-diagnostic-bag",
+  "task_identity": "ffb:task:sha256:5afcb2531171c1457cf1fb453c05af16e8fc8a42a8e3c2164636b93b813e9c94",
+  "terminal_state": "retained"
+}

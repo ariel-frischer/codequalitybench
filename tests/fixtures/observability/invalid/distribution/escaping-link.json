@@ -1,0 +1,10 @@
+{
+  "case": "escaping-link",
+  "expected_codes": [
+    "CHECK-SAFE-PATHS"
+  ],
+  "link": {
+    "logical_path": "artifacts/latest.json",
+    "target": "../../restricted/source.json"
+  }
+}

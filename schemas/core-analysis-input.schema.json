@@ -1,0 +1,1197 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/core-analysis-input.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Runner-neutral retained evidence inventory for deterministic static Core analysis.",
+  "properties": {
+    "configuration_id": {
+      "pattern": "^ffb:core-analysis-configuration:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^ffb:core-analysis-input:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "inconsistencies": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "affected_dimensions": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "code": {
+            "pattern": "^[a-z0-9-]+$",
+            "type": "string"
+          },
+          "description": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source_references": {
+            "items": {
+              "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "code",
+          "description",
+          "source_references",
+          "affected_dimensions"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "outcome_id": {
+      "pattern": "^ffb:treatment-outcome:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "record_kind": {
+      "const": "core-analysis-input"
+    },
+    "retention_status": {
+      "const": "retained"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "sources": {
+      "additionalProperties": false,
+      "properties": {
+        "broker_audit": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "disposition": {
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "observed",
+                          "pass",
+                          "fail"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "state"
+                    ]
+                  }
+                },
+                "required": [
+                  "disposition"
+                ]
+              },
+              "then": {
+                "required": [
+                  "content_digest",
+                  "logical_path"
+                ]
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": {
+              "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "content_digest": {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "disposition": {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "observed",
+                    "pass",
+                    "fail",
+                    "unavailable",
+                    "unsupported",
+                    "invalid",
+                    "not_observed",
+                    "not_applicable",
+                    "redacted",
+                    "censored",
+                    "structurally_missing"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "state",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "limitations": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "logical_path": {
+              "pattern": "^(?!/)(?!~)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$",
+              "type": "string"
+            },
+            "relationship": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_class": {
+              "enum": [
+                "pristine_baseline",
+                "model_patch",
+                "final_workspace",
+                "verifier_results",
+                "lifecycle_results",
+                "trajectories",
+                "controller_summary",
+                "broker_audit",
+                "runtime_metadata"
+              ],
+              "type": "string"
+            },
+            "validation_status": {
+              "enum": [
+                "valid",
+                "invalid",
+                "not_validated",
+                "not_applicable"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "source_class",
+            "relationship",
+            "disposition",
+            "validation_status",
+            "limitations"
+          ],
+          "type": "object"
+        },
+        "controller_summary": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "disposition": {
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "observed",
+                          "pass",
+                          "fail"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "state"
+                    ]
+                  }
+                },
+                "required": [
+                  "disposition"
+                ]
+              },
+              "then": {
+                "required": [
+                  "content_digest",
+                  "logical_path"
+                ]
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": {
+              "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "content_digest": {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "disposition": {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "observed",
+                    "pass",
+                    "fail",
+                    "unavailable",
+                    "unsupported",
+                    "invalid",
+                    "not_observed",
+                    "not_applicable",
+                    "redacted",
+                    "censored",
+                    "structurally_missing"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "state",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "limitations": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "logical_path": {
+              "pattern": "^(?!/)(?!~)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$",
+              "type": "string"
+            },
+            "relationship": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_class": {
+              "enum": [
+                "pristine_baseline",
+                "model_patch",
+                "final_workspace",
+                "verifier_results",
+                "lifecycle_results",
+                "trajectories",
+                "controller_summary",
+                "broker_audit",
+                "runtime_metadata"
+              ],
+              "type": "string"
+            },
+            "validation_status": {
+              "enum": [
+                "valid",
+                "invalid",
+                "not_validated",
+                "not_applicable"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "source_class",
+            "relationship",
+            "disposition",
+            "validation_status",
+            "limitations"
+          ],
+          "type": "object"
+        },
+        "final_workspace": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "disposition": {
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "observed",
+                          "pass",
+                          "fail"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "state"
+                    ]
+                  }
+                },
+                "required": [
+                  "disposition"
+                ]
+              },
+              "then": {
+                "required": [
+                  "content_digest",
+                  "logical_path"
+                ]
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": {
+              "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "content_digest": {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "disposition": {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "observed",
+                    "pass",
+                    "fail",
+                    "unavailable",
+                    "unsupported",
+                    "invalid",
+                    "not_observed",
+                    "not_applicable",
+                    "redacted",
+                    "censored",
+                    "structurally_missing"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "state",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "limitations": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "logical_path": {
+              "pattern": "^(?!/)(?!~)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$",
+              "type": "string"
+            },
+            "relationship": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_class": {
+              "enum": [
+                "pristine_baseline",
+                "model_patch",
+                "final_workspace",
+                "verifier_results",
+                "lifecycle_results",
+                "trajectories",
+                "controller_summary",
+                "broker_audit",
+                "runtime_metadata"
+              ],
+              "type": "string"
+            },
+            "validation_status": {
+              "enum": [
+                "valid",
+                "invalid",
+                "not_validated",
+                "not_applicable"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "source_class",
+            "relationship",
+            "disposition",
+            "validation_status",
+            "limitations"
+          ],
+          "type": "object"
+        },
+        "lifecycle_results": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "disposition": {
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "observed",
+                          "pass",
+                          "fail"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "state"
+                    ]
+                  }
+                },
+                "required": [
+                  "disposition"
+                ]
+              },
+              "then": {
+                "required": [
+                  "content_digest",
+                  "logical_path"
+                ]
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": {
+              "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "content_digest": {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "disposition": {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "observed",
+                    "pass",
+                    "fail",
+                    "unavailable",
+                    "unsupported",
+                    "invalid",
+                    "not_observed",
+                    "not_applicable",
+                    "redacted",
+                    "censored",
+                    "structurally_missing"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "state",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "limitations": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "logical_path": {
+              "pattern": "^(?!/)(?!~)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$",
+              "type": "string"
+            },
+            "relationship": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_class": {
+              "enum": [
+                "pristine_baseline",
+                "model_patch",
+                "final_workspace",
+                "verifier_results",
+                "lifecycle_results",
+                "trajectories",
+                "controller_summary",
+                "broker_audit",
+                "runtime_metadata"
+              ],
+              "type": "string"
+            },
+            "validation_status": {
+              "enum": [
+                "valid",
+                "invalid",
+                "not_validated",
+                "not_applicable"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "source_class",
+            "relationship",
+            "disposition",
+            "validation_status",
+            "limitations"
+          ],
+          "type": "object"
+        },
+        "model_patch": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "disposition": {
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "observed",
+                          "pass",
+                          "fail"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "state"
+                    ]
+                  }
+                },
+                "required": [
+                  "disposition"
+                ]
+              },
+              "then": {
+                "required": [
+                  "content_digest",
+                  "logical_path"
+                ]
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": {
+              "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "content_digest": {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "disposition": {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "observed",
+                    "pass",
+                    "fail",
+                    "unavailable",
+                    "unsupported",
+                    "invalid",
+                    "not_observed",
+                    "not_applicable",
+                    "redacted",
+                    "censored",
+                    "structurally_missing"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "state",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "limitations": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "logical_path": {
+              "pattern": "^(?!/)(?!~)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$",
+              "type": "string"
+            },
+            "relationship": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_class": {
+              "enum": [
+                "pristine_baseline",
+                "model_patch",
+                "final_workspace",
+                "verifier_results",
+                "lifecycle_results",
+                "trajectories",
+                "controller_summary",
+                "broker_audit",
+                "runtime_metadata"
+              ],
+              "type": "string"
+            },
+            "validation_status": {
+              "enum": [
+                "valid",
+                "invalid",
+                "not_validated",
+                "not_applicable"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "source_class",
+            "relationship",
+            "disposition",
+            "validation_status",
+            "limitations"
+          ],
+          "type": "object"
+        },
+        "pristine_baseline": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "disposition": {
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "observed",
+                          "pass",
+                          "fail"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "state"
+                    ]
+                  }
+                },
+                "required": [
+                  "disposition"
+                ]
+              },
+              "then": {
+                "required": [
+                  "content_digest",
+                  "logical_path"
+                ]
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": {
+              "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "content_digest": {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "disposition": {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "observed",
+                    "pass",
+                    "fail",
+                    "unavailable",
+                    "unsupported",
+                    "invalid",
+                    "not_observed",
+                    "not_applicable",
+                    "redacted",
+                    "censored",
+                    "structurally_missing"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "state",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "limitations": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "logical_path": {
+              "pattern": "^(?!/)(?!~)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$",
+              "type": "string"
+            },
+            "relationship": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_class": {
+              "enum": [
+                "pristine_baseline",
+                "model_patch",
+                "final_workspace",
+                "verifier_results",
+                "lifecycle_results",
+                "trajectories",
+                "controller_summary",
+                "broker_audit",
+                "runtime_metadata"
+              ],
+              "type": "string"
+            },
+            "validation_status": {
+              "enum": [
+                "valid",
+                "invalid",
+                "not_validated",
+                "not_applicable"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "source_class",
+            "relationship",
+            "disposition",
+            "validation_status",
+            "limitations"
+          ],
+          "type": "object"
+        },
+        "runtime_metadata": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "disposition": {
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "observed",
+                          "pass",
+                          "fail"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "state"
+                    ]
+                  }
+                },
+                "required": [
+                  "disposition"
+                ]
+              },
+              "then": {
+                "required": [
+                  "content_digest",
+                  "logical_path"
+                ]
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": {
+              "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "content_digest": {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "disposition": {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "observed",
+                    "pass",
+                    "fail",
+                    "unavailable",
+                    "unsupported",
+                    "invalid",
+                    "not_observed",
+                    "not_applicable",
+                    "redacted",
+                    "censored",
+                    "structurally_missing"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "state",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "limitations": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "logical_path": {
+              "pattern": "^(?!/)(?!~)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$",
+              "type": "string"
+            },
+            "relationship": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_class": {
+              "enum": [
+                "pristine_baseline",
+                "model_patch",
+                "final_workspace",
+                "verifier_results",
+                "lifecycle_results",
+                "trajectories",
+                "controller_summary",
+                "broker_audit",
+                "runtime_metadata"
+              ],
+              "type": "string"
+            },
+            "validation_status": {
+              "enum": [
+                "valid",
+                "invalid",
+                "not_validated",
+                "not_applicable"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "source_class",
+            "relationship",
+            "disposition",
+            "validation_status",
+            "limitations"
+          ],
+          "type": "object"
+        },
+        "trajectories": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "disposition": {
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "observed",
+                          "pass",
+                          "fail"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "state"
+                    ]
+                  }
+                },
+                "required": [
+                  "disposition"
+                ]
+              },
+              "then": {
+                "required": [
+                  "content_digest",
+                  "logical_path"
+                ]
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": {
+              "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "content_digest": {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "disposition": {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "observed",
+                    "pass",
+                    "fail",
+                    "unavailable",
+                    "unsupported",
+                    "invalid",
+                    "not_observed",
+                    "not_applicable",
+                    "redacted",
+                    "censored",
+                    "structurally_missing"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "state",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "limitations": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "logical_path": {
+              "pattern": "^(?!/)(?!~)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$",
+              "type": "string"
+            },
+            "relationship": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_class": {
+              "enum": [
+                "pristine_baseline",
+                "model_patch",
+                "final_workspace",
+                "verifier_results",
+                "lifecycle_results",
+                "trajectories",
+                "controller_summary",
+                "broker_audit",
+                "runtime_metadata"
+              ],
+              "type": "string"
+            },
+            "validation_status": {
+              "enum": [
+                "valid",
+                "invalid",
+                "not_validated",
+                "not_applicable"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "source_class",
+            "relationship",
+            "disposition",
+            "validation_status",
+            "limitations"
+          ],
+          "type": "object"
+        },
+        "verifier_results": {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "disposition": {
+                    "properties": {
+                      "state": {
+                        "enum": [
+                          "observed",
+                          "pass",
+                          "fail"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "state"
+                    ]
+                  }
+                },
+                "required": [
+                  "disposition"
+                ]
+              },
+              "then": {
+                "required": [
+                  "content_digest",
+                  "logical_path"
+                ]
+              }
+            }
+          ],
+          "properties": {
+            "artifact_id": {
+              "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "content_digest": {
+              "pattern": "^sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "disposition": {
+              "additionalProperties": false,
+              "properties": {
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "observed",
+                    "pass",
+                    "fail",
+                    "unavailable",
+                    "unsupported",
+                    "invalid",
+                    "not_observed",
+                    "not_applicable",
+                    "redacted",
+                    "censored",
+                    "structurally_missing"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "state",
+                "reason"
+              ],
+              "type": "object"
+            },
+            "limitations": {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            },
+            "logical_path": {
+              "pattern": "^(?!/)(?!~)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*\\\\)[A-Za-z0-9._-]+(?:/[A-Za-z0-9._-]+)*$",
+              "type": "string"
+            },
+            "relationship": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "source_class": {
+              "enum": [
+                "pristine_baseline",
+                "model_patch",
+                "final_workspace",
+                "verifier_results",
+                "lifecycle_results",
+                "trajectories",
+                "controller_summary",
+                "broker_audit",
+                "runtime_metadata"
+              ],
+              "type": "string"
+            },
+            "validation_status": {
+              "enum": [
+                "valid",
+                "invalid",
+                "not_validated",
+                "not_applicable"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "source_class",
+            "relationship",
+            "disposition",
+            "validation_status",
+            "limitations"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "pristine_baseline",
+        "model_patch",
+        "final_workspace",
+        "verifier_results",
+        "lifecycle_results",
+        "trajectories",
+        "controller_summary",
+        "broker_audit",
+        "runtime_metadata"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "record_kind",
+    "outcome_id",
+    "retention_status",
+    "configuration_id",
+    "sources",
+    "inconsistencies"
+  ],
+  "title": "Core analysis input set",
+  "type": "object",
+  "x-identity-components": [
+    "schema_version",
+    "record_kind",
+    "outcome_id",
+    "retention_status",
+    "configuration_id",
+    "sources",
+    "inconsistencies"
+  ]
+}

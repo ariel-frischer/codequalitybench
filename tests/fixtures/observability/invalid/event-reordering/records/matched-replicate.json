@@ -1,0 +1,15 @@
+{
+  "expected_arms": [
+    {
+      "disposition": "observed",
+      "outcome_id": "ffb:treatment-outcome:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "treatment_id": "ffb:treatment:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  ],
+  "id": "ffb:matched-replicate:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "record_kind": "matched-replicate",
+  "replicate_id": "replicate-0001",
+  "schema_version": "1.0.0",
+  "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "task_lifecycle_id": "ffb:task-lifecycle:sha256:9999999999999999999999999999999999999999999999999999999999999999"
+}

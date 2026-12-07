@@ -1,0 +1,24 @@
+{
+  "analysis_plan_id": "ffb:analysis-plan:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "inputs": [
+    {
+      "correctness": true,
+      "missingness": {
+        "reason": "fixture for observed",
+        "state": "observed"
+      },
+      "safety": true,
+      "source_id": "ffb:treatment-outcome:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "units": "s",
+      "value": "0"
+    }
+  ],
+  "metric_id": "wall_time_seconds",
+  "parameters": {
+    "decimal_places": "3"
+  },
+  "predeclared": true,
+  "reducer_id": "arithmetic_mean",
+  "reducer_version": "1.0.0",
+  "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111"
+}

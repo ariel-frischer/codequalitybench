@@ -1,0 +1,110 @@
+{
+  "evaluation_eligible": false,
+  "external_code_copied": false,
+  "id": "ffb:illustrative-mock:sha256:370f60bd89e3ae0ffd493bd3de72f8fe4413b23b7a81f132aa27e254af072b13",
+  "illustrative_only": true,
+  "invented_origin": true,
+  "kind": "illustrative_mock",
+  "non_benchmark": true,
+  "non_executable": true,
+  "provenance": {
+    "contamination_review": {
+      "markers": [
+        "ffb-canary-controlled-recovery"
+      ],
+      "status": "invented"
+    },
+    "eligibility_status": "illustrative_only",
+    "external_code_copied": false,
+    "id": "ffb:corpus-provenance:sha256:b8378149ad95f80f1b1cfb89b57fdffcb02d0468e3d63c0bac48a129a9f81ca5",
+    "license_review": {
+      "notes": "Wholly invented format demonstration.",
+      "status": "not_applicable"
+    },
+    "schema_version": "1.0.0",
+    "source_snapshot_id": "ffb:repository-snapshot:sha256:ddbd4d22f3042a59a07e5f6f9974d94f77dbfcf80049d57581b95030f5dcff9a",
+    "source_type": "invented",
+    "transformations": []
+  },
+  "scenario": "An invented metadata cache receives a deterministic corrupt-entry event and must recover without discarding unrelated entries or changing observable ordering.",
+  "schema_version": "1.0.0",
+  "snapshot": {
+    "content_digest": "sha256:b1eaf3baf98368f8c15d63409e670344d17b5528930b41982f0021a64da1fc2e",
+    "id": "ffb:repository-snapshot:sha256:ddbd4d22f3042a59a07e5f6f9974d94f77dbfcf80049d57581b95030f5dcff9a",
+    "license_disposition": "not_applicable_invented_content",
+    "mutable": false,
+    "repository": null,
+    "revision": "invented:controlled-recovery:v1",
+    "schema_version": "1.0.0",
+    "source_type": "invented"
+  },
+  "stages": [
+    {
+      "checkpoint": "Format-only checkpoint: repeated reads return the same ordered records.",
+      "cumulative": true,
+      "id": "ffb:trajectory-stage:sha256:549d0e59a0b48e01b3fe56f3b9d2aebdb918f4e26486a19f6c018c6be2003902",
+      "instruction": "Describe stable insertion, lookup, and ordering semantics for invented metadata records.",
+      "non_executable": true,
+      "order": 1,
+      "recovery_event": null,
+      "schema_version": "1.0.0",
+      "visibility": "visible"
+    },
+    {
+      "checkpoint": "Format-only checkpoint: the named entry is rebuilt once and ordering remains unchanged.",
+      "cumulative": true,
+      "id": "ffb:trajectory-stage:sha256:a2b8337f18822460fd385ee90eeb89833e3506bb2b07b8ffb238ea5b6496745f",
+      "instruction": "Handle one declared corrupt-entry event and preserve all unrelated records.",
+      "non_executable": true,
+      "order": 2,
+      "recovery_event": {
+        "destructive": false,
+        "kind": "corrupt_one_declared_entry",
+        "reset": "restore pristine invented fixture",
+        "target": "invented-entry-b"
+      },
+      "schema_version": "1.0.0",
+      "visibility": "recovery"
+    }
+  ],
+  "task": {
+    "evaluation_eligible": false,
+    "id": "ffb:task:sha256:3ff7140196b98ba0644accbac8e1097eb720b1a95f93858ca8bddf6c7495187c",
+    "implementation_language": null,
+    "kind": "illustrative_mock",
+    "non_executable": true,
+    "provenance_id": "ffb:corpus-provenance:sha256:b8378149ad95f80f1b1cfb89b57fdffcb02d0468e3d63c0bac48a129a9f81ca5",
+    "schema_version": "1.0.0",
+    "snapshot_id": "ffb:repository-snapshot:sha256:ddbd4d22f3042a59a07e5f6f9974d94f77dbfcf80049d57581b95030f5dcff9a",
+    "title": "Illustrative controlled cache recovery",
+    "trajectory_id": "ffb:trajectory:sha256:4413a5185ba4e0246f00fe8eec83b4aea1e12f26d4108e6e22d3f061e38bd7b8",
+    "verifier_id": "ffb:verifier:sha256:f016acd699c41b60cc381368f94dd1ddbc919282cd1655c9b2c18df1825b1311"
+  },
+  "title": "Illustrative controlled cache recovery",
+  "trajectory": {
+    "id": "ffb:trajectory:sha256:4413a5185ba4e0246f00fe8eec83b4aea1e12f26d4108e6e22d3f061e38bd7b8",
+    "non_executable": true,
+    "schema_version": "1.0.0",
+    "seed_policy": "explicit_and_immutable",
+    "stages": [
+      "ffb:trajectory-stage:sha256:549d0e59a0b48e01b3fe56f3b9d2aebdb918f4e26486a19f6c018c6be2003902",
+      "ffb:trajectory-stage:sha256:a2b8337f18822460fd385ee90eeb89833e3506bb2b07b8ffb238ea5b6496745f"
+    ],
+    "visibility_policy": "sealed_future_stages"
+  },
+  "verifier": {
+    "determinism_policy": "same_input_same_result",
+    "evidence": [
+      "format_only_checkpoint_descriptions"
+    ],
+    "gate_semantics": [
+      "correctness",
+      "safety",
+      "diagnostic"
+    ],
+    "id": "ffb:verifier:sha256:f016acd699c41b60cc381368f94dd1ddbc919282cd1655c9b2c18df1825b1311",
+    "non_executable": true,
+    "runtime_neutral": true,
+    "schema_version": "1.0.0"
+  }
+}

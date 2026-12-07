@@ -1,0 +1,17 @@
+{
+  "count": 2,
+  "evaluation_eligible": false,
+  "illustrative_only": true,
+  "non_executable": true,
+  "records": [
+    {
+      "id": "ffb:illustrative-mock:sha256:631ea095a574b371a673ce9a3e2c7f59ef3a9c053268a4fa19bed0842883f72f",
+      "path": "illustrative-001/mock.json"
+    },
+    {
+      "id": "ffb:illustrative-mock:sha256:370f60bd89e3ae0ffd493bd3de72f8fe4413b23b7a81f132aa27e254af072b13",
+      "path": "illustrative-002/mock.json"
+    }
+  ],
+  "schema_version": "1.0.0"
+}

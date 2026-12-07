@@ -1,0 +1,69 @@
+{
+  "artifacts": {
+    "controls": {
+      "reason": "controls unavailable for synthetic denied fixture",
+      "status": "missing"
+    },
+    "cost": {
+      "reason": "cost unavailable for synthetic denied fixture",
+      "status": "missing"
+    },
+    "lifecycle": {
+      "reason": "lifecycle unavailable for synthetic denied fixture",
+      "status": "missing"
+    },
+    "patch": {
+      "reason": "patch unavailable for synthetic denied fixture",
+      "status": "missing"
+    },
+    "stop_reason": {
+      "reason": "stop_reason unavailable for synthetic denied fixture",
+      "status": "missing"
+    },
+    "timing": {
+      "reason": "timing unavailable for synthetic denied fixture",
+      "status": "missing"
+    },
+    "trajectory": {
+      "reason": "trajectory unavailable for synthetic denied fixture",
+      "status": "missing"
+    },
+    "usage": {
+      "reason": "usage unavailable for synthetic denied fixture",
+      "status": "missing"
+    },
+    "verifier": {
+      "reason": "verifier unavailable for synthetic denied fixture",
+      "status": "missing"
+    }
+  },
+  "attempt": 1,
+  "attempt_id": "ffb:attempt:sha256:66708974e5efa736dfb98996c3e198c012e29dc210e1b4f47cd5d093bdd7561d",
+  "cell_identity": "sha256:6591214d2084f989047d55ef19d863155af112c5d7b11240565e8faa7a949505",
+  "core_quality": {
+    "reason": "attached during deterministic postprocessing",
+    "status": "missing"
+  },
+  "execution_disposition": "prospective",
+  "gate_results": {
+    "correctness": null,
+    "safety": null
+  },
+  "lifecycle_identity": "ffb:task-lifecycle:sha256:a4acbdfde2214a95f79d7694922d56903a8641828736107bd0f8a3fc2b3b65fb",
+  "model": "gpt-5.6-terra",
+  "policy_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "policy_id": "private-pilot-v1",
+  "reasoning_effort": "xhigh",
+  "record_kind": "terminal-evidence-package",
+  "replicate_id": "replicate-0004",
+  "report": {
+    "reason": "rendered after validation",
+    "status": "missing"
+  },
+  "schema_version": "1.0.0",
+  "scoring_eligible": false,
+  "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "task_id": "simple-002-canonical-header-map",
+  "task_identity": "ffb:task:sha256:7ffbe3c9056324ebb6b4dfcef5907dd55fbb04b378a41e54c5c84a8b0238f776",
+  "terminal_state": "denied"
+}

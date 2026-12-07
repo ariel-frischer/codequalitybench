@@ -1,0 +1,66 @@
+{
+  "allowed_omissions": [
+    "aggregate_report",
+    "blinded_human_review_receipts",
+    "complete_execution_trajectories",
+    "deterministic_analyzer_receipts",
+    "diagnostic_llm_judgment_receipts",
+    "distribution_detail",
+    "distribution_summary",
+    "drill_down",
+    "explicit_missingness",
+    "matched_arm_accounting",
+    "metric_receipt",
+    "pareto_views",
+    "reviewer_agreement",
+    "source_isolated_receipts",
+    "stage_survival",
+    "uncertainty_summary"
+  ],
+  "compatibility_and_degradation": {
+    "comparison_rule": "highest_common_satisfied_profile",
+    "downgrade_rule": "explicit_warning_no_inference",
+    "unknown_optional_diagnostics": "leave_unconsumed_with_warning",
+    "unknown_required_semantics": "reject",
+    "unsupported_version": "reject"
+  },
+  "completeness_only": true,
+  "grants_execution_authority": false,
+  "id": "ffb:observability-profile:sha256:a3120add1d2376fb1090fd98e23e091b4b5122c0109c4eca1ab5231ca900dfb6",
+  "level": "smoke",
+  "optional_evidence_classes": [
+    "diagnostic_llm_judgment_receipts"
+  ],
+  "profile_id": "smoke-1.0.0",
+  "profile_version": "1.0.0",
+  "record_kind": "observability-profile",
+  "report_requirements": {
+    "canonical_json_required": true,
+    "drill_down_required": false,
+    "required_sections": [
+      "scope",
+      "evidence_completeness",
+      "hard_gates"
+    ]
+  },
+  "required_controls": [
+    "append_only_raw_evidence",
+    "gate_first_eligibility",
+    "offline_validation_only"
+  ],
+  "required_evidence_classes": [
+    "artifact_integrity",
+    "attempt_accounting",
+    "event_chain",
+    "evidence_artifact_manifest",
+    "execution_trajectory",
+    "hard_gate_disposition",
+    "immutable_identity",
+    "matched_replicate",
+    "raw_event",
+    "stage_observation",
+    "study",
+    "treatment_outcome"
+  ],
+  "schema_version": "1.0.0"
+}

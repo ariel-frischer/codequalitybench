@@ -1,0 +1,298 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/git-evidence-bundle.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "base_commit": {
+      "$ref": "evidence-common.schema.json#/$defs/git_object_id"
+    },
+    "canonical_workspace_identity": {
+      "$ref": "evidence-common.schema.json#/$defs/sha256_digest"
+    },
+    "commit_graph": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "author": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "author_email": {
+            "pattern": "^[A-Za-z0-9._+-]+@example\\.invalid$",
+            "type": "string"
+          },
+          "commit": {
+            "$ref": "evidence-common.schema.json#/$defs/git_object_id"
+          },
+          "committer": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "committer_email": {
+            "pattern": "^[A-Za-z0-9._+-]+@example\\.invalid$",
+            "type": "string"
+          },
+          "parents": {
+            "pattern": "^(?:[0-9a-f]{40}(?: [0-9a-f]{40})*)?$",
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "tree": {
+            "$ref": "evidence-common.schema.json#/$defs/git_object_id"
+          }
+        },
+        "required": [
+          "commit",
+          "parents",
+          "tree",
+          "author",
+          "author_email",
+          "committer",
+          "committer_email",
+          "subject"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "components": {
+      "items": {
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "component_kind",
+              "descriptor_id"
+            ]
+          },
+          {
+            "required": [
+              "component_kind",
+              "missing_evidence_id"
+            ]
+          }
+        ],
+        "properties": {
+          "component_kind": {
+            "enum": [
+              "git_bundle",
+              "format_patch",
+              "index_patch",
+              "worktree_patch",
+              "canonical_diff",
+              "workspace_archive",
+              "metadata"
+            ],
+            "type": "string"
+          },
+          "descriptor_id": {
+            "pattern": "^ffb:artifact-descriptor:sha256:[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "missing_evidence_id": {
+            "pattern": "^ffb:missing-evidence:sha256:[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "final_tree": {
+      "$ref": "evidence-common.schema.json#/$defs/git_object_id"
+    },
+    "id": {
+      "pattern": "^ffb:git-evidence-bundle:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "lfs_pointers": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "object_state": {
+            "enum": [
+              "pointer_only",
+              "object_retained",
+              "object_unavailable",
+              "object_oversized",
+              "object_policy_rejected"
+            ],
+            "type": "string"
+          },
+          "oid": {
+            "$ref": "evidence-common.schema.json#/$defs/sha256_digest"
+          },
+          "path": {
+            "$ref": "evidence-common.schema.json#/$defs/logical_path"
+          },
+          "size": {
+            "pattern": "^[0-9]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "oid",
+          "size",
+          "object_state"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "reconstruction_receipt_id": {
+      "pattern": "^ffb:reconstruction-receipt:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "record_kind": {
+      "const": "git-evidence-bundle",
+      "type": "string"
+    },
+    "retained_final_commit": {
+      "$ref": "evidence-common.schema.json#/$defs/git_object_id"
+    },
+    "rewrite_provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "disposition": {
+          "enum": [
+            "native_identity_preserved",
+            "identity_changed"
+          ],
+          "type": "string"
+        },
+        "reason_code": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "retained_commit": {
+          "$ref": "evidence-common.schema.json#/$defs/git_object_id"
+        },
+        "source_commit": {
+          "$ref": "evidence-common.schema.json#/$defs/git_object_id"
+        }
+      },
+      "required": [
+        "disposition",
+        "source_commit",
+        "retained_commit",
+        "reason_code"
+      ],
+      "type": "object"
+    },
+    "sanitized_refs": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "pattern": "^refs/evidence/[a-z0-9._/-]+$",
+            "type": "string"
+          },
+          "target": {
+            "$ref": "evidence-common.schema.json#/$defs/git_object_id"
+          }
+        },
+        "required": [
+          "name",
+          "target"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "source_final_commit": {
+      "$ref": "evidence-common.schema.json#/$defs/git_object_id"
+    },
+    "source_snapshot_id": {
+      "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+    },
+    "submodules": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "gitlink": {
+            "$ref": "evidence-common.schema.json#/$defs/git_object_id"
+          },
+          "path": {
+            "$ref": "evidence-common.schema.json#/$defs/logical_path"
+          },
+          "worktree": {
+            "const": "not_embedded",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "gitlink",
+          "worktree"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "workspace_identity_algorithm": {
+      "const": "ffb-workspace-v1",
+      "type": "string"
+    },
+    "workspace_state": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "$ref": "evidence-common.schema.json#/$defs/logical_path"
+          },
+          "source_path": {
+            "$ref": "evidence-common.schema.json#/$defs/logical_path"
+          },
+          "state": {
+            "enum": [
+              "staged",
+              "unstaged",
+              "untracked",
+              "renamed",
+              "deleted",
+              "mode_changed",
+              "symlink",
+              "submodule",
+              "lfs_pointer"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "state"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "id",
+    "source_snapshot_id",
+    "base_commit",
+    "source_final_commit",
+    "retained_final_commit",
+    "final_tree",
+    "sanitized_refs",
+    "workspace_state",
+    "components",
+    "canonical_workspace_identity",
+    "workspace_identity_algorithm",
+    "reconstruction_receipt_id"
+  ],
+  "title": "Git Evidence Bundle",
+  "type": "object"
+}

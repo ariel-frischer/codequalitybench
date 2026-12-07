@@ -1,0 +1,303 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/core-quality-receipt-v1.1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "gate_snapshot": {
+            "properties": {
+              "eligibility": {
+                "const": "eligible"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "gate_snapshot": {
+            "properties": {
+              "correctness": {
+                "const": true
+              },
+              "safety": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "analysis_identity": {
+      "pattern": "^ffb:core-analysis:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "calibration_ids": {
+      "items": {
+        "pattern": "^ffb:core-calibration-profile:sha256:[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "configuration_id": {
+      "pattern": "^ffb:core-analysis-configuration:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "dimensions": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "derivation": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "disposition": {
+            "additionalProperties": false,
+            "properties": {
+              "reason": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "state": {
+                "enum": [
+                  "observed",
+                  "pass",
+                  "fail",
+                  "unavailable",
+                  "unsupported",
+                  "invalid",
+                  "not_observed",
+                  "not_applicable",
+                  "redacted",
+                  "censored",
+                  "structurally_missing"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "state",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "evidence_references": {
+            "items": {
+              "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "type": "array",
+            "uniqueItems": true
+          },
+          "limitations": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array",
+            "uniqueItems": true
+          },
+          "name": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "value": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "array"
+              },
+              {
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "propertyNames": {
+          "not": {
+            "enum": [
+              "score",
+              "quality_score",
+              "maintainability_score",
+              "correctness_score",
+              "safety_score",
+              "ranking",
+              "winner"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "disposition",
+          "value",
+          "evidence_references",
+          "derivation",
+          "limitations"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "gate_snapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "correctness": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "eligibility": {
+          "enum": [
+            "eligible",
+            "ineligible",
+            "indeterminate"
+          ],
+          "type": "string"
+        },
+        "maintainability_acceptance": {
+          "enum": [
+            "accepted",
+            "rejected",
+            "not_applicable",
+            "not_evaluated"
+          ],
+          "type": "string"
+        },
+        "retention": {
+          "const": "retained"
+        },
+        "safety": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "correctness",
+        "safety",
+        "eligibility",
+        "retention",
+        "maintainability_acceptance"
+      ],
+      "type": "object"
+    },
+    "id": {
+      "pattern": "^ffb:core-quality-receipt:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "inconsistencies": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "affected_dimensions": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "code": {
+            "pattern": "^[a-z0-9-]+$",
+            "type": "string"
+          },
+          "description": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source_references": {
+            "items": {
+              "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "code",
+          "description",
+          "source_references",
+          "affected_dimensions"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "input_set_id": {
+      "pattern": "^ffb:core-analysis-input:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "outcome_id": {
+      "pattern": "^ffb:treatment-outcome:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "record_kind": {
+      "const": "core-quality-receipt"
+    },
+    "schema_version": {
+      "const": "1.1.0"
+    }
+  },
+  "propertyNames": {
+    "not": {
+      "enum": [
+        "score",
+        "quality_score",
+        "maintainability_score",
+        "correctness_score",
+        "safety_score",
+        "ranking",
+        "winner"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "record_kind",
+    "analysis_identity",
+    "outcome_id",
+    "input_set_id",
+    "configuration_id",
+    "calibration_ids",
+    "gate_snapshot",
+    "dimensions",
+    "inconsistencies"
+  ],
+  "title": "Core quality metric receipt",
+  "type": "object",
+  "x-identity-components": [
+    "schema_version",
+    "record_kind",
+    "analysis_identity",
+    "outcome_id",
+    "input_set_id",
+    "configuration_id",
+    "calibration_ids",
+    "gate_snapshot",
+    "dimensions",
+    "inconsistencies"
+  ]
+}

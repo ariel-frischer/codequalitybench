@@ -1,0 +1,59 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/repository-snapshot.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "content_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "license_disposition": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "mutable": {
+      "const": false
+    },
+    "repository": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "revision": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string"
+    },
+    "source_type": {
+      "enum": [
+        "invented",
+        "repository"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "source_type",
+    "revision",
+    "content_digest",
+    "license_disposition",
+    "mutable"
+  ],
+  "title": "Repository Snapshot",
+  "type": "object",
+  "x-promotion-contract": {
+    "mutable_aliases_forbidden": true,
+    "requires_candidate_revision": true,
+    "requires_exact_content_digest": true,
+    "schema_version": "promotion-contract-v1"
+  }
+}

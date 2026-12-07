@@ -1,0 +1,420 @@
+{
+  "$defs": {
+    "freshness": {
+      "additionalProperties": false,
+      "properties": {
+        "checked_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "status": {
+          "const": "fresh",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "checked_at"
+      ],
+      "type": "object"
+    },
+    "identity": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "neutrality": {
+      "additionalProperties": false,
+      "properties": {
+        "cloud": {
+          "const": false,
+          "type": "boolean"
+        },
+        "provider_client": {
+          "const": false,
+          "type": "boolean"
+        },
+        "runner": {
+          "const": false,
+          "type": "boolean"
+        },
+        "storage_engine": {
+          "const": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "runner",
+        "cloud",
+        "provider_client",
+        "storage_engine"
+      ],
+      "type": "object"
+    },
+    "privacy": {
+      "additionalProperties": false,
+      "properties": {
+        "account_identity": {
+          "const": "fingerprint-only",
+          "type": "string"
+        },
+        "secrets": {
+          "const": "deny",
+          "type": "string"
+        }
+      },
+      "required": [
+        "secrets",
+        "account_identity"
+      ],
+      "type": "object"
+    },
+    "revocation": {
+      "additionalProperties": false,
+      "properties": {
+        "checked_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "snapshot_id": {
+          "$ref": "#/$defs/identity"
+        },
+        "status": {
+          "const": "not-revoked",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "snapshot_id",
+        "checked_at"
+      ],
+      "type": "object"
+    },
+    "signature": {
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": {
+          "const": "Ed25519",
+          "type": "string"
+        },
+        "value": {
+          "pattern": "^[A-Za-z0-9+/=_-]{86,}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "credit-maximum-debit-allowance.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One fresh, signed, official maximum debit bound to one exact request and study cell.",
+  "properties": {
+    "account_fingerprint": {
+      "pattern": "^acct-fp:[a-z0-9-]{16,128}$",
+      "type": "string"
+    },
+    "account_id": {
+      "pattern": "^ffb:account:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "attempt_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "authorization_version_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "canonical_unit": {
+      "const": "official-account-credit-unit",
+      "type": "string"
+    },
+    "cell_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "disposition": {
+      "additionalProperties": false,
+      "properties": {
+        "fallback": {
+          "const": "never",
+          "type": "string"
+        },
+        "refund": {
+          "const": "never",
+          "type": "string"
+        },
+        "replacement": {
+          "const": "never",
+          "type": "string"
+        },
+        "reservation": {
+          "const": "full-maximum-before-call",
+          "type": "string"
+        },
+        "retry": {
+          "const": "never",
+          "type": "string"
+        },
+        "single_use": {
+          "const": true,
+          "type": "boolean"
+        },
+        "use": {
+          "const": "one-exact-request-only",
+          "type": "string"
+        }
+      },
+      "required": [
+        "use",
+        "reservation",
+        "refund",
+        "retry",
+        "fallback",
+        "replacement",
+        "single_use"
+      ],
+      "type": "object"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "freshness": {
+      "$ref": "#/$defs/freshness"
+    },
+    "id": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "issued_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "ledger_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "matrix_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "maximum_debit": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "measurement": {
+      "additionalProperties": false,
+      "properties": {
+        "estimated": {
+          "const": false,
+          "type": "boolean"
+        },
+        "inferred": {
+          "const": false,
+          "type": "boolean"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "official": {
+          "const": true,
+          "type": "boolean"
+        },
+        "source_id": {
+          "$ref": "#/$defs/identity"
+        },
+        "status": {
+          "const": "official-measurable",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "source_id",
+        "observed_at",
+        "official",
+        "estimated",
+        "inferred"
+      ],
+      "type": "object"
+    },
+    "model_profile_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "neutrality": {
+      "$ref": "#/$defs/neutrality"
+    },
+    "nonce": {
+      "pattern": "^[A-Za-z0-9_-]{22,128}$",
+      "type": "string"
+    },
+    "policy_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "privacy": {
+      "$ref": "#/$defs/privacy"
+    },
+    "receipt_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "record_kind": {
+      "const": "credit-maximum-debit-allowance"
+    },
+    "request_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "revision_id": {
+      "$ref": "#/$defs/identity"
+    },
+    "revocation": {
+      "$ref": "#/$defs/revocation"
+    },
+    "schema_id": {
+      "const": "credit-maximum-debit-allowance.schema.json",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "signature": {
+      "$ref": "#/$defs/signature"
+    },
+    "signer_id": {
+      "pattern": "^ffb:signer:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "study_id": {
+      "$ref": "#/$defs/identity"
+    }
+  },
+  "required": [
+    "id",
+    "record_kind",
+    "schema_version",
+    "schema_id",
+    "account_fingerprint",
+    "account_id",
+    "receipt_id",
+    "ledger_id",
+    "study_id",
+    "policy_id",
+    "authorization_version_id",
+    "revision_id",
+    "matrix_id",
+    "cell_id",
+    "attempt_id",
+    "request_id",
+    "model_profile_id",
+    "canonical_unit",
+    "maximum_debit",
+    "measurement",
+    "disposition",
+    "signer_id",
+    "signature",
+    "issued_at",
+    "expires_at",
+    "freshness",
+    "revocation",
+    "nonce",
+    "privacy",
+    "neutrality"
+  ],
+  "title": "MaximumDebitAllowance",
+  "type": "object",
+  "x-example": {
+    "account_fingerprint": "acct-fp:synthetic-account-0001",
+    "account_id": "ffb:account:synthetic:sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "attempt_id": "ffb:attempt:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+    "authorization_version_id": "ffb:authorization-version:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "canonical_unit": "official-account-credit-unit",
+    "cell_id": "ffb:cell:sha256:4444444444444444444444444444444444444444444444444444444444444444",
+    "disposition": {
+      "fallback": "never",
+      "refund": "never",
+      "replacement": "never",
+      "reservation": "full-maximum-before-call",
+      "retry": "never",
+      "single_use": true,
+      "use": "one-exact-request-only"
+    },
+    "expires_at": "2026-08-30T01:00:00Z",
+    "freshness": {
+      "checked_at": "2026-08-30T00:01:00Z",
+      "status": "fresh"
+    },
+    "id": "ffb:credit-maximum-debit-allowance:sha256:e07ad38ee864588f6e13f1eee4049102c8ecec555cb4decd4f6aefa96b536e9e",
+    "issued_at": "2026-08-30T00:00:00Z",
+    "ledger_id": "ffb:credit-ledger:sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "matrix_id": "ffb:matrix:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "maximum_debit": 1,
+    "measurement": {
+      "estimated": false,
+      "inferred": false,
+      "observed_at": "2026-08-30T00:00:00Z",
+      "official": true,
+      "source_id": "ffb:source:sha256:8888888888888888888888888888888888888888888888888888888888888888",
+      "status": "official-measurable"
+    },
+    "model_profile_id": "ffb:model-profile:sha256:7777777777777777777777777777777777777777777777777777777777777777",
+    "neutrality": {
+      "cloud": false,
+      "provider_client": false,
+      "runner": false,
+      "storage_engine": false
+    },
+    "nonce": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "policy_id": "ffb:policy:sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "privacy": {
+      "account_identity": "fingerprint-only",
+      "secrets": "deny"
+    },
+    "receipt_id": "ffb:allocation-receipt:sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "record_kind": "credit-maximum-debit-allowance",
+    "request_id": "ffb:request:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+    "revision_id": "ffb:revision:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "revocation": {
+      "checked_at": "2026-08-30T00:01:00Z",
+      "snapshot_id": "ffb:revocation-snapshot:sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "not-revoked"
+    },
+    "schema_id": "credit-maximum-debit-allowance.schema.json",
+    "schema_version": "1.0.0",
+    "signature": {
+      "algorithm": "Ed25519",
+      "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "signer_id": "ffb:signer:synthetic:sha256:9999999999999999999999999999999999999999999999999999999999999999",
+    "study_id": "ffb:study:sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  },
+  "x-forbidden-data": [
+    "credential",
+    "private_key",
+    "access_token",
+    "raw_account_number"
+  ],
+  "x-identity": {
+    "canonicalization": "utf8-json-sorted-keys-no-whitespace-no-nonfinite",
+    "identity_field_excluded": "id"
+  },
+  "x-local-references-only": true,
+  "x-neutrality": {
+    "cloud": false,
+    "provider_client": false,
+    "runner": false,
+    "storage_engine": false
+  },
+  "x-overflow": "reject-before-arithmetic",
+  "x-redaction": {
+    "account_identity": "fingerprint-only",
+    "secrets": "deny"
+  },
+  "x-rejects": [
+    "unknown_fields",
+    "remote_references",
+    "floats",
+    "decimal_strings",
+    "unit_conversion"
+  ]
+}

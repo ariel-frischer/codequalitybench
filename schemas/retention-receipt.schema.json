@@ -1,0 +1,137 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/retention-receipt.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "accepted_at": {
+      "oneOf": [
+        {
+          "$ref": "evidence-common.schema.json#/$defs/timestamp"
+        },
+        {
+          "$ref": "evidence-common.schema.json#/$defs/typed_not_applicable"
+        }
+      ]
+    },
+    "availability_state": {
+      "$ref": "evidence-common.schema.json#/$defs/availability_state"
+    },
+    "deletion_eligible": {
+      "type": "boolean"
+    },
+    "expires_at": {
+      "oneOf": [
+        {
+          "$ref": "evidence-common.schema.json#/$defs/timestamp"
+        },
+        {
+          "$ref": "evidence-common.schema.json#/$defs/typed_not_applicable"
+        }
+      ]
+    },
+    "id": {
+      "pattern": "^ffb:retention-receipt:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "last_verification": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "enum": [
+            "digest_and_size",
+            "descriptor_only",
+            "availability_probe"
+          ],
+          "type": "string"
+        },
+        "observed_at": {
+          "$ref": "evidence-common.schema.json#/$defs/timestamp"
+        },
+        "result": {
+          "enum": [
+            "verified",
+            "failed",
+            "unknown"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "observed_at",
+        "method",
+        "result"
+      ],
+      "type": "object"
+    },
+    "legal_hold": {
+      "type": "boolean"
+    },
+    "operator_hold": {
+      "type": "boolean"
+    },
+    "policy_id": {
+      "$ref": "evidence-common.schema.json#/$defs/canonical_identity"
+    },
+    "record_kind": {
+      "const": "retention-receipt",
+      "type": "string"
+    },
+    "responsible_boundary": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "retention_class": {
+      "$ref": "evidence-common.schema.json#/$defs/retention_class"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "id",
+    "policy_id",
+    "retention_class",
+    "availability_state",
+    "accepted_at",
+    "expires_at",
+    "deletion_eligible",
+    "legal_hold",
+    "operator_hold",
+    "responsible_boundary",
+    "last_verification"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "availability_state": {
+            "const": "available"
+          }
+        },
+        "required": [
+          "availability_state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "last_verification": {
+            "properties": {
+              "method": {
+                "const": "digest_and_size"
+              },
+              "result": {
+                "const": "verified"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "title": "Retention Receipt",
+  "type": "object"
+}

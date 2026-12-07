@@ -1,0 +1,65 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/trajectory-stage.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "checkpoint": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "cumulative": {
+      "const": true
+    },
+    "id": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "instruction": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "non_executable": {
+      "const": true
+    },
+    "order": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "recovery_event": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "schema_version": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string"
+    },
+    "visibility": {
+      "enum": [
+        "visible",
+        "hidden_future",
+        "recovery"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "order",
+    "visibility",
+    "instruction",
+    "checkpoint",
+    "cumulative",
+    "non_executable"
+  ],
+  "title": "Legacy Lifecycle Stage Compatibility Contract",
+  "type": "object",
+  "x-compatibility": {
+    "deprecated": true,
+    "legacy_meaning": "This 1.x record is a task lifecycle stage, not an agent execution event.",
+    "replacement_schema": "lifecycle-stage.schema.json",
+    "translation": "Map order to sequence, hidden_future visibility to sealed visibility, checkpoint to verifier-backed disclosure metadata, and preserve the legacy stage identity mapping in migration provenance."
+  },
+  "x-current-version": "1.0.0"
+}

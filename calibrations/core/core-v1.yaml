@@ -1,0 +1,204 @@
+schema_version: 1.0.0
+record_kind: core-analysis-configuration
+configuration_version: 1.0.0
+analyzer:
+  name: factoryflowbench-core-static
+  version: 1.0.0
+  execution_mode: deterministic-retained-artifact-only
+  canonical_order: rule-id-ascending_then-path-byte-ascending
+  network_access: false
+  credential_access: false
+  workspace_execution: false
+classification_rules:
+- id: class-dependency-v1
+  priority: 10
+  class: dependency
+  path_globs:
+  - pyproject.toml
+  - uv.lock
+  - requirements*.txt
+  - go.mod
+  - go.sum
+  limitations:
+  - A dependency file change is geometry evidence only; exact package churn requires parseable retained text.
+- id: class-config-v1
+  priority: 20
+  class: configuration
+  path_globs:
+  - '**/*.toml'
+  - '**/*.yaml'
+  - '**/*.yml'
+  - '**/*.json'
+  - '**/*.ini'
+  - '**/*.cfg'
+  limitations:
+  - Metadata declarations override path rules; ambiguous matches are reported as unclassified.
+- id: class-doc-v1
+  priority: 30
+  class: documentation
+  path_globs:
+  - docs/**
+  - '**/*.md'
+  - '**/*.rst'
+  limitations:
+  - Embedded executable examples remain documentation unless immutable metadata says otherwise.
+- id: class-generated-v1
+  priority: 40
+  class: generated
+  path_globs:
+  - dist/**
+  - build/**
+  - '**/*.generated.*'
+  limitations:
+  - Generated status is asserted only by immutable metadata or these declared paths.
+- id: class-vendored-v1
+  priority: 50
+  class: vendored
+  path_globs:
+  - vendor/**
+  - third_party/**
+  limitations:
+  - Vendored status is asserted only by immutable metadata or these declared paths.
+- id: class-test-v1
+  priority: 60
+  class: test
+  path_globs:
+  - tests/**
+  - test/**
+  - '**/test_*.py'
+  - '**/*_test.go'
+  limitations:
+  - Fixtures under test paths remain test-class changes unless immutable metadata declares another class.
+- id: class-source-python-v1
+  priority: 70
+  class: source
+  languages:
+  - python
+  path_globs:
+  - '**/*.py'
+  limitations:
+  - Test paths are classified earlier and do not count as source.
+- id: class-source-go-v1
+  priority: 80
+  class: source
+  languages:
+  - go
+  path_globs:
+  - '**/*.go'
+  limitations:
+  - Go test suffixes are classified earlier and do not count as source.
+- id: class-unclassified-v1
+  priority: 999
+  class: unclassified
+  path_globs:
+  - '**'
+  limitations:
+  - No source/test ratio is emitted when relevant classification remains ambiguous.
+module_rules:
+  method: declared-module-map-then-top-level-path-segment
+  ordering: module-name-byte-ascending
+  abstain_when:
+  - path is unsafe or non-relative
+  - declared module metadata conflicts
+  - no stable top-level segment exists
+scope_rules:
+  method: exact declared allowed paths and expected modules only
+  decision_authority: diagnostic-only
+  limitations:
+  - A scope observation never changes correctness, safety, eligibility, or maintainability gates.
+raw_loc_profile:
+  id: raw-physical-loc-v1
+  status: supported
+  languages:
+  - python
+  - go
+  method: count retained UTF-8 or explicitly declared text lines without executing the workspace
+  value_semantics: physical line count including blank and comment lines
+  abstention_conditions:
+  - binary content
+  - invalid text encoding without declared encoding
+  - missing retained file bytes
+  - unsafe path
+  limitations:
+  - Raw LOC is size evidence, not complexity, maintainability, correctness, or quality.
+calibrated_diagnostics:
+- id: python-complexity-pending-v1
+  metric: complexity
+  language: python
+  status: unsupported
+  supported_contexts: []
+  analyzer_identity: null
+  anchors: []
+  reviewer_provenance:
+    status: missing
+    reason: No immutable reviewed Python complexity calibration is accepted.
+  abstention_conditions:
+  - always until an exact analyzer version, configuration, scope, anchors, expected outputs, and reviewer identity
+    are committed
+  limitations:
+  - Do not estimate from LOC and do not fall back to another language or analyzer.
+- id: python-duplication-pending-v1
+  metric: duplication
+  language: python
+  status: unsupported
+  supported_contexts: []
+  analyzer_identity: null
+  anchors: []
+  reviewer_provenance:
+    status: missing
+    reason: No immutable reviewed Python duplication calibration is accepted.
+  abstention_conditions:
+  - always until an exact analyzer version, configuration, scope, anchors, expected outputs, and reviewer identity
+    are committed
+  limitations:
+  - Do not estimate from repeated text heuristics and do not fall back.
+- id: go-complexity-pending-v1
+  metric: complexity
+  language: go
+  status: unsupported
+  supported_contexts: []
+  analyzer_identity: null
+  anchors: []
+  reviewer_provenance:
+    status: missing
+    reason: No immutable reviewed Go complexity calibration is accepted.
+  abstention_conditions:
+  - always until an exact analyzer version, configuration, scope, anchors, expected outputs, and reviewer identity
+    are committed
+  limitations:
+  - Do not estimate from LOC and do not fall back to another language or analyzer.
+- id: go-duplication-pending-v1
+  metric: duplication
+  language: go
+  status: unsupported
+  supported_contexts: []
+  analyzer_identity: null
+  anchors: []
+  reviewer_provenance:
+    status: missing
+    reason: No immutable reviewed Go duplication calibration is accepted.
+  abstention_conditions:
+  - always until an exact analyzer version, configuration, scope, anchors, expected outputs, and reviewer identity
+    are committed
+  limitations:
+  - Do not estimate from repeated text heuristics and do not fall back.
+missingness_states:
+- missing
+- unavailable
+- unsupported
+- invalid
+- not-observed
+- not-applicable
+aggregate_score_policy:
+  quality_score: forbidden
+  maintainability_score: forbidden
+  correctness_score: forbidden
+  safety_score: forbidden
+  ranking_score: forbidden
+review:
+  status: configuration-reviewed-by-repository-checks-only
+  calibration_acceptance: none
+  limitations:
+  - This file declares deterministic classification and abstention behavior; it does not claim accepted complexity
+    or duplication calibration.
+id: ffb:core-analysis-configuration:sha256:6008f2acd5a4f609d128b70567d2925e519f4eb488a8e3e574efdb6b71178190

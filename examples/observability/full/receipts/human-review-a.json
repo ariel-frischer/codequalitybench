@@ -1,0 +1,76 @@
+{
+  "eligibility": {
+    "correctness": true,
+    "eligible": false,
+    "reason": "source-specific judgment cannot set scoring eligibility",
+    "safety": true,
+    "state": "indeterminate"
+  },
+  "id": "ffb:metric-receipt:sha256:d5b07cbd9f5d03bd216bc181f5ca1123f58beceeb1332208c588026e38d88a6c",
+  "inputs": [
+    {
+      "eligibility": {
+        "correctness": true,
+        "eligible": false,
+        "reason": "review evidence is diagnostic until gate-first aggregation",
+        "safety": true,
+        "state": "indeterminate"
+      },
+      "missingness": {
+        "reason": "source artifact is cited rather than numerically reduced",
+        "state": "not_applicable"
+      },
+      "source_id": "ffb:evidence-artifact:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "units": "judgment"
+    }
+  ],
+  "method_contract": {
+    "abstention": {
+      "abstained": false,
+      "reason": "review completed"
+    },
+    "analysis_plan_id": "ffb:analysis-plan:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "assignment_id": "ffb:review-assignment:sha256:7777777777777777777777777777777777777777777777777777777777777777",
+    "blinding_status": "blinded",
+    "compromise_disposition": "usable",
+    "configuration": {
+      "locale": "en"
+    },
+    "conflict_status": "none_declared",
+    "method_id": "maintainer-rubric",
+    "method_version": "1.0.0",
+    "predeclared": true,
+    "reviewed_artifact_id": "ffb:evidence-artifact:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+    "reviewer_id": "ffb:reviewer:sha256:8888888888888888888888888888888888888888888888888888888888888888",
+    "rubric_id": "ffb:rubric:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+    "rubric_version": "1.0.0"
+  },
+  "metric_id": "maintainer_review",
+  "record_kind": "metric-receipt",
+  "result": {
+    "answers": [
+      {
+        "answer": "yes",
+        "question_id": "readable"
+      }
+    ],
+    "confidence": "0.80",
+    "duration_seconds": "240",
+    "judgment": "acceptable_with_notes",
+    "missingness": {
+      "reason": "review completed",
+      "state": "observed"
+    },
+    "rationale": "The change is understandable and the limitations are explicit."
+  },
+  "schema_version": "1.0.0",
+  "source_kind": "blinded_human_review",
+  "source_references": [
+    "ffb:evidence-artifact:sha256:5555555555555555555555555555555555555555555555555555555555555555"
+  ],
+  "study_id": "ffb:study:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "uncertainty_contribution": {
+    "reason": "individual source receipt remains available to aggregation",
+    "status": "contributes"
+  }
+}

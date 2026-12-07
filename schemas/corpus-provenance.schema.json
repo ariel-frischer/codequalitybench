@@ -1,0 +1,109 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/corpus-provenance.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "contamination_review": {
+      "additionalProperties": false,
+      "properties": {
+        "markers": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "invented",
+            "reviewed",
+            "rejected"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "markers"
+      ],
+      "type": "object"
+    },
+    "eligibility_status": {
+      "enum": [
+        "illustrative_only",
+        "eligible",
+        "rejected"
+      ]
+    },
+    "external_code_copied": {
+      "const": false
+    },
+    "id": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "license_review": {
+      "additionalProperties": false,
+      "properties": {
+        "notes": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "not_applicable",
+            "approved",
+            "rejected"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "notes"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string"
+    },
+    "source_snapshot_id": {
+      "oneOf": [
+        {
+          "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source_type": {
+      "enum": [
+        "invented",
+        "repository"
+      ]
+    },
+    "transformations": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "source_type",
+    "eligibility_status",
+    "license_review",
+    "contamination_review",
+    "transformations"
+  ],
+  "title": "Corpus Provenance",
+  "type": "object",
+  "x-promotion-contract": {
+    "requires_candidate_revision": true,
+    "requires_complete_transformation_history": true,
+    "requires_leakage_review": true,
+    "schema_version": "promotion-contract-v1"
+  }
+}

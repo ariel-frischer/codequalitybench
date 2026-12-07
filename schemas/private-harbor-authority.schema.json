@@ -1,0 +1,485 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/private-harbor-authority.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Closed contract for exactly one independently issued immutable external authority bundle. Schema validity is necessary but never sufficient for admission: consumers must recompute authority_id from canonical content, verify the Ed25519 signature against separately trusted public verification material, check temporal ordering and freshness, consume the authority_id and nonce once, and compare every duplicated binding pairwise with the request and exact active policy cell. Repository state, this schema, and fixture content confer no execution authority.",
+  "properties": {
+    "anti_replay": {
+      "$ref": "#/$defs/antiReplay"
+    },
+    "authority_id": {
+      "description": "Immutable canonical content identity. Consumers must recompute this value rather than trust caller input.",
+      "pattern": "^ffb:private-harbor-authority:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "bindings": {
+      "$ref": "#/$defs/bindings"
+    },
+    "externally_issued": {
+      "const": true
+    },
+    "immutable": {
+      "const": true
+    },
+    "issuer": {
+      "$ref": "#/$defs/issuer"
+    },
+    "record_kind": {
+      "enum": [
+        "private-harbor-external-authority",
+        "synthetic-private-harbor-external-authority"
+      ]
+    },
+    "repository_derived": {
+      "const": false
+    },
+    "revocation": {
+      "$ref": "#/$defs/revocation"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "signature": {
+      "$ref": "#/$defs/signature"
+    },
+    "validity": {
+      "$ref": "#/$defs/validity"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "authority_id",
+    "immutable",
+    "externally_issued",
+    "repository_derived",
+    "issuer",
+    "bindings",
+    "validity",
+    "revocation",
+    "anti_replay",
+    "signature"
+  ],
+  "title": "Private Harbor External Authority",
+  "type": "object",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "record_kind": {
+            "const": "synthetic-private-harbor-external-authority"
+          }
+        },
+        "required": [
+          "record_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "signature": {
+            "required": [
+              "fixture_verification"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "signature": {
+            "not": {
+              "required": [
+                "fixture_verification"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "antiReplay": {
+      "additionalProperties": false,
+      "properties": {
+        "nonce": {
+          "$ref": "#/$defs/nonce"
+        },
+        "single_use": {
+          "const": true
+        }
+      },
+      "required": [
+        "nonce",
+        "single_use"
+      ],
+      "type": "object"
+    },
+    "bindings": {
+      "additionalProperties": false,
+      "description": "Complete authority bindings. Every value must agree exactly with the request and exact active policy cell; consumers must reject conflict rather than merge, infer, or select a stricter source.",
+      "properties": {
+        "attempts": {
+          "const": 1
+        },
+        "auth_mode": {
+          "const": "chatgpt-oauth"
+        },
+        "authority_nonce": {
+          "$ref": "#/$defs/nonce"
+        },
+        "authority_validity": {
+          "$ref": "#/$defs/boundValidity"
+        },
+        "budgets": {
+          "$ref": "#/$defs/budgets"
+        },
+        "candidate_id": {
+          "pattern": "^ffb:private-harbor-candidate-cell:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "cleanup": {
+          "$ref": "#/$defs/cleanup"
+        },
+        "continuation": {
+          "$ref": "#/$defs/continuation"
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "issuer_id": {
+          "$ref": "#/$defs/exactSelection"
+        },
+        "maximum_concurrency": {
+          "const": 1
+        },
+        "model": {
+          "$ref": "#/$defs/exactSelection"
+        },
+        "policy_cell_id": {
+          "pattern": "^ffb:private-harbor-policy-cell:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "policy_id": {
+          "pattern": "^ffb:private-harbor-policy:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "policy_version": {
+          "$ref": "#/$defs/exactSelection"
+        },
+        "reasoning_effort": {
+          "$ref": "#/$defs/exactSelection"
+        },
+        "repository_revision": {
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        },
+        "request_id": {
+          "pattern": "^ffb:private-harbor-run-request:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "runner": {
+          "$ref": "#/$defs/exactSelection"
+        },
+        "task": {
+          "$ref": "#/$defs/exactSelection"
+        },
+        "verification_identity": {
+          "pattern": "^ffb:public-verification-material:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "request_id",
+        "candidate_id",
+        "task",
+        "model",
+        "reasoning_effort",
+        "auth_mode",
+        "runner",
+        "policy_id",
+        "policy_version",
+        "policy_cell_id",
+        "repository_revision",
+        "issuer_id",
+        "verification_identity",
+        "authority_nonce",
+        "authority_validity",
+        "attempts",
+        "maximum_concurrency",
+        "budgets",
+        "cleanup",
+        "continuation",
+        "evidence"
+      ],
+      "type": "object"
+    },
+    "boundValidity": {
+      "additionalProperties": false,
+      "properties": {
+        "expires_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "not_before": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "not_before",
+        "expires_at"
+      ],
+      "type": "object"
+    },
+    "budgets": {
+      "additionalProperties": false,
+      "description": "Positive finite independent ceilings. Capacity may not be borrowed, converted, refunded, or transferred between dimensions.",
+      "properties": {
+        "agent_steps": {
+          "$ref": "#/$defs/positiveFiniteInteger"
+        },
+        "attempts": {
+          "const": 1
+        },
+        "elapsed_seconds": {
+          "$ref": "#/$defs/positiveFiniteInteger"
+        },
+        "infrastructure_cost": {
+          "$ref": "#/$defs/infrastructureCost"
+        },
+        "model_cost_equivalent": {
+          "$ref": "#/$defs/modelCostEquivalent"
+        },
+        "output_plus_reasoning_tokens": {
+          "$ref": "#/$defs/positiveFiniteInteger"
+        },
+        "per_request_output_tokens": {
+          "$ref": "#/$defs/positiveFiniteInteger"
+        },
+        "provider_requests": {
+          "$ref": "#/$defs/positiveFiniteInteger"
+        },
+        "total_provider_accounted_tokens": {
+          "$ref": "#/$defs/positiveFiniteInteger"
+        }
+      },
+      "required": [
+        "attempts",
+        "provider_requests",
+        "agent_steps",
+        "total_provider_accounted_tokens",
+        "output_plus_reasoning_tokens",
+        "per_request_output_tokens",
+        "elapsed_seconds",
+        "model_cost_equivalent",
+        "infrastructure_cost"
+      ],
+      "type": "object"
+    },
+    "cleanup": {
+      "additionalProperties": false,
+      "properties": {
+        "absence_receipt_required": {
+          "const": true
+        },
+        "compute_action": {
+          "const": "terminate"
+        }
+      },
+      "required": [
+        "compute_action",
+        "absence_receipt_required"
+      ],
+      "type": "object"
+    },
+    "continuation": {
+      "additionalProperties": false,
+      "properties": {
+        "fallback": {
+          "const": false
+        },
+        "replacement": {
+          "const": false
+        },
+        "retry": {
+          "const": false
+        },
+        "substitution": {
+          "const": false
+        }
+      },
+      "required": [
+        "retry",
+        "replacement",
+        "substitution",
+        "fallback"
+      ],
+      "type": "object"
+    },
+    "evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "identity_complete_terminal_artifact_required": {
+          "const": true
+        },
+        "resource_absence_receipt_required": {
+          "const": true
+        }
+      },
+      "required": [
+        "identity_complete_terminal_artifact_required",
+        "resource_absence_receipt_required"
+      ],
+      "type": "object"
+    },
+    "exactSelection": {
+      "allOf": [
+        {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:+/-]*$",
+          "type": "string"
+        },
+        {
+          "not": {
+            "pattern": "^(?:[Aa][Ll][Ll]|[Aa][Nn][Yy]|[Aa][Uu][Tt][Oo]|[Dd][Ee][Ff][Aa][Uu][Ll][Tt]|[Ll][Aa][Tt][Ee][Ss][Tt]|[Nn][Ee][Aa][Rr][Ee][Ss][Tt]|[Nn][Oo][Nn][Ee])$"
+          }
+        }
+      ]
+    },
+    "infrastructureCost": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/positiveMoney"
+        },
+        "unit": {
+          "const": "usd"
+        }
+      },
+      "required": [
+        "amount",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "issuer": {
+      "additionalProperties": false,
+      "description": "Issuer identity and public verification-material identity only. Private keys and reusable signing material are not fields in this contract.",
+      "properties": {
+        "issuer_id": {
+          "$ref": "#/$defs/exactSelection"
+        },
+        "verification_identity": {
+          "pattern": "^ffb:public-verification-material:sha256:[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "issuer_id",
+        "verification_identity"
+      ],
+      "type": "object"
+    },
+    "modelCostEquivalent": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/positiveMoney"
+        },
+        "unit": {
+          "const": "usd-equivalent"
+        }
+      },
+      "required": [
+        "amount",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "nonce": {
+      "maxLength": 256,
+      "minLength": 16,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+      "type": "string"
+    },
+    "positiveFiniteInteger": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "positiveMoney": {
+      "description": "Positive fixed-point decimal with exactly two fractional digits; exponent, NaN, infinity, signs, and floating-point values are forbidden.",
+      "maxLength": 18,
+      "pattern": "^(?:0\\.(?:0[1-9]|[1-9][0-9])|[1-9][0-9]*\\.[0-9]{2})$",
+      "type": "string"
+    },
+    "revocation": {
+      "additionalProperties": false,
+      "properties": {
+        "checked_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "status": {
+          "const": "not-revoked"
+        }
+      },
+      "required": [
+        "status",
+        "checked_at"
+      ],
+      "type": "object"
+    },
+    "signature": {
+      "additionalProperties": false,
+      "description": "Detached Ed25519 signature and optional deterministic-fixture marker. Verification uses separately trusted public material; no private signing key is admitted.",
+      "properties": {
+        "algorithm": {
+          "const": "Ed25519"
+        },
+        "fixture_verification": {
+          "const": "accepted-by-deterministic-injected-verifier"
+        },
+        "value_base64url": {
+          "description": "Unpadded base64url encoding of one 64-byte Ed25519 signature.",
+          "pattern": "^[A-Za-z0-9_-]{85}[AQgw]$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "algorithm",
+        "value_base64url"
+      ],
+      "type": "object"
+    },
+    "validity": {
+      "additionalProperties": false,
+      "description": "Consumers must verify issued_at <= not_before <= evaluation time <= fresh_until <= expires_at using an injected trusted clock.",
+      "properties": {
+        "expires_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "fresh_until": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "issued_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "not_before": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "issued_at",
+        "not_before",
+        "fresh_until",
+        "expires_at"
+      ],
+      "type": "object"
+    }
+  }
+}

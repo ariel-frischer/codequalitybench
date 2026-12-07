@@ -1,0 +1,7 @@
+diff --git a/src/widget.py b/src/widget.py
+--- a/src/widget.py
++++ b/src/widget.py
+@@ -1,2 +1,2 @@
+ def value():
+-    return 1
++    return 2

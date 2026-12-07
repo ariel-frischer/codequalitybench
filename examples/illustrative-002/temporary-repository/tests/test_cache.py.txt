@@ -1,0 +1,16 @@
+"""Visible test intent, stored as inert text."""
+
+
+def test_insertion_order_is_stable():
+    cache = Cache()
+    cache.put("a", {"value": 1})
+    cache.put("b", {"value": 2})
+    assert cache.list_names() == ["a", "b"]
+
+
+def test_returned_record_does_not_mutate_cache():
+    cache = Cache()
+    cache.put("a", {"value": 1})
+    returned = cache.get("a")
+    returned["value"] = 99
+    assert cache.get("a") == {"value": 1}

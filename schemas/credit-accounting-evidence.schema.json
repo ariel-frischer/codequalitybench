@@ -1,0 +1,556 @@
+{
+  "$defs": {
+    "accountingIdentityGraph": {
+      "additionalProperties": false,
+      "properties": {
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/graphEdge"
+          },
+          "type": "array"
+        },
+        "graph_ref": {
+          "$ref": "#/$defs/localRef"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/graphNode"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "graph_ref",
+        "nodes",
+        "edges"
+      ],
+      "type": "object"
+    },
+    "amount": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "bindings": {
+      "additionalProperties": false,
+      "properties": {
+        "admission": {
+          "$ref": "#/$defs/localRef"
+        },
+        "approval": {
+          "$ref": "#/$defs/localRef"
+        },
+        "audit": {
+          "$ref": "#/$defs/localRef"
+        },
+        "evidence": {
+          "$ref": "#/$defs/localRef"
+        },
+        "readiness": {
+          "$ref": "#/$defs/localRef"
+        },
+        "reports": {
+          "items": {
+            "$ref": "#/$defs/localRef"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "readiness",
+        "approval",
+        "admission",
+        "audit",
+        "evidence",
+        "reports"
+      ],
+      "type": "object"
+    },
+    "brokerAudit": {
+      "additionalProperties": false,
+      "properties": {
+        "audit_ref": {
+          "$ref": "#/$defs/localRef"
+        },
+        "evidence_ref": {
+          "$ref": "#/$defs/localRef"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "reservation_ref": {
+          "$ref": "#/$defs/localRef"
+        },
+        "reserved_maximum_debit": {
+          "$ref": "#/$defs/amount"
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "unverified",
+            "missing",
+            "discrepant"
+          ]
+        }
+      },
+      "required": [
+        "audit_ref",
+        "reservation_ref",
+        "status",
+        "reserved_maximum_debit",
+        "observed_at"
+      ],
+      "type": "object"
+    },
+    "completeness": {
+      "additionalProperties": false,
+      "properties": {
+        "debit_evidence": {
+          "type": "boolean"
+        },
+        "missing_fields": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "reservation_evidence": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "incomplete",
+            "discrepant",
+            "indeterminate"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "reservation_evidence",
+        "debit_evidence"
+      ],
+      "type": "object"
+    },
+    "debitReconciliation": {
+      "additionalProperties": false,
+      "properties": {
+        "actual_debit": {
+          "$ref": "#/$defs/typedValue"
+        },
+        "discrepancy": {
+          "$ref": "#/$defs/discrepancy"
+        },
+        "model_equivalent_cost": {
+          "$ref": "#/$defs/amount"
+        },
+        "reserved_maximum_debit": {
+          "$ref": "#/$defs/amount"
+        },
+        "status": {
+          "enum": [
+            "reconciled",
+            "missing",
+            "discrepant",
+            "not_applicable"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "reserved_maximum_debit",
+        "actual_debit",
+        "model_equivalent_cost"
+      ],
+      "type": "object"
+    },
+    "discrepancy": {
+      "additionalProperties": false,
+      "properties": {
+        "difference": {
+          "type": "integer"
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "none",
+            "under_debit",
+            "over_debit",
+            "unknown",
+            "unreconciled"
+          ]
+        },
+        "present": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "present",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "graphEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/localRef"
+        },
+        "relation": {
+          "enum": [
+            "binds",
+            "reserves",
+            "observes",
+            "reconciles",
+            "reports"
+          ]
+        },
+        "to": {
+          "$ref": "#/$defs/localRef"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "relation"
+      ],
+      "type": "object"
+    },
+    "graphNode": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "receipt",
+            "allowance",
+            "ledger",
+            "reservation",
+            "debit",
+            "cell",
+            "study",
+            "report"
+          ]
+        },
+        "node_ref": {
+          "$ref": "#/$defs/localRef"
+        }
+      },
+      "required": [
+        "node_ref",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "identityMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "canonicalization": {
+          "const": "utf8-json-sorted-keys-no-whitespace-no-nonfinite"
+        },
+        "identity_field_excluded": {
+          "const": "id"
+        }
+      },
+      "required": [
+        "canonicalization",
+        "identity_field_excluded"
+      ],
+      "type": "object"
+    },
+    "localRef": {
+      "pattern": "^ffb:[a-z0-9-]+:(?:sha256:[0-9a-f]{64}|[a-z0-9-]+)$",
+      "type": "string"
+    },
+    "neutrality": {
+      "additionalProperties": false,
+      "properties": {
+        "cloud": {
+          "const": false
+        },
+        "provider_client": {
+          "const": false
+        },
+        "runner": {
+          "const": false
+        },
+        "storage_engine": {
+          "const": false
+        }
+      },
+      "required": [
+        "runner",
+        "cloud",
+        "provider_client",
+        "storage_engine"
+      ],
+      "type": "object"
+    },
+    "overflow": {
+      "additionalProperties": false,
+      "properties": {
+        "policy": {
+          "const": "reject-before-arithmetic"
+        }
+      },
+      "required": [
+        "policy"
+      ],
+      "type": "object"
+    },
+    "privacy": {
+      "additionalProperties": false,
+      "properties": {
+        "account_fingerprint": {
+          "pattern": "^[a-f0-9]{16,128}$",
+          "type": "string"
+        },
+        "account_identity": {
+          "const": "fingerprint-only"
+        },
+        "secrets": {
+          "const": "denied"
+        }
+      },
+      "required": [
+        "secrets",
+        "account_identity"
+      ],
+      "type": "object"
+    },
+    "report": {
+      "additionalProperties": false,
+      "properties": {
+        "accounting_evidence_ref": {
+          "$ref": "#/$defs/localRef"
+        },
+        "actual_debit": {
+          "$ref": "#/$defs/typedValue"
+        },
+        "cell_or_study_ref": {
+          "$ref": "#/$defs/localRef"
+        },
+        "model_equivalent_cost": {
+          "$ref": "#/$defs/amount"
+        },
+        "report_ref": {
+          "$ref": "#/$defs/localRef"
+        },
+        "reserved_maximum_debit": {
+          "$ref": "#/$defs/amount"
+        },
+        "status": {
+          "enum": [
+            "complete",
+            "incomplete",
+            "indeterminate",
+            "discrepant"
+          ]
+        }
+      },
+      "required": [
+        "report_ref",
+        "cell_or_study_ref",
+        "accounting_evidence_ref",
+        "status"
+      ],
+      "type": "object"
+    },
+    "typedValue": {
+      "additionalProperties": false,
+      "properties": {
+        "evidence_ref": {
+          "$ref": "#/$defs/localRef"
+        },
+        "reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "observed",
+            "missing",
+            "ambiguous",
+            "stale",
+            "unavailable"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/amount"
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "ffb:credit-accounting-evidence-schema:sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Runner-neutral, secret-free evidence graph binding reservation, debit reconciliation, readiness, admission, audit, and reports.",
+  "properties": {
+    "accounting_completeness": {
+      "$ref": "#/$defs/completeness"
+    },
+    "accounting_identity_graph": {
+      "$ref": "#/$defs/accountingIdentityGraph"
+    },
+    "bindings": {
+      "$ref": "#/$defs/bindings"
+    },
+    "broker_reservation_audit": {
+      "$ref": "#/$defs/brokerAudit"
+    },
+    "cell_report": {
+      "$ref": "#/$defs/report"
+    },
+    "debit_reconciliation": {
+      "$ref": "#/$defs/debitReconciliation"
+    },
+    "id": {
+      "pattern": "^ffb:[a-z0-9-]+:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "identity": {
+      "$ref": "#/$defs/identityMetadata"
+    },
+    "ledger_ref": {
+      "$ref": "#/$defs/localRef"
+    },
+    "neutrality": {
+      "$ref": "#/$defs/neutrality"
+    },
+    "overflow": {
+      "$ref": "#/$defs/overflow"
+    },
+    "privacy": {
+      "$ref": "#/$defs/privacy"
+    },
+    "receipt_ref": {
+      "$ref": "#/$defs/localRef"
+    },
+    "record_kind": {
+      "const": "credit-accounting-graph"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "study_report": {
+      "$ref": "#/$defs/report"
+    }
+  },
+  "required": [
+    "id",
+    "schema_version",
+    "record_kind",
+    "receipt_ref",
+    "ledger_ref",
+    "broker_reservation_audit",
+    "accounting_identity_graph",
+    "debit_reconciliation",
+    "accounting_completeness",
+    "bindings",
+    "privacy",
+    "identity",
+    "overflow",
+    "neutrality"
+  ],
+  "title": "Canonical Credit Accounting Evidence",
+  "type": "object",
+  "x-example": {
+    "accounting_completeness": {
+      "debit_evidence": true,
+      "reservation_evidence": true,
+      "status": "complete"
+    },
+    "accounting_identity_graph": {
+      "edges": [],
+      "graph_ref": "ffb:graph:sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "nodes": [
+        {
+          "kind": "receipt",
+          "node_ref": "ffb:receipt:sha256:1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      ]
+    },
+    "bindings": {
+      "admission": "ffb:admission:sha256:8888888888888888888888888888888888888888888888888888888888888888",
+      "approval": "ffb:approval:sha256:7777777777777777777777777777777777777777777777777777777777777777",
+      "audit": "ffb:audit:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "evidence": "ffb:evidence:sha256:9999999999999999999999999999999999999999999999999999999999999999",
+      "readiness": "ffb:readiness:sha256:6666666666666666666666666666666666666666666666666666666666666666",
+      "reports": []
+    },
+    "broker_reservation_audit": {
+      "audit_ref": "ffb:audit:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "observed_at": "2026-01-01T00:00:00Z",
+      "reservation_ref": "ffb:reservation:sha256:4444444444444444444444444444444444444444444444444444444444444444",
+      "reserved_maximum_debit": 100,
+      "status": "verified"
+    },
+    "debit_reconciliation": {
+      "actual_debit": {
+        "state": "observed",
+        "value": 80
+      },
+      "model_equivalent_cost": 75,
+      "reserved_maximum_debit": 100,
+      "status": "reconciled"
+    },
+    "id": "ffb:credit-accounting-graph:sha256:54a4a3287c6851240ce4f9de3fa20430468c3201930c1731c705cfc6b06c218f",
+    "identity": {
+      "canonicalization": "utf8-json-sorted-keys-no-whitespace-no-nonfinite",
+      "identity_field_excluded": "id"
+    },
+    "ledger_ref": "ffb:ledger:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "neutrality": {
+      "cloud": false,
+      "provider_client": false,
+      "runner": false,
+      "storage_engine": false
+    },
+    "overflow": {
+      "policy": "reject-before-arithmetic"
+    },
+    "privacy": {
+      "account_identity": "fingerprint-only",
+      "secrets": "denied"
+    },
+    "receipt_ref": "ffb:receipt:sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "record_kind": "credit-accounting-graph",
+    "schema_version": "1.0.0"
+  },
+  "x-forbidden-data": [
+    "credential",
+    "private_key",
+    "access_token",
+    "raw_account_number"
+  ],
+  "x-identity": {
+    "canonicalization": "utf8-json-sorted-keys-no-whitespace-no-nonfinite",
+    "identity_field_excluded": "id"
+  },
+  "x-local-references-only": true,
+  "x-neutrality": {
+    "cloud": false,
+    "provider_client": false,
+    "runner": false,
+    "storage_engine": false
+  },
+  "x-overflow": "reject-before-arithmetic",
+  "x-redaction": {
+    "account_identity": "fingerprint-only",
+    "secrets": "deny"
+  },
+  "x-rejects": [
+    "unknown_fields",
+    "remote_references",
+    "floats",
+    "decimal_strings",
+    "unit_conversion"
+  ]
+}

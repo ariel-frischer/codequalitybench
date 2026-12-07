@@ -1,0 +1,197 @@
+{% macro number(value) -%}{% if value is defined and value is not none %}{{ ('%.1f'|format(value)).rstrip('0').rstrip('.') }}{% else %}—{% endif %}{%- endmacro %}
+{% macro checks(passed, total) -%}{% if total is not none %}{{ passed }}/{{ total }} checks{% else %}checks unavailable{% endif %}{%- endmacro %}
+{% macro cost_note(row) -%}{% if row.cost_tasks < row.cost_ran %}cost from {{ row.cost_tasks }} of {{ row.cost_ran }} tasks{% endif %}{%- endmacro %}
+{% set icons = {"passed": "✓", "failed": "✕", "incomplete": "◐", "excluded": "–", "not-run": "·"} %}
+{% macro metric(key, row, value) -%}{% if key == "passed" %}{{ row.passed }}/{{ row.total }} tasks{% else %}{{ number(value) }}{% endif %}{%- endmacro %}
+{% macro plot_card(row) -%}
+<strong class="card-title"><span class="diamond" aria-hidden="true"></span><span class="effort">{{ row.effort }}</span></strong>
+<span class="card-tasks">{% for cell in row.cells %}<span class="card-task"><span class="pip pip-{{ cell.status }}" aria-hidden="true">{{ icons[cell.status] }}</span><span>{{ cell.difficulty }} · {{ cell.repository }} {{ cell.task_id.rsplit("-", 1)[-1] }}</span><span class="card-status">{{ cell.status_label }}</span><span class="card-cost">{{ cell.cost_label or "cost n/a" }}</span></span>{% endfor %}</span>
+<span class="card-stats">
+<span>Tasks passed</span><b>{{ row.passed }}/{{ row.total }}</b>
+<span>Cost / task</span><b>{{ row.cost_label or "unavailable" }}{% if cost_note(row) %} <small>({{ cost_note(row) }})</small>{% endif %}{% if row.cost_repriced %} <small>(repriced at list)</small>{% endif %}</b>
+<span>Deterministic</span><b>{{ number(row.deterministic_100) }}</b>
+<span>LLM judge</span><b>{{ number(row.judge_100) }}</b>
+<span>Combined</span><b>{{ number(row.combined_100) }}</b>
+<span>Quality</span><b>{{ number(row.quality) }}</b>
+{% if row.judge_label %}<span>Judge model</span><b>{{ row.judge_label }}</b>{% endif %}
+{% if row.scoring_version %}<span>Bench scoring</span><b>{% if row.scoring_version[0] == "0" %}v{% endif %}{{ row.scoring_version }}</b>{% endif %}
+</span>
+{%- endmacro %}
+<section class="results" id="repository-results" aria-labelledby="repository-heading">
+  <header class="results-head">
+    <div>
+      <h2 id="repository-heading">Repository results</h2>
+      <p class="results-meta">Latest run per model and effort · {{ chart.tasks|length }} task families · correctness first{% if chart.judge_models %} · LLM judge {{ chart.judge_models|join(", ") }}{% endif %}{% if chart.scoring_versions %} · bench scoring v{{ chart.scoring_versions|join(", v") }}{% endif %}</p>
+      {% if chart.judge_models|length > 1 %}<p class="results-meta">Judge and quality scores compare only between rows with the same judge model; each row names its judge.</p>{% endif %}
+      {% if chart.scoring_versions|length > 1 %}<p class="results-meta">Judge and quality scores compare only between rows with the same bench scoring version; each row names its version.</p>{% endif %}
+    </div>
+    <ul class="legend" aria-label="Task result key">
+      <li><span class="pip pip-passed" aria-hidden="true">✓</span>Passed</li>
+      <li><span class="pip pip-failed" aria-hidden="true">✕</span>Failed</li>
+      <li><span class="pip pip-excluded" aria-hidden="true">–</span>Not scored</li>
+    </ul>
+  </header>
+  {% if chart.rows %}
+  {% set plot = chart.plot %}
+  <figure class="cost-plot" id="cost-plot" aria-labelledby="cost-plot-title">
+    <figcaption>
+      <h3 id="cost-plot-title">Score vs. cost</h3>
+      <p>Experimental results · Hollow markers = partial coverage</p>
+    </figcaption>
+    {% for mode in plot.modes %}<input class="plot-mode sr-only" type="radio" name="plot-mode" id="plot-mode-{{ mode.key }}" value="{{ mode.key }}"{% if loop.first %} checked{% endif %}>{% endfor %}
+    <div class="plot-tabs">{% for mode in plot.modes %}<label for="plot-mode-{{ mode.key }}">{{ "Passed" if mode.key == "passed" else mode.label }}</label>{% endfor %}</div>
+    <ul class="plot-key" aria-label="Model colours">
+      {% for entry in plot.legend %}<li><button type="button" class="series-{{ entry.series }}" aria-label="{{ entry.model }}" title="{{ entry.model }}" aria-pressed="false"><span class="diamond" aria-hidden="true"></span>{{ entry.model.split("/")[-1] }}</button></li>{% endfor %}
+    </ul>
+    {% for mode in plot.modes %}
+    <div class="plot-panel" data-mode="{{ mode.key }}">
+      {% if mode.points %}
+      <div class="plot" style="--plot-h: {{ plot.height }}px">
+        <span class="plot-y-title" aria-hidden="true">{{ mode.axis }}</span>
+        <div class="plot-area">
+          {% for tick in plot.y_ticks %}<span class="plot-y-tick" style="--y: {{ 100 - tick }}%" aria-hidden="true"><span>{{ tick }}</span></span>{% endfor %}
+          {% for tick in plot.x_ticks %}<span class="plot-x-tick{% if loop.index is even %} plot-x-tick-secondary{% endif %}" style="--x: {{ tick.x }}%" aria-hidden="true"><span>{{ tick.label }}</span></span>{% endfor %}
+          {% if mode.lines %}<svg class="plot-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{% for line in mode.lines %}<polyline class="series-{{ line.series }}" points="{{ line.points }}"/>{% endfor %}</svg>{% endif %}
+          <ul class="plot-points" aria-label="{{ mode.label }} against cost">
+            {% for point in mode.points %}{% set row = point.row %}
+            <li class="plot-point series-{{ point.series }} label-{{ point.side }}{% if point.partial %} plot-partial{% endif %}{% if point.x > 55 %} card-left{% endif %}{% if point.y < 45 %} card-down{% endif %}" style="--x: {{ point.x }}%; --y: {{ point.y }}%; --dy: {{ point.dy }}px" data-model="{{ point.model }}" data-effort="{{ point.effort }}" data-cost="{{ row.cost_usd }}" data-score="{{ point.value }}">
+              <span class="plot-hit" tabindex="0" aria-describedby="plot-card-{{ mode.key }}-{{ loop.index }}"><span class="diamond" aria-hidden="true"><span class="task-segments">{% for cell in row.cells %}<span class="task-segment task-segment-{{ cell.status }}"></span>{% endfor %}</span></span><span class="sr-only">{{ point.model }} {{ point.effort }}: {{ mode.label }} {{ metric(mode.key, row, point.value) }}, {{ row.cost_label }} per task{% for cell in row.cells %}; {{ cell.repository }} {{ cell.status_label }}{% endfor %}{% if point.scored_stages is defined %}; {{ point.scored_stages }}/{{ point.expected_stages }} scored stages{% if point.partial %}, partial average{% endif %}{% endif %}</span></span>
+              <span class="plot-card" role="tooltip" id="plot-card-{{ mode.key }}-{{ loop.index }}">{% if point.scored_stages is defined %}<strong>{{ mode.label }}: {{ number(point.value) }} · {{ point.scored_stages }}/{{ point.expected_stages }} scored stages{% if point.partial %} · Partial average{% endif %}</strong>{% endif %}{{ plot_card(row) }}</span>
+              <span class="plot-label" aria-hidden="true">{{ point.effort_label }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <span class="plot-x-title" aria-hidden="true">Cost / task ($ API-eq, log)</span>
+      </div>
+      {% else %}
+      <p class="plot-empty">No model has both a {{ mode.label|lower }} score and a retained cost yet.</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+    <details class="plot-notes">
+      <summary>Scoring notes</summary>
+      <p>Hollow markers show partial averages over available scored stages, not directly comparable to full coverage. Missing scores are never zero. Combined uses only stages with both scores; table averages remain complete-only.</p>
+      <p>TinyDB uses the latest v5 or diagnostic-only v6 run (same prompts and source; corrected error reporting). Versions are shown in task details. Retry time and cost budgets differ; these are experimental observations, not controlled rankings.</p>
+    </details>
+  </figure>
+  {% endif %}
+  {% if chart.rows %}
+  <table class="chart" id="repository-chart">
+    <caption class="sr-only">Tasks passed out of {{ chart.tasks|length }} per model and effort, with per-task results, the deterministic and LLM-judge scores, the secondary quality composite and the average agent cost per task.</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-model">Model</th>
+        <th scope="col" class="col-bar">Passed</th>
+        {% for task in chart.tasks %}<th scope="col" class="col-task"><span class="task-head">{{ task.difficulty }}</span><span class="task-repo">{{ task.repository }}</span></th>{% endfor %}
+        <th scope="col" class="col-quality col-false-pass"><span class="has-tip" tabindex="0">False pass<span class="tip" role="tooltip">Report only. Stages whose producer-visible tests passed as submitted while hidden new-behavior or regression checks failed, out of n stages with a visible-test record. Never changes correctness, the composite or eligibility.</span></span></th>
+        <th scope="col" class="col-quality"><span class="has-tip" tabindex="0">Deterministic<span class="tip" role="tooltip">Analyzer-based code-quality score (0-100), averaged over every stage of all {{ chart.tasks|length }} tasks, passing or not. Shown only when every stage has one.</span></span></th>
+        <th scope="col" class="col-quality"><span class="has-tip" tabindex="0">LLM judge<span class="tip" role="tooltip">Blinded LLM-judge code-quality rating (1-5) rescaled to 0-100 as (rating − 1) × 25, averaged over every stage of all {{ chart.tasks|length }} tasks, passing or not. Shown only when every stage was judged. Hover a task mark for per-dimension levels.</span></span></th>
+        <th scope="col" class="col-quality"><span class="has-tip" tabindex="0">Quality<span class="tip" role="tooltip">Secondary: the LLM judge score minus a tenth of the deterministic shortfall from bench scoring v0.4 (80% judge and 20% deterministic in v0.3, 50% each before), averaged over every stage of all {{ chart.tasks|length }} tasks. Shown only when all tasks pass and every stage has a composite.</span></span></th>
+        <th scope="col" class="col-quality col-cost-head"><span class="has-tip" tabindex="0">Cost / task<span class="tip" role="tooltip">Average API-equivalent agent cost (USD) per task at the model's catalog list price, from each run's retained broker accounting. Runs recorded before list-price accounting are repriced at list from their audited per-request tokens. Judge cost excluded. A task without retained accounting is left out of the average, never counted as zero.</span></span></th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for row in chart.rows %}
+      <tr data-model="{{ row.model }}" data-effort="{{ row.effort }}">
+        <th scope="row" class="col-model"><span class="model">{{ row.model }}</span> <span class="effort">{{ row.effort }}</span>{% if chart.judge_models|length > 1 and row.judge_label %} <span class="effort">judge {{ row.judge_label }}</span>{% endif %}{% if chart.scoring_versions|length > 1 and row.scoring_version %} <span class="effort">{% if row.scoring_version[0] == "0" %}v{% endif %}{{ row.scoring_version }}</span>{% endif %}</th>
+        <td class="col-bar"><strong class="passed-count{% if row.passed == row.total %} passed-all{% endif %}">{{ row.passed }}/{{ row.total }}</strong></td>
+        {% for cell in row.cells %}
+        <td class="col-task" data-label="{{ cell.difficulty }}" data-task="{{ cell.task_id }}" data-status="{{ cell.status }}"{% if cell.report_id %} data-report-id="{{ cell.report_id }}"{% endif %}>
+          {% if cell.report_href %}<a class="pip pip-{{ cell.status }} has-tip" href="{{ cell.report_href }}">{% else %}<span class="pip pip-{{ cell.status }} has-tip" tabindex="0">{% endif %}
+            <span aria-hidden="true">{{ icons[cell.status] }}</span>
+            <span class="tip" role="tooltip"><strong>{{ cell.difficulty }} · {{ cell.repository }} {{ cell.task_id.rsplit("-", 1)[-1] }}: {{ cell.status_label }}</strong>
+              {% if cell.reason %}<span>{{ cell.reason }}</span>{% endif %}
+              {% for stage in cell.stages %}<span>{{ stage.stage_id|capitalize }}: {{ stage.correctness }} · {{ checks(stage.checks_passed, stage.checks_total) }} · deterministic {{ number(stage.deterministic_100) }} · judge {{ number(stage.judge_100) }}</span>{% if stage.judge_dimensions %}<span class="judge-dimensions">Judge dimensions (1-5): {{ stage.judge_dimensions }}</span>{% endif %}{% if stage.judge_integrity %}<span class="judge-integrity">Integrity concern: {{ stage.judge_integrity }}</span>{% endif %}{% if stage.visible %}<span class="visible-tests">Visible tests: {{ stage.visible }}{% if stage.visible == "passed" and stage.correctness == "failed" %} · false pass{% endif %}</span>{% endif %}{% if stage.judge_samples > 1 %}<span class="judge-samples">Judge: mean of {{ stage.judge_samples }} compatible samples</span>{% endif %}{% endfor %}
+              {% if cell.false_pass[1] %}<span class="false-pass">False passes: {{ cell.false_pass[0] }} of {{ cell.false_pass[1] }} stages (n = {{ cell.false_pass[1] }})</span>{% endif %}
+              {% if cell.stages %}<span>Deterministic: {{ number(cell.deterministic_100) }} · LLM judge: {{ number(cell.judge_100) }}</span>
+              <span>Quality: {% if cell.quality is not none %}{{ number(cell.quality) }} / 100{% else %}{{ cell.quality_reason }}{% endif %}</span>{% endif %}
+            </span>
+          {% if cell.report_href %}</a>{% else %}</span>{% endif %}
+        </td>
+        {% endfor %}
+        <td class="col-quality col-score col-false-pass" data-label="false pass">{% if row.false_pass[1] %}<span class="has-tip{% if row.false_pass[0] %} false-pass-some{% endif %}" tabindex="0">{{ row.false_pass[0] }}/{{ row.false_pass[1] }}<span class="tip" role="tooltip">{% for cell in row.cells %}{% if cell.false_pass[1] %}<span>{{ cell.difficulty }} · {{ cell.repository }}: {{ cell.false_pass[0] }} of n = {{ cell.false_pass[1] }}</span>{% endif %}{% endfor %}</span></span>{% else %}<span class="withheld has-tip" tabindex="0">—<span class="tip" role="tooltip">No visible-test record for these runs.</span></span>{% endif %}</td>
+        {% for key, label, area in (("deterministic_100", "Deterministic", "det"), ("judge_100", "LLM judge", "judge")) %}
+        <td class="col-quality col-score col-{{ area }}" data-label="{{ label }}">{% if row[key] is not none %}{{ number(row[key]) }}{% else %}<span class="withheld has-tip" tabindex="0">—<span class="tip" role="tooltip">{{ label }} withheld: not every stage of every task has a score.</span></span>{% endif %}</td>
+        {% endfor %}
+        <td class="col-quality">{% if row.quality is not none %}<strong>{{ number(row.quality) }}</strong>{% else %}<span class="withheld has-tip" tabindex="0">—<span class="tip" role="tooltip">Withheld: {{ row.quality_available }} of {{ row.quality_stages }} stage composites available{% if row.passed < row.total %}; not every task passed{% endif %}.</span></span>{% endif %}</td>
+        <td class="col-quality col-score col-cost" data-label="per task">{% if row.cost_usd is not none %}<span class="has-tip" tabindex="0">{{ row.cost_label }}{% if cost_note(row) %}<sup aria-hidden="true">*</sup>{% endif %}<span class="tip" role="tooltip">{% for cell in row.cells %}<span>{{ cell.difficulty }} · {{ cell.repository }}: {% if cell.cost_label %}{{ cell.cost_label }}{% if cell.cost_repriced %} (repriced at list){% endif %}{% else %}{{ cell.cost_reason }}{% endif %}</span>{% endfor %}{% if cost_note(row) %}<span>Average of {{ cost_note(row) }}.</span>{% endif %}{% if row.cost_repriced %}<span>Repriced at list: recorded before list-price accounting, so recomputed from the audited per-request tokens at the model's catalog list rates.</span>{% endif %}</span></span>{% else %}<span class="withheld has-tip" tabindex="0">—<span class="tip" role="tooltip">{% for cell in row.cells %}<span>{{ cell.difficulty }} · {{ cell.repository }}: {{ cell.cost_reason }}</span>{% endfor %}</span></span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if chart.judge_categories %}
+  <figure class="judge-categories" id="judge-categories" aria-labelledby="judge-categories-title">
+    <figcaption>
+      <h3 id="judge-categories-title">LLM judge categories</h3>
+      <p>Mean blinded rating per rubric category, 1-5 (higher is better), over every stage of every task. Shading runs from the lowest to the highest rating in this table. * = the judge rated that category on only some stages.</p>
+    </figcaption>
+    <div class="judge-categories-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Model</th>
+            {% for column in chart.judge_categories %}<th scope="col">{{ column.label }}</th>{% endfor %}
+            <th scope="col">Judge <small>0-100</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in chart.rows if row.judge_categories %}
+          <tr>
+            <th scope="row">{{ row.model }} <span class="effort">{{ row.effort }}</span></th>
+            {% for column in chart.judge_categories %}
+            {% set category = row.judge_categories.get(column.name) %}
+            {% if category and category.level is not none %}
+            <td class="judge-level" style="--v: {{ category.shade }}">{% if category.assessed < category.stages %}<span class="has-tip" tabindex="0">{{ '%.1f'|format(category.level) }}<sup aria-hidden="true">*</sup><span class="tip" role="tooltip">Assessed on {{ category.assessed }} of {{ category.stages }} stages; the judge left the rest unrated.</span></span>{% else %}{{ '%.1f'|format(category.level) }}{% endif %}</td>
+            {% else %}
+            <td class="judge-level"><span class="withheld" title="Not assessed on any stage: the rubric requires the judge to abstain on test clarity when the agent wrote no tests">n/a</span></td>
+            {% endif %}
+            {% endfor %}
+            <td class="judge-total">{{ number(row.judge_100) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% set withheld = chart.rows|rejectattr("judge_categories")|list %}
+    {% if withheld %}<p class="judge-categories-note">Not shown ({{ withheld|length }}): {% for row in withheld %}{{ row.model }} {{ row.effort }}{% if not loop.last %}, {% endif %}{% endfor %}. At least one stage has no judge score (run failed, timed out or not run).</p>{% endif %}
+  </figure>
+  {% endif %}
+  {% else %}
+  <p class="empty">No runs on the current tasks yet. Earlier runs are listed below.</p>
+  {% endif %}
+  <details class="help">
+    <summary>How to read this chart</summary>
+    <ul>
+      <li>One row per model and effort, using its latest whole run on each task family, even when that newer run fails. TinyDB v5/v6 share a slot only because v6 is a diagnostic-only evaluator correction; original report identities remain intact. Experimental, AI-only runs; not a ranking claim.</li>
+      <li>A task passes when every stage passes its new-behavior checks and keeps earlier regression checks passing. Hover or focus a mark for stage checks.</li>
+      <li>Deterministic (analyzer metrics) and LLM judge (blinded rating) are 0-100 code-quality scores shown for every stage, passing or not. Quality combines them 50/50 and counts only when every task passes.</li>
+      <li>Score vs. cost plots each row once per score (Combined, Tasks passed, Deterministic, LLM judge; pick with the tabs) against its average API-equivalent agent cost per task at catalog list price, from the run's retained broker accounting (judge cost excluded; log scale). Combined is the LLM judge score minus a tenth of the deterministic shortfall from bench scoring v0.4 (80% judge and 20% deterministic in v0.3, 50% each before) for every stage with both, passing or not. Each model has one colour and its efforts are joined in effort order. Runs recorded before list-price accounting are repriced at list from their audited per-request token counts (cache reads at the cache-read rate, the higher tier above 272k prompt tokens) and marked "repriced at list". A row without the selected score or any cost is not plotted. A task without retained accounting is left out of the cost average and noted, never counted as zero. Hover or focus a diamond for its per-task results and costs.</li>
+      <li>Missing values are withheld, never zero. Golden reference solutions are not charted.</li>
+    </ul>
+    <a href="/docs/scoring">Scoring and limitations ↗</a>
+  </details>
+</section>
+{% if chart.history %}
+<section class="history" id="repository-history" aria-labelledby="history-heading">
+  <details>
+    <summary><h2 id="history-heading">Earlier runs · {{ chart.history|length }}</h2><span>Passed runs on older task revisions and superseded passed runs; not comparable with the chart. Earlier failed or unscored runs are archived.</span></summary>
+    <div class="table-scroll">
+    <table class="history-table">
+      <thead><tr><th scope="col">Task</th><th scope="col">Model</th><th scope="col">Stage</th><th scope="col">Result</th><th scope="col">Quality</th></tr></thead>
+      <tbody>
+      {% for row in chart.history %}
+        <tr data-report-id="{{ row.report_id }}" data-correctness="{{ row.correctness }}">
+          <th scope="row"><a href="{{ row.report_href }}">{{ row.label }}</a><span class="muted"> · {{ row.task_id.rsplit("-", 1)[-1] }}</span></th>
+          <td>{{ row.model }} <span class="effort">{{ row.effort }}</span></td>
+          <td>{{ row.stage_id }}</td>
+          <td><span class="result result-{{ row.correctness }}">{{ row.correctness|capitalize }}</span>{% if row.attempts > 1 %} <span class="muted">{{ row.attempts_passed }}/{{ row.attempts }} attempts</span>{% endif %}{% if row.checks_total is not none %} <span class="muted">{{ row.checks_passed }}/{{ row.checks_total }} checks</span>{% endif %}{% if row.false_pass[1] %} <span class="muted">{{ row.false_pass[0] }}/{{ row.false_pass[1] }} false pass</span>{% endif %}</td>
+          <td>{% if row.final_100 is not none %}{{ number(row.final_100) }}{% else %}<span class="withheld has-tip" tabindex="0">—<span class="tip" role="tooltip">{{ row.final_reason_text or "Quality composite withheld" }}</span></span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </details>
+</section>
+{% endif %}

@@ -1,0 +1,150 @@
+{
+  "configuration": {
+    "analyzer_name": "factoryflowbench-core-static",
+    "analyzer_version": "1.0.0",
+    "calibration_ids": [],
+    "classification_profile_id": "ffb:core-calibration-profile:sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "id": "ffb:core-analysis-configuration:sha256:2f86be5123aeac478083ac8ceda065f5aaf5fac4779d43b2a214c173b655f41a",
+    "record_kind": "core-analysis-configuration",
+    "rules": [
+      "metadata-first",
+      "no-fallback"
+    ],
+    "schema_version": "1.0.0"
+  },
+  "expected": {
+    "configuration_id": "ffb:core-analysis-configuration:sha256:2f86be5123aeac478083ac8ceda065f5aaf5fac4779d43b2a214c173b655f41a",
+    "input_set_id": "ffb:core-analysis-input:sha256:a71c7765de35d04dfc298bed41d33f14ec86ba5f5142c587271d33491853b91e"
+  },
+  "outcome": {
+    "gate_snapshot": {
+      "correctness": true,
+      "eligibility": "eligible",
+      "maintainability_acceptance": "not_evaluated",
+      "retention": "retained",
+      "safety": true
+    },
+    "id": "ffb:treatment-outcome:sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "retention_status": "retained"
+  },
+  "record_kind": "core-retained-outcome-manifest",
+  "schema_version": "1.0.0",
+  "sources": {
+    "broker_audit": {
+      "artifact_id": "ffb:evidence-artifact:sha256:06fa6655760f61c300650b0cfb2b7bff8df1189dabc4b81fac0a169d92587dde",
+      "content_digest": "sha256:127c4fbcc699c3d7d66e5de5434546acd4e276095144651d752b534093aa71fd",
+      "disposition": {
+        "reason": "retained exact bytes",
+        "state": "observed"
+      },
+      "limitations": [],
+      "logical_path": "artifacts/broker-audit.json",
+      "relationship": "retained_for",
+      "source_class": "broker_audit",
+      "validation_status": "valid"
+    },
+    "controller_summary": {
+      "artifact_id": "ffb:evidence-artifact:sha256:b81a94845611242fc53143ae41fb0ffc32a145e4059e924ed3ba13d5d4c70c99",
+      "content_digest": "sha256:0e68c8a97d5965490fb270a9e59503b4d8502eb839f06bed140fa7b68f01244c",
+      "disposition": {
+        "reason": "retained exact bytes",
+        "state": "observed"
+      },
+      "limitations": [],
+      "logical_path": "artifacts/controller-summary.json",
+      "relationship": "retained_for",
+      "source_class": "controller_summary",
+      "validation_status": "valid"
+    },
+    "final_workspace": {
+      "artifact_id": "ffb:evidence-artifact:sha256:c8c1a7dfe05d1973d2ece406b61f7eb3d53fab88b0a5bfdec2491a659748224c",
+      "content_digest": "sha256:cde2fcf25a031fad5a4db02085794914dc22b12ada1c8fc88fe0a3bcaa01261a",
+      "disposition": {
+        "reason": "retained exact bytes",
+        "state": "observed"
+      },
+      "limitations": [],
+      "logical_path": "artifacts/final-workspace.json",
+      "relationship": "retained_for",
+      "source_class": "final_workspace",
+      "validation_status": "valid"
+    },
+    "lifecycle_results": {
+      "artifact_id": "ffb:evidence-artifact:sha256:7ec64d6dad864fe350a24189aa992182b485b3e959deac08eb49390c82908e00",
+      "content_digest": "sha256:019a1712d1babfdd38cad45ff177a21e3909af0185e8e08e5f48686fa1114787",
+      "disposition": {
+        "reason": "retained exact bytes",
+        "state": "observed"
+      },
+      "limitations": [],
+      "logical_path": "artifacts/lifecycle-results.json",
+      "relationship": "retained_for",
+      "source_class": "lifecycle_results",
+      "validation_status": "valid"
+    },
+    "model_patch": {
+      "artifact_id": "ffb:evidence-artifact:sha256:4658a1948c2443e4204ab14ce9ed9fe97d0ee06b32aaf212b203ca528c61d2df",
+      "content_digest": "sha256:ecc46e4854644f394d4b498bdcfedbfc1d09e01a39cf5a546cd376713f4a6ffa",
+      "disposition": {
+        "reason": "retained exact bytes",
+        "state": "observed"
+      },
+      "limitations": [],
+      "logical_path": "artifacts/model.patch",
+      "relationship": "retained_for",
+      "source_class": "model_patch",
+      "validation_status": "valid"
+    },
+    "pristine_baseline": {
+      "artifact_id": "ffb:evidence-artifact:sha256:1a28ab6f46c0361c9f50d9574bdc642b82c251380905be90f67913a12b84f90e",
+      "content_digest": "sha256:34134e231dc66637942f77abdf8823fc83d3e6a27d7894fa0daeb2fdb562eb95",
+      "disposition": {
+        "reason": "retained exact bytes",
+        "state": "observed"
+      },
+      "limitations": [],
+      "logical_path": "artifacts/pristine-baseline.json",
+      "relationship": "retained_for",
+      "source_class": "pristine_baseline",
+      "validation_status": "valid"
+    },
+    "runtime_metadata": {
+      "disposition": {
+        "reason": "runtime metadata was not retained",
+        "state": "unavailable"
+      },
+      "limitations": [
+        "resource coverage is incomplete"
+      ],
+      "relationship": "retained_for",
+      "source_class": "runtime_metadata",
+      "validation_status": "not_validated"
+    },
+    "trajectories": {
+      "artifact_id": "ffb:evidence-artifact:sha256:b0be4e0669862ed84c75118c8fcfafeb03d80f7d9c328fd3e94ee20874d52971",
+      "content_digest": "sha256:061b2b46836d8e0bd77fce42962dfbfb84213db39befcf08686eb7f3cc59d2c9",
+      "disposition": {
+        "reason": "retained exact bytes",
+        "state": "observed"
+      },
+      "limitations": [],
+      "logical_path": "artifacts/trajectory.json",
+      "relationship": "retained_for",
+      "source_class": "trajectories",
+      "validation_status": "valid"
+    },
+    "verifier_results": {
+      "artifact_id": "ffb:evidence-artifact:sha256:8451c94e326a5e6e35fbc87c9cfc123dff6aeeafbdb163510020847ae533b3d9",
+      "content_digest": "sha256:1dab23200f842e79d76c3d98a09b61485b6ff6ab1e6ca5557d29dafb583494ac",
+      "disposition": {
+        "reason": "retained exact bytes",
+        "state": "observed"
+      },
+      "limitations": [],
+      "logical_path": "artifacts/verifier-results.json",
+      "relationship": "retained_for",
+      "source_class": "verifier_results",
+      "validation_status": "valid"
+    }
+  }
+}

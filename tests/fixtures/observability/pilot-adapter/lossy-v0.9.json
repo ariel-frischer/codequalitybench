@@ -1,0 +1,11 @@
+{
+  "artifact_kind": "factoryflowbench-pilot-observation",
+  "schema_version": "0.9.0",
+  "study_name": "invented-pilot-study",
+  "task": "parcel-status-lifecycle",
+  "replicate": "replicate-1",
+  "arm": "direct-workflow",
+  "result_status": "failed",
+  "score": "0",
+  "diagnostic_note": "legacy free-form diagnostic intentionally omitted"
+}

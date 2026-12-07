@@ -1,0 +1,110 @@
+{
+  "$id": "https://factoryflowbench.local/schemas/evidence-artifact-manifest.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Immutable manifest for the exact bytes of one evidence artifact. Terminal package closure is defined by terminal-evidence-package.schema.json and referenced from $defs.",
+  "properties": {
+    "artifact_checksum": {
+      "$ref": "observability-common.schema.json#/$defs/digest",
+      "description": "SHA-256 checksum computed over the artifact's exact bytes."
+    },
+    "byte_size": {
+      "description": "Size of the exact checksummed artifact in bytes.",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "id": {
+      "description": "Kind-qualified immutable identity of this exact artifact form.",
+      "pattern": "^ffb:evidence-artifact:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "logical_path": {
+      "$ref": "observability-common.schema.json#/$defs/logical_path",
+      "description": "Portable repository-relative logical location, never an absolute or host path."
+    },
+    "media_type": {
+      "description": "Internet media type of the exact artifact form.",
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9!#$&^_.+-]+/[A-Za-z0-9!#$&^_.+-]+(?:[ ]*;[ ]*[A-Za-z0-9!#$&^_.+-]+=[^;[:cntrl:]]+)*$",
+      "type": "string"
+    },
+    "policy": {
+      "$ref": "observability-common.schema.json#/$defs/evidence_policy"
+    },
+    "producing_event_id": {
+      "description": "Same-study raw event that produced or captured this artifact.",
+      "pattern": "^ffb:raw-event:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "provenance": {
+      "items": {
+        "$ref": "observability-common.schema.json#/$defs/source_reference"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "record_kind": {
+      "const": "evidence-artifact",
+      "type": "string"
+    },
+    "redaction_provenance": {
+      "additionalProperties": false,
+      "description": "Optional provenance for a redacted artifact form. The source reference identifies a distinct immutable evidence artifact; graph validation rejects self-reference.",
+      "properties": {
+        "source": {
+          "additionalProperties": false,
+          "properties": {
+            "record_id": {
+              "pattern": "^ffb:evidence-artifact:sha256:[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "record_kind": {
+              "const": "evidence-artifact",
+              "type": "string"
+            },
+            "relationship": {
+              "const": "redacts",
+              "type": "string"
+            }
+          },
+          "required": [
+            "record_id",
+            "record_kind",
+            "relationship"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "type": "object"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "type": "string"
+    },
+    "study_id": {
+      "pattern": "^ffb:study:sha256:[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_kind",
+    "id",
+    "study_id",
+    "artifact_checksum",
+    "byte_size",
+    "media_type",
+    "producing_event_id",
+    "provenance",
+    "logical_path",
+    "policy"
+  ],
+  "title": "Evidence Artifact Manifest",
+  "type": "object",
+  "x-integrity": "artifact_checksum and byte_size cover the exact bytes; same-study linkage, checksum consistency, identity recomputation, and distinct redaction source identity are enforced by offline graph validation.",
+  "x-private-terminal-package-profile": "specs/012-promote-medium-study/contracts/terminal-evidence-package.schema.json"
+}

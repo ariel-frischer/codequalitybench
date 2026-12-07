@@ -1,0 +1,105 @@
+{
+  "evaluation_eligible": false,
+  "external_code_copied": false,
+  "id": "ffb:illustrative-mock:sha256:631ea095a574b371a673ce9a3e2c7f59ef3a9c053268a4fa19bed0842883f72f",
+  "illustrative_only": true,
+  "invented_origin": true,
+  "kind": "illustrative_mock",
+  "non_benchmark": true,
+  "non_executable": true,
+  "provenance": {
+    "contamination_review": {
+      "markers": [
+        "ffb-canary-progressive-precedence"
+      ],
+      "status": "invented"
+    },
+    "eligibility_status": "illustrative_only",
+    "external_code_copied": false,
+    "id": "ffb:corpus-provenance:sha256:530d793e5d053451ff918fc509900fa62019f56253532c47b89113835513f048",
+    "license_review": {
+      "notes": "Wholly invented format demonstration.",
+      "status": "not_applicable"
+    },
+    "schema_version": "1.0.0",
+    "source_snapshot_id": "ffb:repository-snapshot:sha256:92f517b745a8bd51acbe79d4f5e450b181bf5281f52ac7f19437701e811a25ec",
+    "source_type": "invented",
+    "transformations": []
+  },
+  "scenario": "An invented library begins with one configuration layer, then receives a sealed future change requiring deterministic precedence among defaults, files, environment values, and explicit arguments.",
+  "schema_version": "1.0.0",
+  "snapshot": {
+    "content_digest": "sha256:f0f476681b891ab2ecd3579e46efdd9f5d56c66ae4d09da5fe3a9a1a82644580",
+    "id": "ffb:repository-snapshot:sha256:92f517b745a8bd51acbe79d4f5e450b181bf5281f52ac7f19437701e811a25ec",
+    "license_disposition": "not_applicable_invented_content",
+    "mutable": false,
+    "repository": null,
+    "revision": "invented:progressive-precedence:v1",
+    "schema_version": "1.0.0",
+    "source_type": "invented"
+  },
+  "stages": [
+    {
+      "checkpoint": "Format-only checkpoint: explicit keys resolve and missing keys report one stable diagnostic.",
+      "cumulative": true,
+      "id": "ffb:trajectory-stage:sha256:4f1553067e9db2f1d2d56e554f204dee1472e2b3ca17a44e0acf65d11334c2d2",
+      "instruction": "Describe a deterministic single-layer configuration lookup contract.",
+      "non_executable": true,
+      "order": 1,
+      "recovery_event": null,
+      "schema_version": "1.0.0",
+      "visibility": "visible"
+    },
+    {
+      "checkpoint": "Format-only checkpoint: explicit > environment > file > default and stage-one regressions remain satisfied.",
+      "cumulative": true,
+      "id": "ffb:trajectory-stage:sha256:f64d5f570f14f2e4c7587fc6046ca40d2119a81438451d99dd90ff17c33b6797",
+      "instruction": "Extend the contract with four-layer precedence while retaining prior behavior.",
+      "non_executable": true,
+      "order": 2,
+      "recovery_event": null,
+      "schema_version": "1.0.0",
+      "visibility": "hidden_future"
+    }
+  ],
+  "task": {
+    "evaluation_eligible": false,
+    "id": "ffb:task:sha256:e7a74ecea0c0615f5a3b98f5c8a7a7f0f427e7df554d93d59726af56f212815c",
+    "implementation_language": null,
+    "kind": "illustrative_mock",
+    "non_executable": true,
+    "provenance_id": "ffb:corpus-provenance:sha256:530d793e5d053451ff918fc509900fa62019f56253532c47b89113835513f048",
+    "schema_version": "1.0.0",
+    "snapshot_id": "ffb:repository-snapshot:sha256:92f517b745a8bd51acbe79d4f5e450b181bf5281f52ac7f19437701e811a25ec",
+    "title": "Illustrative progressive configuration precedence",
+    "trajectory_id": "ffb:trajectory:sha256:038b6d5cca38e09ad1e350443a2bb2aa3eed48b0d776b6967e75328bda748c4b",
+    "verifier_id": "ffb:verifier:sha256:f016acd699c41b60cc381368f94dd1ddbc919282cd1655c9b2c18df1825b1311"
+  },
+  "title": "Illustrative progressive configuration precedence",
+  "trajectory": {
+    "id": "ffb:trajectory:sha256:038b6d5cca38e09ad1e350443a2bb2aa3eed48b0d776b6967e75328bda748c4b",
+    "non_executable": true,
+    "schema_version": "1.0.0",
+    "seed_policy": "explicit_and_immutable",
+    "stages": [
+      "ffb:trajectory-stage:sha256:4f1553067e9db2f1d2d56e554f204dee1472e2b3ca17a44e0acf65d11334c2d2",
+      "ffb:trajectory-stage:sha256:f64d5f570f14f2e4c7587fc6046ca40d2119a81438451d99dd90ff17c33b6797"
+    ],
+    "visibility_policy": "sealed_future_stages"
+  },
+  "verifier": {
+    "determinism_policy": "same_input_same_result",
+    "evidence": [
+      "format_only_checkpoint_descriptions"
+    ],
+    "gate_semantics": [
+      "correctness",
+      "safety",
+      "diagnostic"
+    ],
+    "id": "ffb:verifier:sha256:f016acd699c41b60cc381368f94dd1ddbc919282cd1655c9b2c18df1825b1311",
+    "non_executable": true,
+    "runtime_neutral": true,
+    "schema_version": "1.0.0"
+  }
+}

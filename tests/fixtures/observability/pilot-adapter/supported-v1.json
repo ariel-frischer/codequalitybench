@@ -1,0 +1,13 @@
+{
+  "artifact_kind": "factoryflowbench-pilot-observation",
+  "schema_version": "1.0.0",
+  "study": "invented-pilot-study",
+  "task_lifecycle": "parcel-status-lifecycle",
+  "replicate": "replicate-0",
+  "treatment": "direct-workflow",
+  "attempt": "attempt-0",
+  "status": "completed",
+  "metrics": {
+    "tests_passed": "1"
+  }
+}
