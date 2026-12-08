@@ -4,6 +4,7 @@
   <a href="/studies/{{ study_number }}/runs">All runs of this study</a>
   <a href="/studies/{{ study_number }}">Back to the study</a>
   <a href="/tasks/{{ run.task_id }}">What the task asked for</a>
+  <a href="/studies/{{ study_number }}/runs/{{ run.id }}/run.json" download="{{ run.id }}.json">Download this run's data (JSON)</a>
 </nav>
 <dl class="run-facts" aria-label="Run totals">
   <div><dt>Overall score</dt><dd>{{ "%.1f"|format(run.overall) }}</dd></div>
@@ -51,6 +52,7 @@
     </div>
   </div>
   <h3>What the agent changed</h3>
+  <p><a href="/studies/{{ study_number }}/runs/{{ run.id }}/stage-{{ stage.number }}.patch" download="{{ run.id }}-stage-{{ stage.number }}.patch">Download this stage's change as a patch file</a></p>
   {% for file in stage.files %}
   <details class="diff-file" open>
     <summary><code>{{ file.path }}</code><span class="add-count">+{{ file.added }}</span><span class="del-count">−{{ file.removed }}</span></summary>

@@ -2018,6 +2018,38 @@ def create_app(
             request=request, name="browser_study_run.html", context=context
         )
 
+    # Downloads of what the run page shows, for readers who want to check it
+    # with their own tools. Raw run folders are never served: they hold the
+    # hidden tests, the reference solution and the reviewer's notes.
+    @app.get("/studies/{number}/runs/{run_id}/run.json", name="study_run_data")
+    def study_run_data(request: Request, number: str, run_id: str) -> Any:
+        slug = study_runs_context(request, number)["runs_slug"]
+        run = exported(load_run, slug, run_id)
+        return Response(
+            json.dumps(run, indent=1, ensure_ascii=False),
+            media_type="application/json",
+            headers={"Content-Disposition": f'attachment; filename="{run_id}.json"'},
+        )
+
+    @app.get(
+        "/studies/{number}/runs/{run_id}/stage-{stage}.patch", name="study_run_patch"
+    )
+    def study_run_patch(request: Request, number: str, run_id: str, stage: str) -> Any:
+        slug = study_runs_context(request, number)["runs_slug"]
+        run = exported(load_run, slug, run_id)
+        for item in run["stages"]:
+            if str(item["number"]) == stage:
+                return Response(
+                    item["diff"],
+                    media_type="text/x-diff; charset=utf-8",
+                    headers={
+                        "Content-Disposition": (
+                            f'attachment; filename="{run_id}-stage-{stage}.patch"'
+                        )
+                    },
+                )
+        raise HTTPException(status_code=404, detail="stage not found")
+
     @app.get("/studies/{number}/{page}", response_class=HTMLResponse, name="study_page")
     def study_page(request: Request, number: str, page: str) -> Any:
         from markupsafe import Markup
