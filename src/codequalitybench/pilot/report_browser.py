@@ -1985,7 +1985,8 @@ def create_app(
     @app.get("/studies/{number}/runs", response_class=HTMLResponse, name="study_runs")
     def study_runs(request: Request, number: str) -> Any:
         context = study_runs_context(request, number)
-        runs = exported(load_index, context["runs_slug"])
+        index = exported(load_index, context["runs_slug"])
+        runs = index["runs"]
         tasks: dict[str, list[Any]] = {}
         for run in runs:
             tasks.setdefault(run["task"], []).append(run)
@@ -1994,6 +1995,8 @@ def create_app(
             lede="The code each run wrote and how it scored, so the study's numbers can be checked.",
             tasks=tasks,
             run_count=len(runs),
+            study_note=index.get("note"),
+            scored=any(run["overall"] is not None for run in runs),
         )
         return templates.TemplateResponse(
             request=request, name="browser_study_runs.html", context=context
@@ -2006,13 +2009,15 @@ def create_app(
     )
     def study_run(request: Request, number: str, run_id: str) -> Any:
         context = study_runs_context(request, number)
-        run = exported(load_run, context["runs_slug"], run_id)
+        slug = context["runs_slug"]
+        run = exported(load_run, slug, run_id)
         for stage in run["stages"]:
             stage["files"] = diff_files(stage["diff"])
         context.update(
             title=f"{run['task']} · {run['setup']} · run {run['repeat']}",
             lede="What this run changed at each stage and how it scored.",
             run=run,
+            study_note=exported(load_index, slug).get("note"),
         )
         return templates.TemplateResponse(
             request=request, name="browser_study_run.html", context=context

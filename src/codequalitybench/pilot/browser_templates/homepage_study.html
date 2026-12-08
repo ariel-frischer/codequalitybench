@@ -210,11 +210,13 @@
         </div>
         <p class="lead split-b">{{ study.title }}</p>
       </header>
-      {{ found_body(study, found, "", brief=True) }}
-      <p class="method-link">
+      <p class="method-link method-link--top">
         <a class="btn btn--quiet" href="/studies/{{ study.earlier|length + 1 }}">Full study</a>
         {% if study.runs %}<a class="btn btn--quiet" href="/studies/{{ study.earlier|length + 1 }}/runs">{{ study.runs.label }}</a>{% endif %}
         {% if study.detail %}<a class="btn btn--quiet" href="/studies/{{ study.earlier|length + 1 }}/{{ study.detail.page }}">{{ study.detail.label }}</a>{% endif %}
+      </p>
+      {{ found_body(study, found, "", brief=True) }}
+      <p class="method-link">
         <a class="btn btn--quiet" href="/docs/your-repo">Use it in your repo</a>
       </p>
     </div>

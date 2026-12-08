@@ -6,7 +6,7 @@
   <li class="browse-row">
     <div class="browse-row-main">
       <h2 class="browse-row-title"><a href="/studies/{{ item.number }}">{{ study_icon(item.study.icon) }}{{ item.study.name or item.study.title }}</a></h2>
-      <p class="browse-row-meta">{% if item.study.version %}<span>{{ item.study.version }}</span>{% endif %}<span>{{ item.study.date }}</span>{% if loop.first %}<span>Current</span>{% endif %}</p>
+      <p class="browse-row-meta">{% if item.study.version %}<span>{{ item.study.version }}</span>{% endif %}<span>{{ item.study.date }}</span>{% if loop.first %}<span>Current</span>{% endif %}{% if item.study.runs %}<a href="/studies/{{ item.number }}/runs">{{ item.study.runs.label }}</a>{% endif %}</p>
       {% if item.study.name %}<p class="browse-row-summary">{{ item.study.title }}</p>{% endif %}
       <p class="browse-row-summary">{{ item.study.answer }}</p>
       {% if item.study.changes %}

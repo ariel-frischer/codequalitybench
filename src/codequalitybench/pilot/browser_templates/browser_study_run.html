@@ -7,32 +7,35 @@
   <a href="/studies/{{ study_number }}/runs/{{ run.id }}/run.json" download="{{ run.id }}.json">Download this run's data (JSON)</a>
 </nav>
 <dl class="run-facts" aria-label="Run totals">
-  <div><dt>Overall score</dt><dd>{{ "%.1f"|format(run.overall) }}</dd></div>
+  {% if run.overall is not none %}<div><dt>Overall score</dt><dd>{{ "%.1f"|format(run.overall) }}</dd></div>{% endif %}
   <div><dt>Design score</dt><dd>{{ "%.1f"|format(run.design) }}</dd></div>
-  <div><dt>Automatic checks</dt><dd>{{ "%.1f"|format(run.checks) }}</dd></div>
+  {% if run.checks is not none %}<div><dt>Automatic checks</dt><dd>{{ "%.1f"|format(run.checks) }}</dd></div>{% endif %}
   <div><dt>Stages passed</dt><dd>{{ run.stages_passed }} of {{ run.stage_count }}</dd></div>
-  <div><dt>Cost</dt><dd>${{ "%.2f"|format(run.cost_usd) }}</dd></div>
+  <div><dt>Cost</dt><dd>{% if run.cost_usd is none %}not recorded{% else %}${{ "%.2f"|format(run.cost_usd) }}{% endif %}</dd></div>
   <div><dt>Time</dt><dd>{{ (run.seconds / 60)|round(1) }} min</dd></div>
 </dl>
-<p class="run-note">Scores are out of 100 and each is the average of the stages below. The overall score is the design score minus a tenth of what the automatic checks found. The reviewer's written notes, the hidden tests and the reference solution are not published.</p>
+<p class="run-note">Scores are out of 100 and each is the average of the stages below.{% if run.overall is not none %} The overall score is the design score minus a tenth of what the automatic checks found.{% endif %} The reviewer's written notes, the hidden tests and the reference solution are not published.</p>
+{% if study_note %}<p class="run-note">{{ study_note }}</p>{% endif %}
+{% if run.note %}<p class="run-note">{{ run.note }}</p>{% endif %}
 {% for stage in run.stages %}
 <section class="run-stage" aria-labelledby="stage-{{ stage.number }}">
   <h2 id="stage-{{ stage.number }}">Stage {{ stage.number }}</h2>
   <dl class="run-facts" aria-label="Stage {{ stage.number }} totals">
-    <div><dt>Overall</dt><dd>{{ "%.1f"|format(stage.overall) }}</dd></div>
+    {% if stage.overall is not none %}<div><dt>Overall</dt><dd>{{ "%.1f"|format(stage.overall) }}</dd></div>{% endif %}
     <div><dt>Design</dt><dd>{{ "%.1f"|format(stage.design) }}</dd></div>
-    <div><dt>Automatic checks</dt><dd>{{ "%.1f"|format(stage.checks) }}</dd></div>
-    <div><dt>Cost</dt><dd>${{ "%.2f"|format(stage.cost_usd) }}</dd></div>
+    {% if stage.checks is not none %}<div><dt>Automatic checks</dt><dd>{{ "%.1f"|format(stage.checks) }}</dd></div>{% endif %}
+    <div><dt>Cost</dt><dd>{% if stage.cost_usd is none %}not recorded{% else %}${{ "%.2f"|format(stage.cost_usd) }}{% endif %}</dd></div>
     <div><dt>Requests</dt><dd>{{ stage.requests }}</dd></div>
     <div><dt>Time</dt><dd>{{ (stage.seconds / 60)|round(1) }} min</dd></div>
   </dl>
   <div class="run-stage-grid">
     <div class="data-table-wrap">
       <table class="run-table">
-        <thead><tr><th scope="col">Reviewer rating</th><th scope="col" class="num">Share</th><th scope="col" class="num">Score</th></tr></thead>
+        {% set shares = stage.qualities[0].share is not none %}
+        <thead><tr><th scope="col">Reviewer rating</th>{% if shares %}<th scope="col" class="num">Share</th>{% endif %}<th scope="col" class="num">Score</th></tr></thead>
         <tbody>
           {% for quality in stage.qualities %}
-          <tr><th scope="row">{{ quality.name }}</th><td class="num">{{ quality.share }}%</td><td class="num">{{ "%.1f"|format(quality.score) }}</td></tr>
+          <tr><th scope="row">{{ quality.name }}</th>{% if shares %}<td class="num">{{ quality.share }}%</td>{% endif %}<td class="num">{{ "%.1f"|format(quality.score) }}</td></tr>
           {% endfor %}
         </tbody>
       </table>

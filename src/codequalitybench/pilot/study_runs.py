@@ -72,14 +72,23 @@ def _read(path: Path) -> Any:
         raise RunsError(f"{path} cannot be read: {error}") from error
 
 
-def _mean(values: list[float]) -> float:
-    return sum(values) / len(values)
+def _mean(values: list[float | None]) -> float | None:
+    """The mean, or ``None`` when any stage has no value to average."""
+    known = [value for value in values if value is not None]
+    return sum(known) / len(known) if len(known) == len(values) else None
 
 
-def _design(dimensions: Mapping[str, Any], where: str) -> tuple[float, list[dict]]:
-    """The 0 to 100 design score and its parts from one review's 1 to 5 levels."""
+def _design(
+    dimensions: Mapping[str, Any], where: str, plain: list[str] | None
+) -> tuple[float, list[dict]]:
+    """The 0 to 100 design score and its parts from one review's 1 to 5 levels.
+
+    ``plain`` names the qualities of an older study that averaged them equally;
+    without it the current weights apply.
+    """
+    weights = JUDGE_WEIGHTS if plain is None else dict.fromkeys(plain, Decimal(1))
     qualities, total = [], Decimal(0)
-    for name, weight in JUDGE_WEIGHTS.items():
+    for name, weight in weights.items():
         level = (dimensions.get(name) or {}).get("level")
         if not isinstance(level, (int, float)) or isinstance(level, bool):
             raise RunsError(f"{where} has no rating for {name}")
@@ -87,11 +96,11 @@ def _design(dimensions: Mapping[str, Any], where: str) -> tuple[float, list[dict
         qualities.append(
             {
                 "name": _QUALITY_LABELS[name],
-                "share": int(weight),
+                "share": int(weight) if plain is None else None,
                 "score": round((level - 1) * 25, 1),
             }
         )
-    weighted = total / sum(JUDGE_WEIGHTS.values())
+    weighted = total / sum(weights.values())
     return float((weighted - 1) * 25), qualities
 
 
@@ -114,7 +123,11 @@ def _tests(checks: Mapping[str, Any]) -> list[dict[str, Any]]:
 
 
 def _stage(
-    run_dir: Path, number: int, directory: Path, analyzers: Mapping[str, Any]
+    run_dir: Path,
+    number: int,
+    directory: Path,
+    analyzers: Mapping[str, Any] | None,
+    plain: list[str] | None,
 ) -> dict[str, Any]:
     name = directory.name.split("-", 2)[2]
     result = _read(directory / "result.json")
@@ -125,34 +138,46 @@ def _stage(
     if not isinstance(diff, str) or not diff.strip():
         raise RunsError(f"{review} has no candidate diff")
     design, qualities = _design(
-        _read(review / "response.json")["dimensions"], str(review)
+        _read(review / "response.json")["dimensions"], str(review), plain
     )
-    analyzer = analyzers.get(name)
-    if analyzer is None:
+    # A study from before the automatic checks existed has no scores for them:
+    # its stages carry the review alone, and no overall score.
+    analyzer = None if analyzers is None else analyzers.get(name)
+    if analyzers is not None and analyzer is None:
         raise RunsError(f"no analyzer scores for {run_dir.name} stage {name}")
-    checks = float(analyzer["overall"])
+    checks = None if analyzer is None else float(analyzer["overall"])
     accounting = result["accounting"]
+    # A stage cut off by its limits can end without a recorded cost.
+    cost = accounting["cost_usd"]
     return {
         "number": number,
         "passed": all(c["status"] == "passed" for c in grading["checks"].values()),
         "design": design,
         "checks": checks,
-        "overall": max(0.0, design - float(ANALYZER_PENALTY_SHARE) * (100 - checks)),
+        "overall": None
+        if checks is None
+        else max(0.0, design - float(ANALYZER_PENALTY_SHARE) * (100 - checks)),
         "qualities": qualities,
         "tests": _tests(grading["checks"]),
-        "analyzers": [
+        "analyzers": []
+        if analyzer is None
+        else [
             {"name": label, "score": round(float(analyzer["scores"][key]), 1)}
             for key, label in _ANALYZER_LABELS.items()
             if key in analyzer["scores"]
         ],
-        "cost_usd": float(accounting["cost_usd"]),
+        "cost_usd": None if cost is None else float(cost),
         "requests": int(accounting["request_count"]),
         "seconds": float(result["elapsed_seconds"]),
         "diff": diff,
     }
 
 
-def _run(entry: Mapping[str, Any], analyzer_scores: Mapping[str, Any]) -> dict:
+def _run(
+    entry: Mapping[str, Any],
+    analyzer_scores: Mapping[str, Any] | None,
+    plain: list[str] | None,
+) -> dict:
     if not is_page_slug(entry.get("id")):
         raise RunsError(f"run id {entry.get('id')!r} must be letters, digits, hyphens")
     run_dir = Path(entry["dir"])
@@ -163,7 +188,13 @@ def _run(entry: Mapping[str, Any], analyzer_scores: Mapping[str, Any]) -> dict:
     if not directories:
         raise RunsError(f"{run_dir} has no stage folders")
     stages = [
-        _stage(run_dir, number, directory, analyzer_scores.get(run_dir.name, {}))
+        _stage(
+            run_dir,
+            number,
+            directory,
+            None if analyzer_scores is None else analyzer_scores.get(run_dir.name, {}),
+            plain,
+        )
         for number, directory in enumerate(directories, 1)
     ]
     return {
@@ -177,8 +208,12 @@ def _run(entry: Mapping[str, Any], analyzer_scores: Mapping[str, Any]) -> dict:
         "design": _mean([stage["design"] for stage in stages]),
         "checks": _mean([stage["checks"] for stage in stages]),
         "stages_passed": sum(stage["passed"] for stage in stages),
-        "stage_count": len(stages),
-        "cost_usd": sum(stage["cost_usd"] for stage in stages),
+        # A run cut off early has fewer stage folders than the task has stages.
+        "stage_count": int(entry.get("stage_count", len(stages))),
+        "note": entry.get("note"),
+        "cost_usd": None
+        if any(stage["cost_usd"] is None for stage in stages)
+        else sum(stage["cost_usd"] for stage in stages),
         "requests": sum(stage["requests"] for stage in stages),
         "seconds": sum(stage["seconds"] for stage in stages),
         "stages": stages,
@@ -190,20 +225,28 @@ def export_runs(manifest_path: Path, registry_dir: Path) -> Path:
 
     The manifest is private operator data: ``slug``, ``analyzer_scores`` (a JSON
     file mapping run folder name, then stage name, to ``overall`` and
-    ``scores``) and ``runs``, each ``id``, ``dir``, ``task_id``, ``task``,
-    ``setup`` and ``repeat``.
+    ``scores``; ``null`` for a study that has none), an optional ``note`` shown
+    on every page, an optional ``plain_average`` (the qualities an older study
+    averaged equally), and ``runs``, each ``id``, ``dir``, ``task_id``, ``task``,
+    ``setup`` and ``repeat``, with an optional ``note`` and, for a run cut off
+    early, the task's ``stage_count``.
     """
     manifest = _read(manifest_path)
     slug = manifest.get("slug")
     if not is_page_slug(slug):
         raise RunsError("manifest slug must be letters, digits and hyphens")
-    analyzer_scores = _read(Path(manifest["analyzer_scores"]))
-    runs = [_run(entry, analyzer_scores) for entry in manifest["runs"]]
+    scores_path = manifest.get("analyzer_scores")
+    analyzer_scores = None if scores_path is None else _read(Path(scores_path))
+    plain = manifest.get("plain_average")
+    if plain is not None and not set(plain) <= set(_QUALITY_LABELS):
+        raise RunsError("plain_average must name known qualities")
+    runs = [_run(entry, analyzer_scores, plain) for entry in manifest["runs"]]
     if len({run["id"] for run in runs}) != len(runs):
         raise RunsError("run ids must be unique")
     documents = {f"{run['id']}.json": run for run in runs}
     documents["index.json"] = {
         "schema_version": INDEX_SCHEMA,
+        "note": manifest.get("note"),
         "runs": [{field: run[field] for field in _SUMMARY_FIELDS} for run in runs],
     }
     texts = {
@@ -241,9 +284,12 @@ def _load(registry_dir: Path, slug: str, name: str, schema: str) -> dict[str, An
     return document
 
 
-def load_index(registry_dir: Path, slug: str) -> list[dict[str, Any]]:
-    """Every run of one study, summarized. ``LookupError`` when none is exported."""
-    return _load(registry_dir, slug, "index", INDEX_SCHEMA)["runs"]
+def load_index(registry_dir: Path, slug: str) -> dict[str, Any]:
+    """One study's ``runs``, summarized, and its ``note``.
+
+    ``LookupError`` when none is exported.
+    """
+    return _load(registry_dir, slug, "index", INDEX_SCHEMA)
 
 
 def load_run(registry_dir: Path, slug: str, run_id: str) -> dict[str, Any]:

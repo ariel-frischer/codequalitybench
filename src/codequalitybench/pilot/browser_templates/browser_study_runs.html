@@ -5,23 +5,24 @@
   <a href="/studies">All studies</a>
 </nav>
 <p class="run-note">{{ run_count }} runs. Each page shows the change the agent made at every stage, the reviewer's rating for each quality, test counts, cost and time. The reviewer's written notes, the hidden tests and the reference solutions stay private, because they would give away what each task rewards.</p>
+{% if study_note %}<p class="run-note">{{ study_note }}</p>{% endif %}
 {% for task, runs in tasks.items() %}
 <section class="report-section" aria-labelledby="runs-{{ loop.index }}">
   <h2 id="runs-{{ loop.index }}">{{ task }}</h2>
   <div class="data-table-wrap">
     <table class="run-table">
       <thead>
-        <tr><th scope="col">Run</th><th scope="col" class="num">Overall</th><th scope="col" class="num">Design</th><th scope="col" class="num">Automatic checks</th><th scope="col" class="num">Stages passed</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Time</th></tr>
+        <tr><th scope="col">Run</th>{% if scored %}<th scope="col" class="num">Overall</th>{% endif %}<th scope="col" class="num">Design</th>{% if scored %}<th scope="col" class="num">Automatic checks</th>{% endif %}<th scope="col" class="num">Stages passed</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Time</th></tr>
       </thead>
       <tbody>
         {% for run in runs %}
         <tr>
           <th scope="row"><a href="/studies/{{ study_number }}/runs/{{ run.id }}">{{ run.setup }} · run {{ run.repeat }}</a></th>
-          <td class="num">{{ "%.1f"|format(run.overall) }}</td>
+          {% if scored %}<td class="num">{{ "%.1f"|format(run.overall) }}</td>{% endif %}
           <td class="num">{{ "%.1f"|format(run.design) }}</td>
-          <td class="num">{{ "%.1f"|format(run.checks) }}</td>
+          {% if scored %}<td class="num">{{ "%.1f"|format(run.checks) }}</td>{% endif %}
           <td class="num">{{ run.stages_passed }} of {{ run.stage_count }}</td>
-          <td class="num">${{ "%.2f"|format(run.cost_usd) }}</td>
+          <td class="num">{% if run.cost_usd is none %}not recorded{% else %}${{ "%.2f"|format(run.cost_usd) }}{% endif %}</td>
           <td class="num">{{ (run.seconds / 60)|round(1) }} min</td>
         </tr>
         {% endfor %}

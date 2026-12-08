@@ -268,6 +268,7 @@ td > .strip { display: flex; }
 .method-panels li::before { content: counter(step); color: var(--color-cool); font-family: var(--font-outlier); font-size: var(--text-lg); }
 .method-panels p { max-width: 58ch; }
 .method-link { margin-top: var(--space-xl); }
+.method-link--top { margin: 0 0 var(--space-lg); }
 
 /* evidence */
 .evidence { background: var(--color-paper); border-top: var(--rule-hair) solid var(--color-rule); }

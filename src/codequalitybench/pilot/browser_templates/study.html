@@ -13,13 +13,13 @@
         </div>
         <p class="lead split-b">{{ shown.study.title }}</p>
       </header>
-      {{ found_body(shown.study, shown.found, "") }}
       {% if shown.study.detail or shown.study.runs %}
-      <p class="method-link">
+      <p class="method-link method-link--top">
         {% if shown.study.runs %}<a class="btn btn--quiet" href="/studies/{{ shown.number }}/runs">{{ shown.study.runs.label }}</a>{% endif %}
         {% if shown.study.detail %}<a class="btn btn--quiet" href="/studies/{{ shown.number }}/{{ shown.study.detail.page }}">{{ shown.study.detail.label }}</a>{% endif %}
       </p>
       {% endif %}
+      {{ found_body(shown.study, shown.found, "") }}
       <h2 class="earlier-sub">The evidence</h2>
       {{ evidence_tables(shown.sections) }}
       <h2 class="earlier-sub">What limits these results</h2>
