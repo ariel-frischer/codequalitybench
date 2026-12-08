@@ -37,6 +37,7 @@ _STUDY_FIELDS = {
     "direction",
     "icon",
     "detail",
+    "runs",
     "changes",
     "highlights",
     "scoreboard",
@@ -229,6 +230,14 @@ def _detail(value: object, where: str) -> dict[str, str]:
     }
 
 
+def _runs(value: object, where: str) -> dict[str, str]:
+    """A link to the study's run pages: the files in ``study-runs/<slug>/``."""
+    runs = _fields(value, {"label", "slug"}, where)
+    if not is_page_slug(runs.get("slug")):
+        raise StudyError(f"{where}.slug must use ASCII letters, digits and hyphens")
+    return {"label": _text(runs.get("label"), f"{where}.label"), "slug": runs["slug"]}
+
+
 def _limit(value: object, where: str) -> dict[str, Any]:
     """One limit: plain text, or ``text`` with a ``more`` link to a write-up."""
     if isinstance(value, str):
@@ -343,6 +352,8 @@ def _study(root: Mapping[str, Any], name: str) -> dict[str, Any]:
             _arm(item, f"{name}.arms[{index}]") for index, item in enumerate(arms)
         ]
     study["detail"] = _detail(detail, f"{name}.detail") if detail is not None else None
+    runs = root.get("runs")
+    study["runs"] = _runs(runs, f"{name}.runs") if runs is not None else None
     changes = root.get("changes")
     if changes is not None:
         changes = _items(changes, f"{name}.changes")

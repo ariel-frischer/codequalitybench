@@ -14,8 +14,11 @@
         <p class="lead split-b">{{ shown.study.title }}</p>
       </header>
       {{ found_body(shown.study, shown.found, "") }}
-      {% if shown.study.detail %}
-      <p class="method-link"><a class="btn btn--quiet" href="/studies/{{ shown.number }}/{{ shown.study.detail.page }}">{{ shown.study.detail.label }}</a></p>
+      {% if shown.study.detail or shown.study.runs %}
+      <p class="method-link">
+        {% if shown.study.runs %}<a class="btn btn--quiet" href="/studies/{{ shown.number }}/runs">{{ shown.study.runs.label }}</a>{% endif %}
+        {% if shown.study.detail %}<a class="btn btn--quiet" href="/studies/{{ shown.number }}/{{ shown.study.detail.page }}">{{ shown.study.detail.label }}</a>{% endif %}
+      </p>
       {% endif %}
       <h2 class="earlier-sub">The evidence</h2>
       {{ evidence_tables(shown.sections) }}

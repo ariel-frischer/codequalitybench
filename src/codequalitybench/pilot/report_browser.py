@@ -69,6 +69,12 @@ from codequalitybench.pilot.session_bundle import ARCHIVE_NAME as SESSION_ARCHIV
 from codequalitybench.pilot.session_bundle import INDEX_NAME as SESSION_INDEX_NAME
 from codequalitybench.pilot.session_bundle import read_index as read_session_index
 from codequalitybench.pilot.site_header import STANDALONE_HEADER_CSS, render_site_header
+from codequalitybench.pilot.study_runs import (
+    RunsError,
+    diff_files,
+    load_index,
+    load_run,
+)
 from codequalitybench.pilot.study_view import found_view, glance_items, section_view
 from codequalitybench.pilot.task_report import (
     TaskInputError,
@@ -1951,6 +1957,65 @@ def create_app(
         }
         return templates.TemplateResponse(
             request=request, name="study.html", context=context
+        )
+
+    def study_runs_context(request: Request, number: str) -> dict[str, Any]:
+        shown = numbered_study(number)
+        if shown["runs"] is None:
+            raise HTTPException(status_code=404, detail="study has no run pages")
+        context = base_context(request, current_registry(), current_page="studies")
+        context["chrome"] = site_chrome("studies", report_library=False)
+        context.update(
+            study_number=int(number),
+            study_name=shown["name"] or shown["title"],
+            study_version=shown["version"],
+            runs_slug=shown["runs"]["slug"],
+        )
+        return context
+
+    def exported(load: Any, *args: str) -> Any:
+        try:
+            return load(registry_file.parent, *args)
+        except LookupError:
+            raise HTTPException(status_code=404, detail="run not found") from None
+        except RunsError as error:
+            raise HTTPException(status_code=500, detail=str(error)) from error
+
+    # Registered before /studies/{number}/{page}, which would otherwise take "runs".
+    @app.get("/studies/{number}/runs", response_class=HTMLResponse, name="study_runs")
+    def study_runs(request: Request, number: str) -> Any:
+        context = study_runs_context(request, number)
+        runs = exported(load_index, context["runs_slug"])
+        tasks: dict[str, list[Any]] = {}
+        for run in runs:
+            tasks.setdefault(run["task"], []).append(run)
+        context.update(
+            title=f"Every run of {context['study_name']}",
+            lede="The code each run wrote and how it scored, so the study's numbers can be checked.",
+            tasks=tasks,
+            run_count=len(runs),
+        )
+        return templates.TemplateResponse(
+            request=request, name="browser_study_runs.html", context=context
+        )
+
+    @app.get(
+        "/studies/{number}/runs/{run_id}",
+        response_class=HTMLResponse,
+        name="study_run",
+    )
+    def study_run(request: Request, number: str, run_id: str) -> Any:
+        context = study_runs_context(request, number)
+        run = exported(load_run, context["runs_slug"], run_id)
+        for stage in run["stages"]:
+            stage["files"] = diff_files(stage["diff"])
+        context.update(
+            title=f"{run['task']} · {run['setup']} · run {run['repeat']}",
+            lede="What this run changed at each stage and how it scored.",
+            run=run,
+        )
+        return templates.TemplateResponse(
+            request=request, name="browser_study_run.html", context=context
         )
 
     @app.get("/studies/{number}/{page}", response_class=HTMLResponse, name="study_page")

@@ -1,0 +1,33 @@
+{% extends "browser_base.html" %}
+{% block content %}
+<nav aria-label="Study" class="browser-actions">
+  <a href="/studies/{{ study_number }}">Back to the study</a>
+  <a href="/studies">All studies</a>
+</nav>
+<p class="run-note">{{ run_count }} runs. Each page shows the change the agent made at every stage, the reviewer's rating for each quality, test counts, cost and time. The reviewer's written notes, the hidden tests and the reference solutions stay private, because they would give away what each task rewards.</p>
+{% for task, runs in tasks.items() %}
+<section class="report-section" aria-labelledby="runs-{{ loop.index }}">
+  <h2 id="runs-{{ loop.index }}">{{ task }}</h2>
+  <div class="data-table-wrap">
+    <table class="run-table">
+      <thead>
+        <tr><th scope="col">Run</th><th scope="col" class="num">Overall</th><th scope="col" class="num">Design</th><th scope="col" class="num">Automatic checks</th><th scope="col" class="num">Stages passed</th><th scope="col" class="num">Cost</th><th scope="col" class="num">Time</th></tr>
+      </thead>
+      <tbody>
+        {% for run in runs %}
+        <tr>
+          <th scope="row"><a href="/studies/{{ study_number }}/runs/{{ run.id }}">{{ run.setup }} · run {{ run.repeat }}</a></th>
+          <td class="num">{{ "%.1f"|format(run.overall) }}</td>
+          <td class="num">{{ "%.1f"|format(run.design) }}</td>
+          <td class="num">{{ "%.1f"|format(run.checks) }}</td>
+          <td class="num">{{ run.stages_passed }} of {{ run.stage_count }}</td>
+          <td class="num">${{ "%.2f"|format(run.cost_usd) }}</td>
+          <td class="num">{{ (run.seconds / 60)|round(1) }} min</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endfor %}
+{% endblock %}
