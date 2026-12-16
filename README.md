@@ -22,18 +22,19 @@ code works and how well it is designed.
 In [v0.6](https://codequalitybench.pages.dev/studies/5), Astra made three
 successive changes in each of five repositories. We rated the last change
 and counted coding tokens across all three changes, including work from v0.5.
-After finding bugs in the Rich and WebSockets reference solutions, we
-limited this comparison to TinyDB, Click and h11.
+After fixing the Rich and WebSockets reference solutions, we had Astra
+review all eight affected submissions again. All five tasks count equally.
 
 | Setup | Mean design / 100 | Coding tokens |
 | --- | ---: | ---: |
-| Plain | 97.250 | 662,949 |
-| [Names-8](benchmarks/instruction-sets/principles-names-8.md) | 97.333 | 660,111 |
-| [Book-3](benchmarks/instruction-sets/principles-book-rules.md) | 97.333 | 802,885 |
-| [Book-8](benchmarks/instruction-sets/principles-book-rules-8.md) | 97.583 | 691,858 |
+| Plain | 93.825 | 929,086 |
+| [Names-8](benchmarks/instruction-sets/principles-names-8.md) | 97.425 | 945,489 |
+| [Book-3](benchmarks/instruction-sets/principles-book-rules.md) | 92.700 | 1,164,209 |
+| [Book-8](benchmarks/instruction-sets/principles-book-rules-8.md) | 93.925 | 983,116 |
 
 **No clear winner.** Names-8 is a practical starting point: short, easy to
-maintain and close to Plain in token use. In [v0.5](https://codequalitybench.pages.dev/studies/4),
+maintain and close to Plain in token use. Its 3.60-point lead over Plain
+shrinks to 0.47 without WebSockets. In [v0.5](https://codequalitybench.pages.dev/studies/4),
 Names-8 beat Plain on four of eight follow-ups and lost four.
 The longer prompts did not consistently justify their extra tokens.
 

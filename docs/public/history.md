@@ -4,7 +4,7 @@
 
 In v0.5, 22 of 27 first changes scored at least 99. Would a third request expose design decisions that looked fine at first? We extended three tasks, added two repositories and let reviewers test their suspicions.
 
-**Scoring:** One blind design rating out of 100 for the final change. No analyzer penalty. The post-audit comparison gives each retained repository equal weight.
+**Scoring:** One blind Astra design rating out of 100 for the final change. No analyzer penalty. All five repositories count equally, using corrected references for Rich and WebSockets.
 
 ### What changed in the experiment
 
@@ -36,11 +36,21 @@ cannot be attributed to the third request alone.
 
 ### How to read the results
 
-**Post-audit finding: no clear winner.** We excluded Rich and WebSockets
-across all setups because their reference solutions had bugs. Across
-TinyDB, Click and h11 the four design means are within a third of a point.
-Names-8 is a practical starting point because it is short and used about
-as many tokens as Plain. See the four-way comparison below.
+**Post-audit finding: no clear winner.** Names-8 led Plain by 3.60 points
+on average. Without WebSockets that gap was 0.47 points. Names-8 is a
+practical starting point because it is short and used only 1.8% more
+coding tokens than Plain.
+
+We temporarily left out Rich and WebSockets after finding bugs in our
+reference solutions. We restored both after checking the frozen code and
+PR descriptions and obtaining corrected-reference Astra reviews for all
+eight submissions. No coding runs were repeated.
+
+| Post-audit design | Plain | Names-8 | Book-3 | Book-8 |
+| --- | ---: | ---: | ---: | ---: |
+| Rich | 96.500 | 98.125 | 98.000 | 98.125 |
+| WebSockets | 80.875 | 97.000 | 73.500 | 78.750 |
+| Mean across all five | 93.825 | 97.425 | 92.700 | 93.925 |
 
 ### Original review record, before the audit
 
@@ -73,8 +83,9 @@ They exclude reviews and PR writing. We counted the eight complete pairs
 per setup in v0.5 and excluded reused stages from v0.6. The differences
 include changes in what the agent chose to do. They are not billing estimates.
 
-Book-8 led Names-8 by 0.97 points on v0.5 follow-ups and 0.25 points
-on the three retained v0.6 tasks. That small gap makes it hard to argue for routinely
+Book-8 led Names-8 by 0.97 points on v0.5 follow-ups but trailed by
+3.50 on the five v0.6 tasks. Without WebSockets Book-8 led by 0.19.
+That sensitivity makes it hard to argue for routinely
 adding 40 rules. It also leaves open whether specific rules help on harder
 tasks. These studies share submissions, so they aren't independent repeats.
 
@@ -101,8 +112,9 @@ to an empty tuple even though the API only required iteration.
 Both Astra columns use the same GPT-6.3 Astra model at medium effort.
 The first review used the original WebSockets reference solution. After we
 fixed its handling of single-use header overrides, we asked fresh Astra and
-Fable 5.2 sessions to rate the same submissions independently. None of
-these WebSockets reviews contribute to the post-audit averages.
+Fable 5.2 sessions to rate the same submissions independently. Only the
+Astra rechecks contribute to the post-audit WebSockets scores. We later
+added the Astra review of Book-3, which Fable did not rate.
 
 | WebSockets design rating | Astra · first review | Astra · recheck | Fable · recheck |
 | --- | ---: | ---: | ---: |
@@ -115,8 +127,8 @@ results and the same PR description. They chose their own probes. Astra
 rewarded Names-8 for centralizing header processing. Fable preferred Book-8
 for using public methods rather than calling another module's private helper.
 It noticed the comparison but did not reproduce the failure. The reviewers
-disagreed on design even with the same reference. These retrospective
-checks and ratings do not replace the original results.
+disagreed on design even with the same reference. The original ratings
+remain in the audit record. The later tests did not change the original gates.
 
 ### Supplemental Book-3 runs
 
@@ -126,12 +138,12 @@ We used the original v0.6 tests, references and Astra review method.
 All 15 coding stages passed. The later WebSockets tests caught both the
 removal comparison and the loss of header overrides from a shared iterator.
 
-| Setup | Design mean, three retained tasks | Coding tokens, all five tasks |
+| Setup | Design mean, all five tasks | Coding tokens, all five tasks |
 | --- | ---: | ---: |
-| Plain | 97.250 | 929,086 |
-| Names-8 | 97.333 | 945,489 |
-| Book-3 | 97.333 | 1,164,209 |
-| Book-8 | 97.583 | 983,116 |
+| Plain | 93.825 | 929,086 |
+| Names-8 | 97.425 | 945,489 |
+| Book-3 | 92.700 | 1,164,209 |
+| Book-8 | 93.925 | 983,116 |
 
 These totals include the earlier stages carried over from v0.5. Book-3
 used 23.1% more coding tokens than Names-8 across all five tasks.

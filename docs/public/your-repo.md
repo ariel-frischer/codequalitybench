@@ -7,9 +7,9 @@ that the agent needs them.
 
 ## GPT-6.3 Astra: eight names
 
-There was no clear winner in v0.6. We excluded Rich and WebSockets after
-finding bugs in our reference solutions. On the other three tasks Names-8
-used slightly fewer tokens than Plain and scored 97.33 against 97.25.
+There was no clear winner in v0.6. With corrected references for Rich
+and WebSockets, Names-8 led Plain by 3.60 points across five tasks and
+used 1.8% more coding tokens. Without WebSockets the lead was just 0.47.
 In v0.5, Names-8 won four of
 eight follow-ups and lost four. We prefer this short reminder because the
 longer rules cost more tokens without a consistent advantage.
