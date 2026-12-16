@@ -38,6 +38,8 @@ provider, effort and limits and differ only in instruction set. A run without
 | `principles` | Three general design principles, each stated with its own exception: single source of truth (DRY), information hiding, YAGNI. |
 | `principles-why` | The same three principles as `principles`, named (DRY, information hiding, YAGNI) and each with the reason behind it. |
 | `principles-book-rules` | The three principles with their reasons, each followed by five working rules taken from published authors (Hunt and Thomas, Fowler, Metz, Abramov, Parnas, Bloch, Ousterhout). |
+| `principles-names-8` | Eight principle names only, in the same order as Book-8. |
+| `principles-book-rules-8` | The same eight principles, each with its rationale and five concrete rules. |
 
 The first two are short starters written to exercise the mechanism. None is
 calibrated, and no run has compared them yet.

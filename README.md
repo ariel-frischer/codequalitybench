@@ -17,6 +17,37 @@ code works and how well it is designed.
 
 ## What we learned so far
 
+### GPT-6.3 Astra: start with eight names
+
+In [v0.6](https://codequalitybench.pages.dev/studies/5), Astra made three
+successive changes in each of five repositories. We rated the last change
+and counted coding tokens across all three changes, including work from v0.5.
+After finding bugs in the Rich and WebSockets reference solutions, we
+limited this comparison to TinyDB, Click and h11.
+
+| Setup | Mean design / 100 | Coding tokens |
+| --- | ---: | ---: |
+| Plain | 97.250 | 662,949 |
+| [Names-8](benchmarks/instruction-sets/principles-names-8.md) | 97.333 | 660,111 |
+| [Book-3](benchmarks/instruction-sets/principles-book-rules.md) | 97.333 | 802,885 |
+| [Book-8](benchmarks/instruction-sets/principles-book-rules-8.md) | 97.583 | 691,858 |
+
+**No clear winner.** Names-8 is a practical starting point: short, easy to
+maintain and close to Plain in token use. In [v0.5](https://codequalitybench.pages.dev/studies/4),
+Names-8 beat Plain on four of eight follow-ups and lost four.
+The longer prompts did not consistently justify their extra tokens.
+
+One run per setup per task in v0.6 leaves plenty of uncertainty. Book-3
+ran later, and Click Plain used a supplemental rating. All stages passed
+the original tests. Later WebSockets tests found defects in both book
+setups. See the [scoring notes](docs/public/scoring.md) for the reference
+corrections and independent reviews, or [copy a starting prompt](docs/public/your-repo.md).
+
+### Claude Opus 5.5: three principles with reasons
+
+We did not test Names-8 with Opus. The tasks and scoring also differed
+from the Astra studies, so compare setups within each study.
+
 Claude Opus 5.5 at medium effort, in Claude Code, did three multi-stage tasks
 three times each in three setups (27 runs). Every stage passed its hidden
 tests, so the setups differ only in design quality, out of 100:
@@ -46,16 +77,14 @@ the limits.
 
 ## What we want to run next
 
-Each limit above is a pilot we have not been able to pay for:
+These are plans, not results:
 
-1. Does thinking longer do the same job as a principles file?
-2. A fourth principle, aimed at the weakest quality.
-3. A repository the rules have never seen.
+1. How much does a review vary when the same model reviews the same code twice?
+2. Does thinking longer do the same job as a principles file?
+3. Can the reviewer spot a weaker design in working code?
 4. The model or harness you care about.
-5. Is the reviewer right? A second review of every stage, and people rating a
-   sample.
-6. A larger task in place of the noisiest one.
-7. Tasks closer to real work: changes taken from real project history, bug
+5. How do human maintainers rate the same changes?
+6. Tasks closer to real work: changes taken from real project history, bug
    fixes and core changes as well as features, and later stages that depend on
    the design of earlier ones.
 
