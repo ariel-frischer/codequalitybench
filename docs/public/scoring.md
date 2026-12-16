@@ -135,6 +135,22 @@ explains each version's formula and any corrections.
 - **Cost is the list price** of the tokens used, not what a subscription was
   billed.
 
+### API cost estimates
+
+Both estimates price the same coding requests in USD. **No cache** prices
+all input at the regular rate. **With cache** uses the recorded mix of
+regular input, cache reads and cache writes, including write premiums.
+Both include output once. Neither includes PR writing or reviews.
+
+**Cache hit rate** is cached input divided by all input across the
+requests, not the percentage of requests with a hit. A partial subtotal
+counts only stages with usage records. Missing usage is not zero cost.
+
+We use historical list rates, not live quotes or subscription bills.
+For example, Astra 6.3 cost $8 per million regular input tokens, $0.40
+per million cached reads and $40 per million output tokens. Opus 5.5
+cache writes varied by duration. DeepSeek rates varied by run.
+
 ### What the tasks cannot show yet
 
 The current tasks are small feature additions in well-kept Python libraries,

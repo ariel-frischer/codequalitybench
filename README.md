@@ -32,9 +32,11 @@ review all eight affected submissions again. All five tasks count equally.
 | [Book-3](benchmarks/instruction-sets/principles-book-rules.md) | 92.700 | 1,164,209 |
 | [Book-8](benchmarks/instruction-sets/principles-book-rules-8.md) | 93.925 | 983,116 |
 
-**No clear winner.** Names-8 is a practical starting point: short, easy to
+**Names-8 scored highest.** It is a practical starting point: short, easy to
 maintain and close to Plain in token use. Its 3.60-point lead over Plain
-shrinks to 0.47 without WebSockets. In [v0.5](https://codequalitybench.pages.dev/studies/4),
+shrinks to 0.47 without WebSockets. In [four fresh WebSockets runs per setup](https://codequalitybench.pages.dev/studies/5#websockets-repeats),
+Plain averaged 95.81 versus 83.34 for Names-8. Both passed all four times.
+In [v0.5](https://codequalitybench.pages.dev/studies/4),
 Names-8 beat Plain on four of eight follow-ups and lost four.
 The longer prompts did not consistently justify their extra tokens.
 

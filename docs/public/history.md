@@ -1,6 +1,6 @@
 # Benchmark history
 
-## v0.6: A third change across five repositories
+## v0.6: Eight Names or Forty Rules?
 
 In v0.5, 22 of 27 first changes scored at least 99. Would a third request expose design decisions that looked fine at first? We extended three tasks, added two repositories and let reviewers test their suspicions.
 
@@ -21,22 +21,77 @@ overlays and trailer policies across requests. That makes 27 new coding
 stages: nine continuations plus 18 fresh stages. All 27 passed the cumulative
 correctness checks.
 
-**Why 15 initial reviews?** We rated the final change for each repository and setup,
-not every intermediate step. After coding froze, a separate Astra session
-wrote a PR description. The reviewer saw that description and could inspect
-the frozen repository, run visible tests and write temporary Python checks
-in an isolated sandbox. It did not see the assigned guidance or previous
-ratings. Diagnostics informed the review but could not change the official
-test result. We kept rubric v4 and tracked maintenance effort separately.
+**Why 15 initial reviews?** We rated only the final change for each of
+five repositories and three initial setups. We kept rubric v4 and tracked
+maintenance effort separately.
 
-In v0.5 the PR description was a separate experiment. Here it became part
-of the main review. We also let the reviewer investigate the code instead
-of relying solely on a prepared packet. That means a change in scores
-cannot be attributed to the third request alone.
+### Why every review now includes PR.md
+
+In v0.5 we tested whether a pull request description changed the rating.
+In v0.6 we included `PR.md` in every design review to make the process
+more like reviewing a pull request. It gives the reviewer a summary of
+the intended change and specific claims to check against the code.
+We chose it for that context. The earlier experiment did not establish
+that it made ratings more accurate.
+
+After coding froze, a separate Astra session wrote `PR.md`. Reviewers
+treated it as unverified context. The corrected-reference reviews reused
+the same descriptions and code.
+
+### Why we switched to agentic review
+
+In v0.5 we chose what to put in front of the reviewer and asked for a
+score in one pass. If the diff raised a question, the reviewer had no
+way to follow up. Adding more code to the prompt still meant guessing
+which files would matter.
+
+In v0.6 each reviewer gets its own session with the frozen repository.
+It starts with the diff, chooses which files to read and follows calls
+into other parts of the code. It can run visible tests or write a small
+Python check to see whether a suspected bug actually occurs. It gets
+the results back and can investigate further before giving a score.
+
+We tried both approaches on the two largest completed follow-up changes
+from each of the three v0.5 repositories. Both reviews had the same PR
+description. Across those six changes, Astra used **53% fewer review
+tokens** with tools: 176,937 versus 376,122. In two TinyDB submissions,
+a custom iterator reproduced an ordering difference that a fixed review
+had already flagged as a risk.
+
+We switched because reviewers could test a suspicion and used fewer
+tokens in this pilot. We did not establish that their ratings were more
+accurate. We selected large changes and changed the tools, repository
+context and review process together.
+
+The reviewer worked in an isolated sandbox without seeing the assigned
+guidance or previous ratings. Its checks informed the design rating but
+could not change the official test result.
+
+Because we changed both the review process and the number of coding
+stages, we cannot attribute a score difference to the third request alone.
+
+### WebSockets replication: the lead reversed
+
+We picked WebSockets after seeing the largest gap. On the original code,
+Names-8 scored 97.000 and Plain 80.875. In four fresh runs per setup,
+Plain averaged 95.81 and Names-8 averaged 83.34. Both passed all four times.
+The original lead did not hold up.
+
+We varied the order of the four setups across rounds. Each run started
+from the same source and used the original three prompts, Astra 6.3 at
+medium effort, mini-SWE-agent and the strengthened tests. Each passing
+final change received a fresh PR-assisted review against the corrected
+reference. Of 48 stages, 45 passed. Two Book-3 runs lost overrides when
+layers shared a cursor. One Book-8 run assumed the names to remove
+supported comparison. All three failed at the last stage.
+
+These [WebSockets repeats](https://codequalitybench.pages.dev/studies/5#websockets-repeats)
+stay separate from the original five-repository comparison. Ratings
+average only passing runs. Costs include failed attempts.
 
 ### How to read the results
 
-**Post-audit finding: no clear winner.** Names-8 led Plain by 3.60 points
+**Post-audit finding: Names-8 scored highest.** It led Plain by 3.60 points
 on average. Without WebSockets that gap was 0.47 points. Names-8 is a
 practical starting point because it is short and used only 1.8% more
 coding tokens than Plain.
@@ -180,9 +235,10 @@ The initial ratings leave little room to improve: 22 of 27 reached 99/100.
 Book-8 led Plain by 1.55 points on follow-ups before rounding. With only
 three tasks, that does not establish an advantage.
 
-### Did PR context change the judgment?
+### First experiment with PR.md
 
-Separate Astra sessions rated all 51 passing stages,
+Would the same code get a different rating if the reviewer also read
+a pull request description? Separate Astra sessions rated all 51 passing stages,
 including the three initial submissions without follow-ups. The primary
 reviewer saw neither the guidance nor the PR. A second review added a PR
 description reconstructed after coding froze. The mean went from 96.66 to
