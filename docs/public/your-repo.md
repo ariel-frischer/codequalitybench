@@ -1,36 +1,30 @@
 # Use it in your repo
 
-**GPT-6.3 Astra:** start with eight principle names in `AGENTS.md`.
-**Claude Opus 5.5:** try three principles with reasons in `CLAUDE.md`.
-Choose one starting point. Add repository rules only when you have evidence
-that the agent needs them.
+Give the agent a clear task. Use repository instructions for things it
+would struggle to discover, like a compatibility promise or a required
+test command. Our results suggest different starting points by model.
 
-## GPT-6.3 Astra: eight names
+## GPT-6.3 Astra: start with the task alone
 
-Names-8 had the highest design mean in v0.6. With corrected references for Rich
-and WebSockets, Names-8 led Plain by 3.60 points across five tasks and
-used 1.8% more coding tokens. Without WebSockets the lead was just 0.47.
-In [four fresh WebSockets runs per setup](https://codequalitybench.pages.dev/studies/5#websockets-repeats),
-Plain averaged 95.81 versus 83.34 for Names-8. Both passed every time.
-If you already get good results with just the task, keep that as your baseline.
-In v0.5, Names-8 won four of
-eight follow-ups and lost four. We prefer this short reminder because the
-longer rules cost more tokens without a consistent advantage.
+Skip the generic design checklist in `AGENTS.md`. Tell Astra what should
+change, what must keep working and how to check the result. For example:
 
 ```markdown
-The task's instructions take precedence.
-
-Follow these eight design principles:
-
-- Single source of truth (DRY)
-- Information hiding
-- YAGNI
-- Low coupling, high cohesion
-- Readable and consistent
-- Fail fast, never silently
-- Composition over inheritance
-- Stay changeable through tests
+Add CSV export to the reports command. Keep JSON as the default because
+the nightly import depends on it. Test both formats with an empty report
+and a report containing commas in field values.
 ```
+
+**Why we changed our advice.** Names-8 led the original study, mostly
+because of one WebSockets run. After [four more runs per setup](https://codequalitybench.pages.dev/studies/5#websockets-repeats),
+Plain averaged 96.215 across five repositories versus 95.240 for Names-8.
+Both passed all five WebSockets attempts. Plain used 1.34 million coding
+tokens versus 1.53 million for Names-8.
+
+Only WebSockets was repeated. That makes Plain a reasonable baseline,
+not a guaranteed winner. We tested added design advice, not whether you
+should remove project-specific instructions. [Why newer models might need
+less advice](https://codequalitybench.pages.dev/studies/5#less-prompting) is a hypothesis.
 
 ## Claude Opus 5.5: three principles with reasons
 
@@ -70,9 +64,8 @@ it.
 
 ## Optional: feedback rules from your own reviews
 
-Five to ten lines, one sentence each, written from review comments on agent
-changes in this repository. Each rule says what went wrong, what you want
-instead and why. Replace the examples below with your own.
+If the same issue keeps coming up in review, try one short rule explaining
+what to do and why. These are examples, not a checklist to paste in full.
 
 ```markdown
 ## Rules from our reviews
@@ -101,12 +94,11 @@ layer.
    fixed checklist.
 2. **Wait for a repeat.** When the same complaint shows up twice, write one
    rule for it, with its reason.
-3. **Keep a cap.** Ten rules and about 200 words. To add an eleventh, delete
-   one.
+3. **Keep it local.** Put a constraint that applies to one task in that
+   task’s prompt rather than in every agent session.
 4. **Delete stale rules.** Remove a rule when the code it protected is gone,
    or when the agent has stopped making that mistake without it.
-5. **Check that the file still helps.** Now and then, do one ordinary task
-   with the file and once without it, and compare the reviews.
-
-Start with just the block for your model. The feedback examples are
-suggestions for your own experiments, not part of either tested prompt.
+5. **Check that the file still helps.** Repeat a few representative tasks
+   with and without the proposed rule, starting from the same code.
+   Compare test results, review findings and cost across runs. One lucky
+   result can change the apparent winner.

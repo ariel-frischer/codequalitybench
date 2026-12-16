@@ -17,7 +17,7 @@ code works and how well it is designed.
 
 ## What we learned so far
 
-### GPT-6.3 Astra: start with eight names
+### GPT-6.3 Astra: start with the task alone
 
 In [v0.6](https://codequalitybench.pages.dev/studies/5), Astra made three
 successive changes in each of five repositories. We rated the last change
@@ -27,20 +27,20 @@ review all eight affected submissions again. All five tasks count equally.
 
 | Setup | Mean design / 100 | Coding tokens |
 | --- | ---: | ---: |
-| Plain | 93.825 | 929,086 |
-| [Names-8](benchmarks/instruction-sets/principles-names-8.md) | 97.425 | 945,489 |
-| [Book-3](benchmarks/instruction-sets/principles-book-rules.md) | 92.700 | 1,164,209 |
-| [Book-8](benchmarks/instruction-sets/principles-book-rules-8.md) | 93.925 | 983,116 |
+| Plain | 96.215 | 1,338,791 |
+| [Names-8](benchmarks/instruction-sets/principles-names-8.md) | 95.240 | 1,534,219 |
+| [Book-3](benchmarks/instruction-sets/principles-book-rules.md) | 95.963 | 1,645,444 |
+| [Book-8](benchmarks/instruction-sets/principles-book-rules-8.md) | 93.367 | 1,529,365 |
 
-**Names-8 scored highest.** It is a practical starting point: short, easy to
-maintain and close to Plain in token use. Its 3.60-point lead over Plain
-shrinks to 0.47 without WebSockets. In [four fresh WebSockets runs per setup](https://codequalitybench.pages.dev/studies/5#websockets-repeats),
-Plain averaged 95.81 versus 83.34 for Names-8. Both passed all four times.
+**Plain narrowly leads** after [four WebSockets reruns per setup](https://codequalitybench.pages.dev/studies/5#websockets-repeats).
+We averaged passing WebSockets runs before combining repositories.
+Plain and Names-8 passed 5/5, Book-3 passed 2/5 and Book-8 passed 3/5.
+Tokens include all attempts.
 In [v0.5](https://codequalitybench.pages.dev/studies/4),
 Names-8 beat Plain on four of eight follow-ups and lost four.
 The longer prompts did not consistently justify their extra tokens.
 
-One run per setup per task in v0.6 leaves plenty of uncertainty. Book-3
+The other four tasks still have one run per setup. Book-3
 ran later, and Click Plain used a supplemental rating. All stages passed
 the original tests. Later WebSockets tests found defects in both book
 setups. See the [study history](docs/public/history.md) for the reference

@@ -85,16 +85,27 @@ reference. Of 48 stages, 45 passed. Two Book-3 runs lost overrides when
 layers shared a cursor. One Book-8 run assumed the names to remove
 supported comparison. All three failed at the last stage.
 
-These [WebSockets repeats](https://codequalitybench.pages.dev/studies/5#websockets-repeats)
-stay separate from the original five-repository comparison. Ratings
-average only passing runs. Costs include failed attempts.
+### Updated mean with reruns
+
+The [WebSockets repeats](https://codequalitybench.pages.dev/studies/5#websockets-repeats)
+are shown separately and included in a new five-repository mean.
+We average passing WebSockets ratings first, then give each repository
+20% of the overall score. The two original book submissions failed the
+stronger tests, so their ratings count only in the historical table.
+Token totals include all attempts, even failures.
+
+| Including reruns | Plain | Names-8 | Book-3 | Book-8 |
+| --- | ---: | ---: | ---: | ---: |
+| WebSockets passed | 5/5 | 5/5 | 2/5 | 3/5 |
+| Overall mean | 96.215 | 95.240 | 95.963 | 93.367 |
+
+We chose this task after seeing the results. Repeating the other four
+would help distinguish a stable difference from ordinary run-to-run noise.
 
 ### How to read the results
 
-**Post-audit finding: Names-8 scored highest.** It led Plain by 3.60 points
-on average. Without WebSockets that gap was 0.47 points. Names-8 is a
-practical starting point because it is short and used only 1.8% more
-coding tokens than Plain.
+**Before the repeats, Names-8 scored highest.** It led Plain by 3.60 points
+on average. Without WebSockets that gap was 0.47 points.
 
 We temporarily left out Rich and WebSockets after finding bugs in our
 reference solutions. We restored both after checking the frozen code and
