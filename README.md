@@ -40,7 +40,7 @@ The longer prompts did not consistently justify their extra tokens.
 One run per setup per task in v0.6 leaves plenty of uncertainty. Book-3
 ran later, and Click Plain used a supplemental rating. All stages passed
 the original tests. Later WebSockets tests found defects in both book
-setups. See the [scoring notes](docs/public/scoring.md) for the reference
+setups. See the [study history](docs/public/history.md) for the reference
 corrections and independent reviews, or [copy a starting prompt](docs/public/your-repo.md).
 
 ### Claude Opus 5.5: three principles with reasons

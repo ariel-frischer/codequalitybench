@@ -1,0 +1,276 @@
+# Benchmark history
+
+## v0.6: A third change across five repositories
+
+In v0.5, 22 of 27 first changes scored at least 99. Would a third request expose design decisions that looked fine at first? We extended three tasks, added two repositories and let reviewers test their suspicions.
+
+**Scoring:** One blind design rating out of 100 for the final change. No analyzer penalty. The post-audit comparison gives each retained repository equal weight.
+
+### What changed in the experiment
+
+Does explaining eight design principles help when requirements change again?
+We kept the same three setups: Plain (task only), Names-8 (principle names)
+and Book-8 (names, explanations and 40 rules). GPT-6.3 Astra at medium
+effort used mini-SWE-agent for all three.
+
+**What changed.** TinyDB, Click and Rich continued from the nine second-stage
+submissions in the first v0.5 block. Their third changes covered report
+exports, nested command paths and a second way to consume table styles.
+WebSockets and h11 started fresh with three stages each, covering header
+overlays and trailer policies across requests. That makes 27 new coding
+stages: nine continuations plus 18 fresh stages. All 27 passed the cumulative
+correctness checks.
+
+**Why 15 initial reviews?** We rated the final change for each repository and setup,
+not every intermediate step. After coding froze, a separate Astra session
+wrote a PR description. The reviewer saw that description and could inspect
+the frozen repository, run visible tests and write temporary Python checks
+in an isolated sandbox. It did not see the assigned guidance or previous
+ratings. Diagnostics informed the review but could not change the official
+test result. We kept rubric v4 and tracked maintenance effort separately.
+
+In v0.5 the PR description was a separate experiment. Here it became part
+of the main review. We also let the reviewer investigate the code instead
+of relying solely on a prepared packet. That means a change in scores
+cannot be attributed to the third request alone.
+
+### How to read the results
+
+**Post-audit finding: no clear winner.** We excluded Rich and WebSockets
+across all setups because their reference solutions had bugs. Across
+TinyDB, Click and h11 the four design means are within a third of a point.
+Names-8 is a practical starting point because it is short and used about
+as many tokens as Plain. See the four-way comparison below.
+
+### Original review record, before the audit
+
+| Final design rating out of 100 | Plain | Names-8 | Book-8 |
+| --- | ---: | ---: | ---: |
+| TinyDB | 93.750 | 95.000 | 95.250 |
+| Click | Missing | 97.125 | 97.750 |
+| Rich | 96.875 | 98.125 | 98.625 |
+| WebSockets | 81.375 | 93.750 | 74.875 |
+| h11 | 100.000 | 99.875 | 99.750 |
+
+**Supplemental Click review.** A later Astra session scored Click Plain
+98.00 using the original inspection results and final review prompt. The
+post-audit comparison includes that score. No code was rerun.
+
+### Is naming the principles enough?
+
+For these tasks, start with the names. The longer instructions added about
+1,250 words to the task, compared with 36 for Names-8. The difference in
+total coding tokens was smaller because the agent also read files, ran tests
+and wrote code.
+
+| Coding work | Plain | Names-8 | Book-8 | Book vs names |
+| --- | ---: | ---: | ---: | ---: |
+| v0.5 · 16 stages per setup | 729,324 | 747,133 | 764,358 | +2.3% |
+| v0.6 · 9 new stages per setup | 677,311 | 631,289 | 673,689 | +6.7% |
+
+These are reported coding tokens, including cached inputs and outputs.
+They exclude reviews and PR writing. We counted the eight complete pairs
+per setup in v0.5 and excluded reused stages from v0.6. The differences
+include changes in what the agent chose to do. They are not billing estimates.
+
+Book-8 led Names-8 by 0.97 points on v0.5 follow-ups and 0.25 points
+on the three retained v0.6 tasks. That small gap makes it hard to argue for routinely
+adding 40 rules. It also leaves open whether specific rules help on harder
+tasks. These studies share submissions, so they aren't independent repeats.
+
+**How this fits the earlier studies.** In v0.3, Opus with eight rules
+beat the task alone on all eight stages across three tasks. In v0.4,
+Opus averaged 69.4 overall with Plain, 74.6 with three explained
+principles and 76.4 with those principles plus book rules. Neither study
+tested eight names alone. A direct comparison would need the same model,
+tasks and scoring method for both prompts.
+
+### What changed after the reference audit?
+
+Fable 5.2 reviewed all five cumulative reference solutions. All five
+lacked tests and documentation for the third change. We also reproduced
+two functional defects: WebSockets lost some single-use header overrides
+and Rich crashed when rendering a table with a whitespace divider. All
+three submissions handled both cases correctly.
+
+We fixed the references and added checks to all five tasks. The revised
+references passed all 15 stages. Of the 45 frozen submission stages,
+44 passed. Only WebSockets Book-8 failed: it compared an iterable of names
+to an empty tuple even though the API only required iteration.
+
+Both Astra columns use the same GPT-6.3 Astra model at medium effort.
+The first review used the original WebSockets reference solution. After we
+fixed its handling of single-use header overrides, we asked fresh Astra and
+Fable 5.2 sessions to rate the same submissions independently. None of
+these WebSockets reviews contribute to the post-audit averages.
+
+| WebSockets design rating | Astra · first review | Astra · recheck | Fable · recheck |
+| --- | ---: | ---: | ---: |
+| Plain | 81.375 | 80.875 | 77.875 |
+| Names-8 | 93.750 | 97.000 | 77.375 |
+| Book-8 | 74.875 | 78.750 | 83.500 |
+
+Both new reviewers saw the corrected reference, the original passing test
+results and the same PR description. They chose their own probes. Astra
+rewarded Names-8 for centralizing header processing. Fable preferred Book-8
+for using public methods rather than calling another module's private helper.
+It noticed the comparison but did not reproduce the failure. The reviewers
+disagreed on design even with the same reference. These retrospective
+checks and ratings do not replace the original results.
+
+### Supplemental Book-3 runs
+
+We reran the same five tasks from scratch with the v0.4 Book-3 prompt:
+DRY, information hiding and YAGNI, each with a rationale and five rules.
+We used the original v0.6 tests, references and Astra review method.
+All 15 coding stages passed. The later WebSockets tests caught both the
+removal comparison and the loss of header overrides from a shared iterator.
+
+| Setup | Design mean, three retained tasks | Coding tokens, all five tasks |
+| --- | ---: | ---: |
+| Plain | 97.250 | 929,086 |
+| Names-8 | 97.333 | 945,489 |
+| Book-3 | 97.333 | 1,164,209 |
+| Book-8 | 97.583 | 983,116 |
+
+These totals include the earlier stages carried over from v0.5. Book-3
+used 23.1% more coding tokens than Names-8 across all five tasks.
+Book-3 used the most
+tokens despite being shorter than Book-8. Prompt length alone is a poor
+guide to how much work an agent will do. With one run per task, we cannot
+separate the effects of the instructions from run-to-run variation.
+
+## v0.5: Eight principles
+
+The longer rulebook in v0.4 had no clear advantage. Could the names alone remind an agent what to look for? We switched to Astra 6.3, tested eight principles, and compared reviews with and without a PR description.
+
+**Scoring:** Blind design ratings out of 100, without an analyzer penalty. We report initial and follow-up means separately for the same completed pairs. PR-assisted reviews never enter those means.
+
+### Choosing tasks and handling interruptions
+
+GPT-6.3 Astra at medium effort used mini-SWE-agent to change TinyDB, Click
+and Rich. Each follow-up started from that run's own first submission.
+Each task qualified with four correct pairs in five separate Plain trials.
+Those trials are excluded. In an earlier Marshmallow v2 pilot, none of nine
+runs passed both stages, so it yielded no eligible design comparison.
+
+Of 27 scheduled runs, 24 passed both stages. An adapter error interrupted
+three Rich follow-ups, one per setup. We kept the interruptions and did
+not replace them. Both columns average the same eight complete runs per setup.
+
+| Guidance | Initial | Follow-up |
+| --- | ---: | ---: |
+| Plain: task only | 99.09 | 93.02 |
+| Names-8: principle names | 99.55 | 93.59 |
+| Book-8: names, explanations and 40 rules | 98.92 | 94.56 |
+
+The initial ratings leave little room to improve: 22 of 27 reached 99/100.
+Book-8 led Plain by 1.55 points on follow-ups before rounding. With only
+three tasks, that does not establish an advantage.
+
+### Did PR context change the judgment?
+
+Separate Astra sessions rated all 51 passing stages,
+including the three initial submissions without follow-ups. The primary
+reviewer saw neither the guidance nor the PR. A second review added a PR
+description reconstructed after coding froze. The mean went from 96.66 to
+96.34; the average absolute change was 1.08 points. Without independent
+ratings or repeated blind reviews we cannot tell whether accuracy improved.
+
+**Versioning.** v0.5 identifies the study. These are rubric v4 design ratings
+on a 100-point scale, not the v0.4 composite. Reference patches were refined
+before comparison and do not define a perfect score.
+
+## v0.4: Three principles
+
+The previous rules came from reviews of the very tasks we used to test them. We tried general principles instead, repeated each setup, and used Fable 5.2 throughout so the reviewer no longer changed with the repository.
+
+**Scoring:** Overall = design minus 10% of the analyzer shortfall, floored at zero. A design score of 70 with clean checks stays 70 instead of rising to 76 under the old blend.
+
+### Separating instruction effects from variation
+
+Claude Opus 5.5 in Claude Code ran three tasks three times per setup.
+The average overall score was 69.4 with the task alone, 74.6 with three
+explained principles and 76.4 with added working rules. All 72 stages
+passed. This study did not test names alone.
+
+We changed all three task versions and hid the setup, model and vendor
+from the reviewer. We started with one run per setup, then expanded to
+three and added a third setup: the same principles with 15 working rules.
+That gave us a way to compare the gaps between prompts with variation
+between runs of the same prompt.
+
+### Why we rescored the stored code
+
+Most passing changes got 100 from the analyzers. Giving that score 20%
+of the total made different designs look more alike. We switched to a
+penalty and kept the design ratings visible. The overall averages fell
+roughly four to five points without changing the direction of the results.
+
+We also fixed how the analyzers counted duplication and large functions.
+Comparing file totals had hidden new branching inside individual functions.
+The corrected check flagged all nine first-stage WebSockets changes.
+We stopped counting Python comments and docstrings as code, followed
+each repository's lint settings and checked for type-checker suppressions.
+Twelve other candidate measures showed too little agreement with reviews
+to earn a place in the score.
+
+### Correcting the TinyDB reference
+
+The old reference undid a half-finished update. We corrected it and
+had the same reviewer reassess all 36 TinyDB stages. Design means fell
+2.5 points for Plain, 1.1 for Principles and 1.7 for Book-3. This was a
+new review of stored submissions, separate from the analyzer corrections.
+
+## v0.3: Eight rules
+
+Planning first had not helped in the first pilot. We dropped that setup, turned reviewer feedback into eight short rules and ran both setups through the same harness and hidden tests.
+
+**Scoring:** The original composite used 80% weighted design and 20% analyzers. The study reports design separately. Run pages show the later penalty formula applied to the stored changes.
+
+### What counted as better design?
+
+Claude Opus 5.5 in Claude Code tried eight rules drawn from previous review
+feedback. The rules scored higher on all eight stages. Each setup ran once
+per task, and the feedback came from the same repositories.
+
+We gave abstraction fit and boundaries half the design weight between
+them. A misplaced responsibility can force edits across multiple modules
+on the next request. The analyzers also started counting what the change
+introduced rather than charging the agent for problems already in the file.
+
+GPT-6.2 Astra reviewed Boltons. Fable 5.2 reviewed TinyDB and WebSockets.
+The weighted design mean rose from 69 to 81, but two stage gaps were
+only two points or less. The next study tested whether more general
+instructions would still help across repeated runs.
+
+## v0.2: Scoring revision
+
+Passing tests did not tell us whether a change also introduced work nobody requested. We made scope discipline an explicit review question.
+
+**Scoring:** The reviewer ratings still counted equally. The composite still split the score evenly between normalized design and automatic checks.
+
+### Why there is no separate set of runs
+
+Scope discipline became a separate rating. The early write-up of the
+eight-rule comparison also used this version label. The study index lists
+that comparison under v0.3.
+
+## v0.1: Design rules
+
+Would writing a plan or following design rules make later changes easier? We compared the task alone, a written plan before coding and a page of rules. The answer depended on the model.
+
+**Scoring:** The pilot reported the simple mean of blind review ratings on a 0–100 scale. The early benchmark composite gave design and analyzers equal weight; that is a different number.
+
+### What the first pilot exposed
+
+The first pilot compared design guidance with Fable 5.2 and DeepSeek V4.1
+Flash. The two models responded differently. The published run pages cover
+DeepSeek only, because Fable's implementations became reference solutions.
+
+GPT-6.2 Astra reviewed the code without the setup labels. Design rules
+helped Fable's review scores but left DeepSeek's roughly flat, with more
+hidden-test failures. Planning first helped neither. Fable used oh-my-pi
+and DeepSeek used mini-SWE-agent, so this was not a controlled comparison
+between models. We carried the reviewers' concrete complaints forward
+into a shorter set of instructions.
