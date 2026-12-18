@@ -35,6 +35,7 @@ from codequalitybench.pilot.repository_checks import (
 )
 from codequalitybench.pilot.repository_runtime import (
     _test_toolchain_plan,
+    materialize_lifecycle_dependencies,
     materialize_test_toolchain,
 )
 from codequalitybench.pilot.run_grading import (
@@ -44,6 +45,7 @@ from codequalitybench.pilot.run_grading import (
     GraderUnavailable,
 )
 from codequalitybench.repository_task_drafts import (
+    AUTHORING_ONLY_LIFECYCLES,
     BABEL_ADAPTER_STAGE_ID,
     BABEL_CANONICAL_STAGE_ID,
     BABEL_DRAFT_ID,
@@ -472,6 +474,7 @@ def _run_checks(
     output: Path,
     *,
     babel_assets: ValidatedBabelEvaluatorAssets | None = None,
+    lifecycle: LifecycleDraft | None = None,
     scratch_root: Path | None = None,
     visible: tuple[Mapping[str, bytes], list[str]] | None = None,
 ) -> dict[str, Any]:
@@ -499,6 +502,8 @@ def _run_checks(
         base = Path(temporary)
         toolchain = base / "toolchain"
         materialize_test_toolchain(toolchain)
+        if lifecycle is not None:
+            materialize_lifecycle_dependencies(lifecycle, toolchain)
         if babel_assets is not None:
             materialize_evaluator_wheels(babel_assets, toolchain)
 
@@ -678,7 +683,7 @@ def grade_lifecycle_stage(
     every earlier verifier in descending order, and the same upstream
     regressions must all pass.
     """
-    if task_id not in LIFECYCLE_TASK_IDS:
+    if task_id not in LIFECYCLE_TASK_IDS and task_id not in AUTHORING_ONLY_LIFECYCLES:
         raise ValueError("task has no two-stage lifecycle")
     names = lifecycle_stages(task_id)
     if stage not in names:
@@ -713,6 +718,7 @@ def grade_lifecycle_stage(
         output,
         scratch_root=scratch_root,
         visible=_visible_input(raw, draft),
+        lifecycle=draft,
     )
     visible = checks.pop("visible")
     for name in stage_checks:

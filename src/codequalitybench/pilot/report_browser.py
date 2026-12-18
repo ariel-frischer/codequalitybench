@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import quote, urlsplit
 
-from codequalitybench.pilot import task_stage_views
+from codequalitybench.pilot import study_tasks, task_stage_views
 from codequalitybench.pilot.benchmark_report_inputs import (
     MAX_EVIDENCE_LINKS,
     BenchmarkBundle,
@@ -71,6 +71,7 @@ from codequalitybench.pilot.session_bundle import read_index as read_session_ind
 from codequalitybench.pilot.site_header import STANDALONE_HEADER_CSS, render_site_header
 from codequalitybench.pilot.study_runs import (
     RunsError,
+    adjusted_scores,
     diff_files,
     load_index,
     load_run,
@@ -94,7 +95,7 @@ _PUBLIC_DOCS = {
     "your-repo": ("your-repo.md", "Use it in your repo"),
 }
 _PUBLIC_DOC_LINK_RE = re.compile(
-    r"\[([^\]\n]+)\]\((index|quickstart|scoring|your-repo)\.md(#[a-z0-9-]{1,80})?\)"
+    r"\[([^\]\n]+)\]\((index|quickstart|scoring|your-repo|history)\.md(#[a-z0-9-]{1,80})?\)"
 )
 # What each upstream repository is, for the task library. Keyed by GitHub
 # owner/name; a repository without an entry shows only its link.
@@ -198,6 +199,8 @@ def _render_public_doc(body: str) -> str:
     def safe_links(match: re.Match[str]) -> str:
         def link(link_match: re.Match[str]) -> str:
             label, name, anchor = link_match.groups()
+            if name == "history":
+                return f'<a href="/changelog">{label}</a>'
             route = "" if name == "index" else f"/{name}"
             return f'<a href="/docs{route}{anchor or ""}">{label}</a>'
 
@@ -1542,6 +1545,8 @@ def create_app(
     )
     template_root = Path(__file__).with_name("browser_templates")
     templates = Jinja2Templates(directory=str(template_root))
+    templates.env.filters["task_links"] = study_tasks.link_tasks
+    templates.env.globals["study_tasks"] = study_tasks.TASKS
     app = FastAPI(
         title="CodeQualityBench private report browser", docs_url=None, redoc_url=None
     )
@@ -1638,6 +1643,10 @@ def create_app(
                 ("benchmarks", "Benchmarks", "/benchmarks", "Reports from single runs")
             )
         nav.append(("docs", "Docs", "/docs", "How the benchmark works"))
+        if not report_library:
+            nav.append(
+                ("changelog", "Changelog", "/changelog", "What changed in each version")
+            )
         nav.append(("about", "About", "/about", "Who runs this, and how to reach him"))
         return {
             "home_href": "/",
@@ -1743,14 +1752,7 @@ def create_app(
             "tasks": len(registry["tasks"]),
         }
 
-    @app.get("/docs", response_class=HTMLResponse, name="public_docs_index")
-    @app.get("/docs/{page}", response_class=HTMLResponse, name="public_docs")
-    def public_docs(request: Request, page: str = "index") -> Any:
-        from markupsafe import Markup
-
-        if page not in _PUBLIC_DOCS:
-            raise HTTPException(status_code=404, detail="documentation not found")
-        filename, title = _PUBLIC_DOCS[page]
+    def read_public_doc(filename: str) -> str:
         root = _PUBLIC_DOCS_ROOT
         path = root / filename
         # Resolve only after rejecting symlinks. Never discover arbitrary docs paths.
@@ -1762,15 +1764,27 @@ def create_app(
         ):
             raise HTTPException(status_code=404, detail="documentation unavailable")
         try:
-            body = path.read_text(encoding="utf-8")
+            return path.read_text(encoding="utf-8")
         except OSError:
             raise HTTPException(
                 status_code=404, detail="documentation unavailable"
             ) from None
+
+    @app.get("/docs", response_class=HTMLResponse, name="public_docs_index")
+    @app.get("/docs/{page}", response_class=HTMLResponse, name="public_docs")
+    def public_docs(request: Request, page: str = "index") -> Any:
+        from markupsafe import Markup
+
+        if page not in _PUBLIC_DOCS:
+            raise HTTPException(status_code=404, detail="documentation not found")
+        filename, title = _PUBLIC_DOCS[page]
+        body = read_public_doc(filename)
         context = base_context(request, current_registry(), current_page="docs")
         context.update(
             title=title,
-            lede="Reviewed public documentation, served locally without private file discovery.",
+            lede="How to read design ratings, automatic checks and overall scores."
+            if page == "scoring"
+            else "How CodeQualityBench works.",
             body_html=Markup(_render_public_doc(body)),
             current_doc=page,
         )
@@ -1877,6 +1891,16 @@ def create_app(
             return leaderboard(request)
         context = base_context(request, current_registry(), current_page="home")
         context["study"] = study
+        context["adjusted"] = adjusted_scores(registry_file.parent, study)
+        context["slides"] = [
+            {"study": part, "number": len(study["earlier"]) + 1 - i, "board": board}
+            for i, part in enumerate([study, *study["earlier"]])
+            if (
+                board := context["adjusted"]
+                if i == 0
+                else adjusted_scores(registry_file.parent, part)
+            )
+        ]
         context["chrome"] = site_chrome("home", report_library=False)
         context["navigation_reports"] = False
         context["navigation_label"] = "Task and documentation links"
@@ -1902,6 +1926,47 @@ def create_app(
             request=request, name="browser_about.html", context=context
         )
 
+    @app.get("/changelog", response_class=HTMLResponse, name="changelog")
+    @app.get("/changelog/{slug}", response_class=HTMLResponse, name="version_history")
+    def changelog(request: Request, slug: str = "") -> Any:
+        from markupsafe import Markup
+
+        entries = {}
+        # Each version opens with the motivation and scoring rule shown on the index.
+        for section in read_public_doc("history.md").split("\n## ")[1:]:
+            heading, why, scoring, detail = section.strip().split("\n\n", 3)
+            version, name = heading.split(": ", 1)
+            key = version.replace(".", "-")
+            entries[key] = {
+                "version": version,
+                "name": name,
+                "why": why,
+                "scoring": scoring.removeprefix("**Scoring:** "),
+                "detail": detail,
+            }
+        if slug and slug not in entries:
+            raise HTTPException(status_code=404, detail="unknown benchmark version")
+        context = base_context(request, current_registry(), current_page="changelog")
+        context.update(
+            chrome=site_chrome("changelog", report_library=False),
+            title="Changelog",
+            lede="Why each study changed, how we scored it and what we learned.",
+            numbers=study_numbers(),
+            entries=entries,
+            selected=slug,
+        )
+        if slug:
+            entry = entries[slug]
+            context.update(
+                title=f"{entry['version']} · {entry['name']}",
+                lede=entry["why"],
+                tasks=study_tasks.TASKS.get(entry["version"], {}),
+                body_html=Markup(_render_public_doc(entry["detail"])),
+            )
+        return templates.TemplateResponse(
+            request=request, name="browser_changelog.html", context=context
+        )
+
     @app.get("/studies", response_class=HTMLResponse, name="studies")
     def studies(request: Request) -> Any:
         try:
@@ -1916,9 +1981,13 @@ def create_app(
         context["chrome"] = site_chrome("studies", report_library=False)
         context.update(
             title="Studies",
-            lede="Every study so far, newest first. The latest has three runs per arm; the earlier ones had one, so read those as examples, not measurements.",
+            lede="Every study so far, newest first. Each study shows the tasks, the setups compared and how often they ran.",
             studies=[
-                {"study": listed, "number": number}
+                {
+                    "study": listed,
+                    "number": number,
+                    "adjusted": adjusted_scores(registry_file.parent, listed),
+                }
                 for number, listed in reversed(list(enumerate(numbered(study), 1)))
             ],
         )
@@ -1951,6 +2020,7 @@ def create_app(
         context["chrome"] = site_chrome("studies", report_library=False)
         context["shown"] = {
             "study": shown,
+            "adjusted": adjusted_scores(registry_file.parent, shown),
             "number": int(number),
             "found": found_view(shown),
             "sections": [section_view(section) for section in shown["sections"]],
@@ -2105,10 +2175,29 @@ def create_app(
     def legacy_ledger() -> RedirectResponse:
         return RedirectResponse(url="/benchmarks", status_code=307)
 
+    def study_numbers() -> dict[str, int]:
+        study = load_study(registry_file.parent / STUDY_FILENAME)
+        return (
+            {s["version"]: i for i, s in enumerate(numbered(study), 1)} if study else {}
+        )
+
     @app.get("/tasks", response_class=HTMLResponse, name="tasks")
     def tasks(request: Request) -> Any:
         registry = current_registry()
         context = base_context(request, registry, current_page="tasks")
+        numbers = study_numbers()
+        context["study_groups"] = [
+            (
+                version,
+                numbers[version],
+                [
+                    study_tasks.brief(name, key)
+                    for name, key in study_tasks.TASKS[version].items()
+                ],
+            )
+            for version in ("v0.7", "v0.6", "v0.5")
+            if version in numbers
+        ]
         stage_info = {}
         for item in context["current_tasks"]:
             latest = task_stage_views.latest_version(item["task_id"])
@@ -2133,6 +2222,12 @@ def create_app(
         registry = current_registry()
         _, tasks = _links(registry)
         task_record = next((item for item in tasks if item["task_id"] == task_id), None)
+        if task_record is None and (
+            brief := study_tasks.detail(task_id, registry_file.parent)
+        ):
+            if brief["study_version"] == "v0.7" and "v0.7" not in study_numbers():
+                raise HTTPException(status_code=404, detail="task not found")
+            task_record = {"catalog_task": brief}
         if task_record is None and task_stage_views.stage_count(task_id) is not None:
             # Every lifecycle version has a page, not only the leaderboard's.
             task_record = {"catalog_task": _current_lifecycle_task(task_id)}
@@ -2239,6 +2334,8 @@ def create_app(
             for stage in normalized_stages
         ]
         context = base_context(request, registry, current_page="tasks")
+        if view.get("study_version"):
+            context["study_number"] = study_numbers().get(view["study_version"])
         context.update(
             {
                 "task": view,

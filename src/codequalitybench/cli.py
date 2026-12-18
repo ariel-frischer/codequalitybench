@@ -773,6 +773,11 @@ def _profile_for_run(arguments: argparse.Namespace) -> tuple[Profile, tuple[str,
         if getattr(arguments, field) is not None
     }
     difficulty = _REPOSITORY_TASK_DIFFICULTIES.get(arguments.task)
+    if difficulty is not None and arguments.model == "gpt-6.3-astra":
+        if arguments.provider != PROVIDER or profile.reasoning_effort != "medium":
+            raise CLIError("Astra 6.3 repository preview requires openai-codex medium")
+        if arguments.execute:
+            raise CLIError("Astra 6.3 repository support is preview-only")
     # Repository tasks bind the envelope first; explicit flags then override it.
     overrides: dict[str, object] = (
         {} if difficulty is not None else dict(envelope_overrides)

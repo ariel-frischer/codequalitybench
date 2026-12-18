@@ -1,5 +1,6 @@
 {% extends "homepage_base.html" %}
-{% from "study_macros.html" import found_body, evidence_tables, limits_list, study_icon %}
+{% from "study_macros.html" import adjusted_table %}
+{% from "study_macros.html" import found_body, evidence_tables, limits_list, study_icon, study_setup %}
 {% from "study_instructions.html" import instructions %}
 {% set page_title = shown.study.title %}
 {% block content %}
@@ -13,17 +14,55 @@
         </div>
         <p class="lead split-b">{{ shown.study.title }}</p>
       </header>
+      <div class="study-links">
+      {% if shown.study.version in study_tasks %}
+      <p class="study-tasks">Tasks: {% for name, key in study_tasks[shown.study.version].items() %}<a href="/tasks/{{ key }}">{{ name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      {% endif %}
       {% if shown.study.detail or shown.study.runs %}
       <p class="method-link method-link--top">
+        {% if shown.study.version in study_tasks %}<a class="btn btn--quiet" href="/changelog/{{ shown.study.version|replace('.', '-') }}">Changes and scoring</a>{% endif %}
+        {% if shown.study.version == "v0.6" %}<a class="btn btn--quiet" href="#websockets-repeats">See WebSockets reruns</a>{% endif %}
+        {% if shown.sections|selectattr("id", "equalto", "plain-effort")|list %}<a class="btn btn--quiet" href="#plain-effort">Low vs Medium</a>{% endif %}
         {% if shown.study.runs %}<a class="btn btn--quiet" href="/studies/{{ shown.number }}/runs">{{ shown.study.runs.label }}</a>{% endif %}
         {% if shown.study.detail %}<a class="btn btn--quiet" href="/studies/{{ shown.number }}/{{ shown.study.detail.page }}">{{ shown.study.detail.label }}</a>{% endif %}
       </p>
       {% endif %}
+      </div>
+      {{ study_setup(shown.study.version) }}
+      {% if shown.study.version == "v0.7" %}
+      <p class="lead">We used <a href="https://github.com/DietrichGebert/ponytail/blob/c01848810e995f356b91dfcf5d1d24fa8c5dda67/skills/ponytail/SKILL.md">Ponytail’s full instructions</a> at the default setting. Both setups received the same task text at each stage. Ponytail added the skill text before it.</p>
+      {% endif %}
       {{ found_body(shown.study, shown.found, "") }}
+      {% if shown.adjusted %}
+      <div class="adjusted-panel">
+        <h2>Adjusted overall</h2>
+        {{ adjusted_table(shown.adjusted, shown.study.version) }}
+      </div>
+      {% endif %}
       <h2 class="earlier-sub">The evidence</h2>
-      {{ evidence_tables(shown.sections) }}
+      {{ evidence_tables(shown.sections, shown.study.version, number=shown.number) }}
       <h2 class="earlier-sub">What limits these results</h2>
-      {{ limits_list(shown.study.limits, shown.number) }}
+      {{ limits_list(shown.study.limits, shown.number, shown.study.version) }}
+      {% if shown.study.version == "v0.6" %}
+      <section id="less-prompting" aria-labelledby="less-prompting-heading">
+        <h2 class="earlier-sub" id="less-prompting-heading">Hypothesis: newer models will need less prompting</h2>
+        <div class="found-notes">
+          <p><strong>Extra guidance often helped in our earlier studies.</strong> In <a href="/studies/2">v0.3</a>, Opus 5.5 scored higher with rules on all eight stages. Those rules came from reviews of the same tasks. In <a href="/studies/3">v0.4</a>, more general principles helped on two of three tasks across repeated runs.</p>
+          <p><strong>Our prediction:</strong> as frontier models improve, the benefit of spelling out standard coding practices will shrink. On some tasks the extra advice may even hurt. The tasks, tools and scoring changed between studies, so we haven’t isolated the effect of model generation.</p>
+        </div>
+        <div class="found-notes">
+          <p>A capable coding model may already know when to extract a helper or avoid duplication. A long list of general rules in <code>AGENTS.md</code> could push it to follow a checklist at the expense of the code in front of it. A project-specific constraint, like which old clients must still work, gives it information it might otherwise miss.</p>
+          <p>At Medium effort, Plain used the fewest tokens and narrowly led after the reruns. Book-3 beat Names-8 on passing design but fell behind overall because three WebSockets attempts failed. We varied the advice as well as its length, so we can’t say that more words caused worse code.</p>
+        </div>
+        <div class="found-notes">
+          <p><a href="https://arxiv.org/abs/2602.11988v3">Gloaguen et al.</a> tested repository context files on SWE-bench and CTXbench. They found no consistent improvement in task success, while average inference costs rose by over 20%.</p>
+          <p><a href="https://arxiv.org/abs/2601.20404v2">Lulla et al.</a> found a different efficiency result across 124 pull requests in ten repositories: median runtime fell 29% and median output tokens fell 17% with <code>AGENTS.md</code>. Neither study measured our design score.</p>
+        </div>
+        <div class="found-notes">
+          <p><strong>How to test it:</strong> keep the tasks, tools and scoring fixed across successive model releases. Repeat each task with no extra advice, with general rules and with equally long repository-specific guidance. Does the advantage of general rules shrink with each release?</p>
+        </div>
+      </section>
+      {% endif %}
     </div>
   </section>
   {{ instructions(shown.study.version) }}

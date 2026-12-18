@@ -1,8 +1,15 @@
 {% extends "browser_base.html" %}
 {% from "site_chrome.html" import github_mark %}
 {% set title = task.title %}
-{% set lede = "What the task asks for, stage by stage: a plain summary first, the full text behind it." if operator_stages else "Read the repository context, task prompt, and initial stage." %}
+{% set lede = "Expand each stage to see the full task the agent received, including earlier requirements. Design instructions varied by setup and are shown in the study." if task.full_prompts else "The initial prompt and a summary of each later change." if task.study_version else "What the task asks for, stage by stage: a plain summary first, the full text behind it." if operator_stages else "Read the repository context, task prompt, and initial stage." %}
 {% block content %}
+{% if study_number %}
+<nav class="browser-actions" aria-label="Related study">
+  <a href="/tasks">All tasks</a>
+  <a href="/studies/{{ study_number }}">Study results</a>
+  <a href="/studies/{{ study_number }}/runs#{{ task.task_id }}">Compare runs</a>
+</nav>
+{% endif %}
 <div class="browser-prose task-explainer">
   <section class="report-section" aria-labelledby="overview-heading">
     <p class="section-index">Task brief</p>
@@ -76,7 +83,9 @@
         {% if stage.summary_html %}{{ stage.summary_html|safe }}{% elif stage.summary %}<p class="task-raw-text">{{ stage.summary }}</p>{% endif %}
         {% if sealed and not operator_stages %}
         <div class="task-stage-prompt"><p class="field-label">Prompt</p><p class="browser-empty task-empty">Prompt withheld because supplied visibility is {{ stage.visibility }}.</p></div>
-        {% elif stage.prompt_html and operator_stages %}
+        {% elif task.full_prompts %}
+        <details class="task-stage-full"><summary>Full task text · Stage {{ sequence }}</summary><pre><code>{{ stage.prompt }}</code></pre></details>
+        {% elif stage.prompt_html and (operator_stages or task.study_version) %}
         <details class="task-stage-full"><summary>Full task text{% if sequence == 1 %} (what the agent is given){% endif %}</summary>{{ stage.prompt_html|safe }}</details>
         {% elif stage.prompt_html %}
         <div class="task-stage-prompt"><p class="field-label">Prompt</p>{{ stage.prompt_html|safe }}</div>

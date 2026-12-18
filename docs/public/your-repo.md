@@ -17,7 +17,7 @@ and a report containing commas in field values.
 
 **Why we changed our advice.** Names-8 led the original study, mostly
 because of one WebSockets run. After [four more runs per setup](https://codequalitybench.pages.dev/studies/5#websockets-repeats),
-Plain averaged 96.215 across five repositories versus 95.240 for Names-8.
+Plain scored 95.72 overall across five repositories versus 95.02 for Names-8.
 Both passed all five WebSockets attempts. Plain used 1.34 million coding
 tokens versus 1.53 million for Names-8.
 

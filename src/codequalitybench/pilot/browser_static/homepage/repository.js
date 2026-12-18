@@ -1,3 +1,55 @@
+const carousel = document.querySelector('[data-carousel]');
+if (carousel?.querySelector('.slide-controls')) {
+  const slides = carousel.querySelectorAll('.study-slide');
+  const insights = document.querySelector('.study-insights');
+  const panels = [slides, insights?.querySelectorAll('.study-insight')].filter(Boolean);
+  const toggle = carousel.querySelector('[data-toggle]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let timer;
+  let paused = motion.matches;
+  let hovering = false;
+  const move = (step) => {
+    const next = (current + step + slides.length) % slides.length;
+    for (const group of panels) {
+      group[current].inert = true;
+      group[current].setAttribute('aria-hidden', 'true');
+      group[next].inert = false;
+      group[next].removeAttribute('aria-hidden');
+    }
+    current = next;
+  };
+  const schedule = () => {
+    clearInterval(timer);
+    toggle.textContent = paused ? '▶' : 'Ⅱ';
+    toggle.setAttribute('aria-label', paused ? 'Start rotation' : 'Pause rotation');
+    carousel.querySelector('.study-slides').setAttribute('aria-live', paused ? 'polite' : 'off');
+    insights?.setAttribute('aria-live', paused ? 'polite' : 'off');
+    if (!paused && !hovering && !document.hidden) timer = setInterval(() => move(1), 10000);
+  };
+  const stop = () => { paused = true; schedule(); };
+  carousel.querySelector('.slide-controls').hidden = false;
+  carousel.querySelector('[data-prev]').onclick = () => { stop(); move(-1); };
+  carousel.querySelector('[data-next]').onclick = () => { stop(); move(1); };
+  toggle.onclick = () => { paused = !paused; schedule(); };
+  carousel.addEventListener('focusin', e => {
+    if (e.target !== toggle || toggle.matches(':focus-visible')) stop();
+  });
+  insights?.addEventListener('focusin', stop);
+  for (const region of [carousel, insights].filter(Boolean)) {
+    region.addEventListener('mouseenter', () => { hovering = true; schedule(); });
+    region.addEventListener('mouseleave', () => { hovering = false; schedule(); });
+  }
+  carousel.addEventListener('click', e => {
+    if (e.target.closest('table') && !window.getSelection().toString()) {
+      slides[current].querySelector('.slide-title').click();
+    }
+  });
+  motion.addEventListener('change', stop);
+  document.addEventListener('visibilitychange', schedule);
+  schedule();
+}
+
 const plot = document.querySelector('#cost-plot');
 if (plot) {
   let pinnedSeries = null;

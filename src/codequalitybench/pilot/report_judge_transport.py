@@ -664,6 +664,30 @@ class ClaudeCodeBroker:
             }
             if type(result.get("api_error_status")) is int:
                 diagnostic["http_status"] = result["api_error_status"]
+            else:
+                # Some print-mode failures omit HTTP status. Never retain raw
+                # errors, which can contain account or prompt details.
+                detail = " ".join(
+                    str(result.get(k, "")) for k in ("subtype", "result", "errors")
+                )
+                for pattern, category in (
+                    (
+                        r"rate.limit|usage.limit|hit your limit|quota|429\b",
+                        "rate-limit",
+                    ),
+                    (
+                        r"unauthorized|authentication|not logged in|token expired",
+                        "authentication",
+                    ),
+                    (r"overloaded|capacity|temporarily unavailable", "capacity"),
+                    (r"timeout|timed out|connection error|ECONN", "connection"),
+                    (r"structured.output|json.schema", "structured-output"),
+                    (r"max.turns", "turn-limit"),
+                    (r"model.*(?:not found|not available|access)", "model-access"),
+                ):
+                    if re.search(pattern, detail, re.IGNORECASE):
+                        diagnostic["category"] = category
+                        break
             raise JudgeBrokerError(diagnostic)
         used = result.get("modelUsage")
         if not isinstance(used, Mapping) or set(used) != {model}:

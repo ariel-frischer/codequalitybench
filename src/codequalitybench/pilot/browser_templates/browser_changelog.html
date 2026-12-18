@@ -1,0 +1,40 @@
+{% extends "browser_base.html" %}
+{% block content %}
+<nav class="browser-actions" aria-label="Benchmark versions">
+  {% if selected %}<a href="/changelog#{{ selected }}">← Changelog</a>{% endif %}
+  {% for key, entry in entries.items() %}
+  <a href="/changelog/{{ key }}"{% if selected == key %} aria-current="page"{% endif %}>{{ entry.version }}</a>
+  {% endfor %}
+</nav>
+{% macro links(key, entry) %}
+  <p class="browse-row-meta">
+    {% if not selected %}<a href="/changelog/{{ key }}">Full changelog and scoring →</a>{% endif %}
+    {% if entry.version in numbers %}
+    <a href="/studies/{{ numbers[entry.version] }}">Study results</a>
+    <a href="/studies/{{ numbers[entry.version] }}/runs">Explore runs</a>
+    {% endif %}
+    {% if selected %}<a href="/docs/scoring">Scoring guide</a>{% endif %}
+  </p>
+{% endmacro %}
+{% if selected %}
+  {% set entry = entries[selected] %}
+  <aside class="history-score" aria-label="Version scoring">
+    <h2>How we scored {{ entry.version }}</h2>
+    <p>{{ entry.scoring }}</p>
+    {{ links(selected, entry) }}
+  </aside>
+  {% if tasks %}<p class="study-tasks">Tasks: {% for name, task in tasks.items() %}<a href="/tasks/{{ task }}">{{ name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  <article class="browser-prose">{{ body_html }}</article>
+{% else %}
+  <ol class="history-list">
+    {% for key, entry in entries.items() %}
+    <li>
+      <h2 id="{{ key }}"><a href="/changelog/{{ key }}">{{ entry.version }} · {{ entry.name }}</a></h2>
+      <p>{{ entry.why }}</p>
+      <p><strong>Scoring:</strong> {{ entry.scoring }}</p>
+      {{ links(key, entry) }}
+    </li>
+    {% endfor %}
+  </ol>
+{% endif %}
+{% endblock %}

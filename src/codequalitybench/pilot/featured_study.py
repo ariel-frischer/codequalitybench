@@ -47,7 +47,7 @@ _STUDY_FIELDS = {
     "limits",
 }
 _ROOT_FIELDS = {"schema_version", "earlier", *_STUDY_FIELDS}
-_MAX_EARLIER = 4
+_MAX_EARLIER = 5
 _SECTION_FIELDS = {"id", "heading", "note", "columns", "rows"}
 _VERDICT_DIRECTIONS = ("up", "down", "eq")
 _STRIP_CELLS = frozenset("pfn")

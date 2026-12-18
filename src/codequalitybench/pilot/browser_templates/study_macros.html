@@ -1,4 +1,56 @@
 {% from "study_figures.html" import figure, strip %}
+{% macro adjusted_table(board, version, study_number=none) %}
+  <table class="scores" aria-label="Adjusted overall scores">
+    <thead><tr><th scope="col">Setup</th><th scope="col">Overall / 100</th><th scope="col">Passed</th></tr></thead>
+    <tbody>
+      {% for row in board.rows %}
+      <tr{% if row.leader %} class="scores-leader"{% endif %}>
+        <th scope="row"><span class="scores-name">{{ row.name }}</span></th>
+        <td class="scores-total">{{ "%.2f"|format(row.score) }}</td>
+        <td>{{ row.passed }}/{{ row.total }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="scores-note">Each repository counts equally. Failed runs score zero.
+    {% if board.legacy %}DeepSeek runs only, using the original design ratings without automatic checks.{% else %}Automatic checks can subtract up to 10 points.{% endif %}
+    {% if board.excluded %}Excluded {{ board.excluded }} infrastructure interruptions.{% endif %}
+    {% if version == "v0.3" %}Uses the later analyzer rescore. The original 80/20 scores appear below.{% endif %}
+    {% if version == "v0.6" %}WebSockets uses the stronger tests. Plain Low was a separate follow-up.{% endif %}
+    {% if version == "v0.7" %}Compare within each model. Budget stops count as zero.{% endif %}
+  </p>
+  <p class="scores-note">{% if study_number %}<a href="/studies/{{ study_number }}">Full results</a> · <a href="/studies/{{ study_number }}/runs">{{ "60 runs" if version == "v0.7" else "Runs" }}</a> · {% endif %}<a href="/docs/scoring">Scoring rubric</a></p>
+{% endmacro %}
+{% set agents = {
+  "v0.1": [("Fable 5.2 (Medium effort)", "oh-my-pi"), ("DeepSeek V4.1 Flash (High effort)", "mini-SWE-agent")],
+  "v0.3": [("Opus 5.5 (Medium effort)", "Claude Code")],
+  "v0.4": [("Opus 5.5 (Medium effort)", "Claude Code")],
+  "v0.5": [("Astra 6.3 (Medium effort)", "mini-SWE-agent")],
+  "v0.6": [("Astra 6.3 (Medium effort; Low for Plain Low)", "mini-SWE-agent")],
+  "v0.7": [("Astra 6.3 (Medium effort)", "mini-SWE-agent"), ("Opus 5.5 (Medium effort)", "Claude Code")]
+} %}
+{% macro coding_models(version) -%}
+  {%- if version in agents %}<span class="coding-model">Code by {{ agents[version]|map(attribute=0)|join(" and ") }}</span>{% endif -%}
+{%- endmacro %}
+{% macro study_setup(version) -%}
+  {% set reviews = {
+    "v0.1": "Astra 6.2 (Medium effort)",
+    "v0.3": "Astra 6.2 on Boltons, Fable 5.2 on TinyDB and WebSockets (both Medium effort)",
+    "v0.4": "Fable 5.2 (Medium effort)",
+    "v0.5": "Astra 6.3 (Medium effort)",
+    "v0.6": "Astra 6.3 (Medium effort)",
+    "v0.7": "Astra 6.3 (Medium effort, setup masked)"
+  } %}
+  {% if version in agents %}
+  <dl class="study-setup">
+    {% for model, harness in agents[version] %}
+    <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></svg>Coding model</dt><dd>{{ model }}</dd></div>
+    <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>Harness</dt><dd>{{ harness }}</dd></div>
+    {% endfor %}
+    <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/></svg>Design review</dt><dd>{{ reviews[version]|task_links(version) }}</dd></div>
+  </dl>
+  {% endif %}
+{%- endmacro %}
 {# Result mark: green up = the tested arm did better on this number, red down = worse, grey = about level. #}
 {% macro mark(direction, large=False) %}<span class="dir {{ direction }}{% if large %} dir--lg{% endif %}"><span aria-hidden="true">{{ {"up": "↑", "down": "↓", "eq": "="}[direction] }}</span>{% if not large %} {{ {"up": "better", "down": "worse", "eq": "about level"}[direction] }}{% else %}<span class="sr-only">{{ {"up": "Better:", "down": "Worse:", "eq": "About level:"}[direction] }}</span>{% endif %}</span>{% endmacro %}
 {# A study's icon, drawn by Lucide (lucide.dev, ISC licence). Names are fixed in featured_study.STUDY_ICONS. #}
@@ -38,7 +90,7 @@
         {% endfor %}
       </ul>
       {% endif %}
-      <p class="found-headline">{% if study.direction %}{{ mark(study.direction, true) }}{% endif %}{{ found.headline }}</p>
+      <p class="found-headline">{% if study.direction %}{{ mark(study.direction, true) }}{% endif %}{{ found.headline|task_links(study.version) }}</p>
       {% if found.cards %}
       <div class="found-cards">
         {% for card in found.cards %}
@@ -49,11 +101,11 @@
             <h4>{{ row.heading }}</h4>
             <div class="fig">
               {% for item in row.figures %}
-              <p class="cap2{% if not loop.first %} gap{% endif %}">{{ item.caption }}{% if item.direction %} {{ mark(item.direction) }}{% endif %}</p>
+              <p class="cap2{% if not loop.first %} gap{% endif %}">{{ item.caption|task_links(study.version) }}{% if item.direction %} {{ mark(item.direction) }}{% endif %}</p>
               {{ figure(item.figure, true) }}
               {% endfor %}
             </div>
-            <p class="verdict {{ row.verdict.direction }}"><span class="vs" aria-hidden="true">{{ {"up": "↑", "down": "↓", "eq": "="}[row.verdict.direction] }}</span>{{ row.verdict.text }}</p>
+            <p class="verdict {{ row.verdict.direction }}"><span class="vs" aria-hidden="true">{{ {"up": "↑", "down": "↓", "eq": "="}[row.verdict.direction] }}</span>{{ row.verdict.text|task_links(study.version) }}</p>
           </section>
           {% endfor %}
           {% if card.note %}<p class="fnote">{{ card.note }}</p>{% endif %}
@@ -63,19 +115,19 @@
       {% endif %}
       {% if found.notes and not brief %}
       <div class="found-notes">
-        {% for note in found.notes %}<p>{{ note }}</p>{% endfor %}
+        {% for note in found.notes %}<p>{{ note|task_links(study.version) }}</p>{% endfor %}
       </div>
       {% endif %}
-      <p class="found-caveat">{{ study.caveat }}</p>
+      <p class="found-caveat">{{ study.caveat|task_links(study.version) }}</p>
 {% endmacro %}
 {# brief (homepage): only the first sentence of each note. #}
-{% macro evidence_tables(sections, brief=False) %}
+{% macro evidence_tables(sections, version, brief=False, number=None) %}
       {% for section in sections %}
       <article class="ev" id="{{ section.id }}" aria-labelledby="{{ section.id }}-heading">
         <header class="ev-head{% if section.summary %} ev-head--fig{% endif %}">
           <div class="ev-text">
-            <h3 id="{{ section.id }}-heading">{{ section.heading }}</h3>
-            {% if section.note %}<p>{% if brief and '. ' in section.note %}{{ section.note.split('. ')[0] }}.{% else %}{{ section.note }}{% endif %}</p>{% endif %}
+            <h3 id="{{ section.id }}-heading">{{ section.heading|task_links(version) }}</h3>
+            {% if section.note %}<p>{% if brief and '. ' in section.note %}{{ section.note.split('. ')[0]|task_links(version) }}.{% else %}{{ section.note|task_links(version) }}{% endif %}</p>{% endif %}
             {% if section.key == "strips" %}
             <p class="scale-key">{{ strip(["p"]) }}pass {{ strip(["f"]) }}fail {{ strip(["n"]) }}not reached. One cell per stage, in order.</p>
             {% endif %}
@@ -96,16 +148,35 @@
             <thead><tr>{% for column in section.columns %}<th scope="col">{{ column }}</th>{% endfor %}</tr></thead>
             <tbody>
               {% for row in section.rows %}
-              <tr{% if row.total %} class="total"{% endif %}>{% for cell in row.cells %}<{{ cell.tag }}{% if cell.tag == "th" %} scope="row"{% endif %}{% if cell.cls %} class="{{ cell.cls }}"{% endif %}>{{ cell.html }}</{{ cell.tag }}>{% endfor %}</tr>
+              <tr{% if row.total %} class="total"{% endif %}>{% for cell in row.cells %}<{{ cell.tag }}{% if cell.tag == "th" %} scope="row"{% endif %}{% if cell.cls %} class="{{ cell.cls }}"{% endif %}>{{ cell.html.unescape()|task_links(version) if cell.tag == "th" else cell.html }}</{{ cell.tag }}>{% endfor %}</tr>
               {% endfor %}
             </tbody>
           </table>
         </div>
+        {% if section.id == "plain-effort" and number %}
+        <p class="scores-note"><a href="/docs/scoring">Scoring rubric</a></p>
+        <details class="effort-runs">
+          <summary>Explore the 23 comparison runs</summary>
+          {% for name in ["TinyDB", "Click", "Rich", "WebSockets", "h11"] %}
+          <div>
+            <strong>{{ name }}</strong>
+            {% for effort, ids in [("Low", [1,2,3]), ("Medium", [2,3,4,5] if name == "WebSockets" else [1])] %}
+            <p>{{ effort }}
+              {% for id in ids %}
+              <a href="/studies/{{ number }}/runs/{{ name|lower }}-plain-{{ 'low-' if effort == 'Low' else '' }}{{ id }}" aria-label="{{ name }} {{ effort }} run {{ id }}">Run {{ id }}{% if name == "WebSockets" and effort == "Low" and id == 1 %} (failed){% endif %}</a>
+              {% endfor %}
+            </p>
+            {% endfor %}
+          </div>
+          {% endfor %}
+          <a href="/studies/{{ number }}/runs">All study runs</a>
+        </details>
+        {% endif %}
       </article>
       {% endfor %}
 {% endmacro %}
-{% macro limits_list(limits, number) %}
+{% macro limits_list(limits, number, version) %}
       <ul class="study-limits">
-        {% for limit in limits %}<li>{{ limit.text }}{% if limit.more %} <a class="limit-more" href="/studies/{{ number }}/{{ limit.more.page }}">{{ limit.more.label }}</a>{% endif %}</li>{% endfor %}
+        {% for limit in limits %}<li>{{ limit.text|task_links(version) }}{% if limit.more %} <a class="limit-more" href="/studies/{{ number }}/{{ limit.more.page }}">{{ limit.more.label }}</a>{% endif %}</li>{% endfor %}
       </ul>
 {% endmacro %}

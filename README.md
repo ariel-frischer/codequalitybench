@@ -17,6 +17,26 @@ code works and how well it is designed.
 
 ## What we learned so far
 
+### Plain vs Ponytail: the result depended on the model
+
+In [v0.7](https://codequalitybench.pages.dev/studies/6), each model tried
+the task alone (Plain) and with Ponytail’s instructions three times on
+each of five repositories. Compare setups within a model: Astra used
+mini-SWE-agent and Opus used Claude Code.
+
+| Model | Setup | Adjusted overall / 100 | Passed |
+| --- | --- | ---: | ---: |
+| GPT-6.3 Astra | Plain | **95.45** | 14/14 |
+| GPT-6.3 Astra | Ponytail | 83.69 | 12/14 |
+| Claude Opus 5.5 | Plain | 33.14 | 6/15 |
+| Claude Opus 5.5 | Ponytail | **51.27** | 9/14 |
+
+[Scoring rubric](docs/public/scoring.md) · [Explore all 60 attempts](https://codequalitybench.pages.dev/studies/6/runs)
+
+Two WebSockets failures put Ponytail behind for Astra. Opus hit the stage
+limit six times with Plain and never with Ponytail. Failed tests and stage
+limits score zero. Three infrastructure interruptions are excluded.
+
 ### GPT-6.3 Astra: start with the task alone
 
 In [v0.6](https://codequalitybench.pages.dev/studies/5), Astra made three
@@ -25,15 +45,17 @@ and counted coding tokens across all three changes, including work from v0.5.
 After fixing the Rich and WebSockets reference solutions, we had Astra
 review all eight affected submissions again. All five tasks count equally.
 
-| Setup | Mean design / 100 | Coding tokens |
-| --- | ---: | ---: |
-| Plain | 96.215 | 1,338,791 |
-| [Names-8](benchmarks/instruction-sets/principles-names-8.md) | 95.240 | 1,534,219 |
-| [Book-3](benchmarks/instruction-sets/principles-book-rules.md) | 95.963 | 1,645,444 |
-| [Book-8](benchmarks/instruction-sets/principles-book-rules-8.md) | 93.367 | 1,529,365 |
+| Setup | Adjusted overall / 100 | Passing design / 100 | Coding tokens |
+| --- | ---: | ---: | ---: |
+| Plain | 95.72 | 96.215 | 1,338,791 |
+| [Names-8](benchmarks/instruction-sets/principles-names-8.md) | 95.02 | 95.240 | 1,534,219 |
+| [Book-3](benchmarks/instruction-sets/principles-book-rules.md) | 84.28 | 95.963 | 1,645,444 |
+| [Book-8](benchmarks/instruction-sets/principles-book-rules-8.md) | 86.19 | 93.367 | 1,529,365 |
+
+[Scoring rubric](docs/public/scoring.md)
 
 **Plain narrowly leads** after [four WebSockets reruns per setup](https://codequalitybench.pages.dev/studies/5#websockets-repeats).
-We averaged passing WebSockets runs before combining repositories.
+Overall counts failed runs as zero. Passing designs lose up to ten points for automatic checks across the three changes. Each repository counts equally.
 Plain and Names-8 passed 5/5, Book-3 passed 2/5 and Book-8 passed 3/5.
 Tokens include all attempts.
 In [v0.5](https://codequalitybench.pages.dev/studies/4),

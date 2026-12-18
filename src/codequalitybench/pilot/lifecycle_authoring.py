@@ -24,11 +24,13 @@ from codequalitybench.pilot.repository_grading import (
     grade_lifecycle_stage,
 )
 from codequalitybench.repository_task_drafts import (
+    AUTHORING_ONLY_LIFECYCLES,
     BOLTONS_LIFECYCLE_TASK_ID,
     BOLTONS_LIFECYCLE_V3_TASK_ID,
     BOLTONS_LIFECYCLE_V4_TASK_ID,
     BOLTONS_LIFECYCLE_V5_TASK_ID,
     LIFECYCLE_TASK_IDS,
+    MARSHMALLOW_TASK_IDS,
     TINYDB_LIFECYCLE_V3_TASK_ID,
     TINYDB_LIFECYCLE_V4_TASK_ID,
     TINYDB_LIFECYCLE_V5_TASK_ID,
@@ -166,9 +168,19 @@ def _stage_patches(task_id: str, stage: str) -> Mapping[str, tuple[str, ...]]:
     listed = _STAGE_PATCHES.get(task_id, {}).get(stage)
     if listed is not None:
         return listed
-    names = lifecycle_stage_names(lifecycle_stage_sequence(stage))
+    names = (
+        ("initial",)
+        if stage == "initial"
+        else lifecycle_stage_names(lifecycle_stage_sequence(stage))
+    )
     staged = tuple(lifecycle_stage_files(name).patch_path for name in names)
     derived: dict[str, tuple[str, ...]] = {"reference": staged, "staged": staged}
+    if task_id in MARSHMALLOW_TASK_IDS:
+        controls = (
+            ("first-wins",) if stage == "initial" else ("root-only", "lost-legacy")
+        )
+        for name in controls:
+            derived[f"negative:{name}"] = (*staged, f"evaluator/controls/{name}.patch")
     alternative = tuple(f"evaluator/stages/alternative-{name}.patch" for name in names)
     derived["alternative-staged"] = alternative
     if len(names) > 1:
@@ -498,7 +510,7 @@ def lifecycle_variants(
     repository: Path, task_id: str, stage: str
 ) -> dict[str, tuple[str, ...]]:
     """Return the patch sequence of every non-cheat variant for one stage."""
-    if task_id not in LIFECYCLE_TASK_IDS or stage not in lifecycle_stages(task_id):
+    if stage not in lifecycle_stages(task_id):
         raise ValueError("unknown lifecycle task or stage")
     draft = load_lifecycle_draft(repository, task_id)
     variants: dict[str, tuple[str, ...]] = {"baseline": ()}
@@ -564,7 +576,7 @@ def build_variant(repository: Path, task_id: str, stage: str, variant: str) -> b
     """Build the retained submission archive for one variant of one stage."""
     variants = lifecycle_variants(repository, task_id, stage)
     draft = load_lifecycle_draft(repository, task_id)
-    if variant in _CHEATS:
+    if variant in _CHEATS and task_id in _CHEAT_TARGETS:
         base, transform = _CHEATS[variant]
         files = _apply(draft, variants[base] if base else ())
         transform(files, _CHEAT_TARGETS[task_id])
@@ -593,7 +605,11 @@ def _stage_name(value: str) -> str:
 def main(arguments: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--repository", type=Path, default=Path.cwd())
-    parser.add_argument("--task", required=True, choices=sorted(LIFECYCLE_TASK_IDS))
+    parser.add_argument(
+        "--task",
+        required=True,
+        choices=sorted(LIFECYCLE_TASK_IDS.union(AUTHORING_ONLY_LIFECYCLES)),
+    )
     parser.add_argument("--stage", required=True, type=_stage_name)
     parser.add_argument(
         "--variant",

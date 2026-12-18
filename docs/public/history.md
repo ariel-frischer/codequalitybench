@@ -1,10 +1,42 @@
 # Benchmark history
 
+## v0.7: Plain vs Ponytail
+
+Does asking an agent to make the smallest sufficient change save work without losing correctness? We compared the task alone with the same task prefixed by the complete Ponytail skill. Astra 6.3 and Opus 5.5 each attempted three changes on five repositories, three times per setup.
+
+**Scoring:** A separate Astra reviewer rated the final change without the setup label. We applied the capped analyzer penalty across all three stages. Failed tests and stage limits score zero. Three controller interruptions are excluded. Each repository counts equally.
+
+### Results across 60 attempts
+
+Of 60 attempts, 41 passed, 10 failed tests, six hit stage limits and three were interrupted. Two Ponytail failures on WebSockets left Plain ahead for Astra. Opus hit six stage limits with Plain and none with Ponytail. Only five Opus pairs passed both ways, so the measured savings on those pairs have limited coverage.
+
 ## v0.6: Eight Names or Forty Rules?
 
 In v0.5, 22 of 27 first changes scored at least 99. Would a third request expose design decisions that looked fine at first? We extended three tasks, added two repositories and let reviewers test their suspicions.
 
-**Scoring:** One blind Astra design rating out of 100 for the final change. No analyzer penalty. All five repositories count equally, using corrected references for Rich and WebSockets.
+**Scoring:** One blind Astra design rating for the final change, minus up to 10 points for automatic checks across all three changes. Failed runs count as zero. All five repositories count equally.
+
+### 2026-12-18: Adjusted overall
+
+We measured the stored submissions without asking for new reviews. Plain scored 95.72 and Names-8 scored 95.02. Both passed nine of nine. Book-3 had the second-highest design rating among passing submissions, but it failed three WebSockets attempts. Book-8 failed two, putting it ahead of Book-3 overall, 86.19 to 84.28. The difference comes from one repository. The separate Plain Low follow-up scored 88.12 with 14 of 15 passing.
+
+### Plain at Low effort
+
+We ran the task-only prompt three more times per repository at Low coding
+effort. The reviewer stayed at Medium. Low passed 14 of 15 runs. One
+WebSockets submission failed the third change and received no design rating.
+For Rich’s second run, the reviewer returned its first inspection plan twice
+in one response. We used one identical copy to continue the review.
+
+Against four earlier Medium runs and the four Medium WebSockets repeats,
+Low used 49% fewer coding tokens and took 30% less coding time. Design
+averaged 94.77 versus 96.81 among passing runs, weighting repositories
+equally. Using the original WebSockets run instead of the repeats gives
+Medium 93.83 for design. Adjusted overall favors Medium either way:
+96.32 with the repeats or 93.33 with the original, versus 88.12 for Low.
+The headline Medium score of 95.72 includes all five WebSockets attempts.
+The comparison is exploratory and separate from the four
+prompt setups below.
 
 ### What changed in the experiment
 
@@ -90,14 +122,15 @@ supported comparison. All three failed at the last stage.
 The [WebSockets repeats](https://codequalitybench.pages.dev/studies/5#websockets-repeats)
 are shown separately and included in a new five-repository mean.
 We average passing WebSockets ratings first, then give each repository
-20% of the overall score. The two original book submissions failed the
+20% of the design mean. The two original book submissions failed the
 stronger tests, so their ratings count only in the historical table.
 Token totals include all attempts, even failures.
 
 | Including reruns | Plain | Names-8 | Book-3 | Book-8 |
 | --- | ---: | ---: | ---: | ---: |
 | WebSockets passed | 5/5 | 5/5 | 2/5 | 3/5 |
-| Overall mean | 96.215 | 95.240 | 95.963 | 93.367 |
+| Adjusted overall | 95.72 | 95.02 | 84.28 | 86.19 |
+| Passing design mean | 96.215 | 95.240 | 95.963 | 93.367 |
 
 We chose this task after seeing the results. Repeating the other four
 would help distinguish a stable difference from ordinary run-to-run noise.
@@ -222,7 +255,11 @@ separate the effects of the instructions from run-to-run variation.
 
 The longer rulebook in v0.4 had no clear advantage. Could the names alone remind an agent what to look for? We switched to Astra 6.3, tested eight principles, and compared reviews with and without a PR description.
 
-**Scoring:** Blind design ratings out of 100, without an analyzer penalty. We report initial and follow-up means separately for the same completed pairs. PR-assisted reviews never enter those means.
+**Scoring:** The adjusted total uses both blind ratings and both analyzer scores. Original tables show design alone for each change. PR-assisted reviews never enter either score.
+
+### 2026-12-18: Adjusted overall
+
+All 24 completed attempts passed. Three Rich adapter interruptions are excluded. Giving each repository equal weight and applying the capped penalty puts Names-8 at 96.41, Book-8 at 96.29 and Plain at 95.76. The original 1.55-point Book-8 advantage over Plain was for follow-up design alone. Across both changes the adjusted difference is 0.54 points, too small here to recommend the longer rulebook.
 
 ### Choosing tasks and handling interruptions
 

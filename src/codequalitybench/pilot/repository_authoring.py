@@ -47,6 +47,7 @@ def sandbox_command(
     arguments: list[str],
     *,
     toolchain: Path | None = None,
+    read_only: bool = False,
 ) -> list[str]:
     """Expose only runtime libraries, one disposable repository, and its verifier."""
     bwrap = shutil.which("bwrap")
@@ -83,7 +84,7 @@ def sandbox_command(
         if toolchain is not None
         else sysconfig.get_path("purelib"),
         "/opt/site",
-        "--bind",
+        "--ro-bind" if read_only else "--bind",
         str(workspace.absolute()),
         "/app",
         "--ro-bind",
@@ -93,6 +94,7 @@ def sandbox_command(
         "/proc",
         "--dev",
         "/dev",
+        *(["--size", "67108864"] if read_only else []),
         "--tmpfs",
         "/tmp",
         "--setenv",

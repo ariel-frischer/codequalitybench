@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add [v0.7 Plain vs Ponytail](https://codequalitybench.pages.dev/studies/6)
+  with all 60 attempts, individual run downloads and stage diffs.
+- Show correctness-adjusted scores across six studies and rotate homepage
+  results from newest to oldest with matching takeaways and run links.
+
 - Restore Rich and WebSockets to the five-task comparison using eight
   corrected-reference Astra reviews of the unchanged submissions.
 

@@ -18,8 +18,10 @@ from codequalitybench.instruction_sets import (
 from codequalitybench.repository_task_drafts import (
     BABEL_TASK_ID,
     BUILD_TEST_TOOLCHAIN_BINDING_ID,
+    MARSHMALLOW_TASK_IDS,
     NETWORKX_SOURCE_ADMITTED_TASK_ID,
     TINYDB_TASK_ID,
+    LifecycleDraft,
     babel_runtime_identity,
     lifecycle_stage_sequence,
     networkx_runtime_identity,
@@ -671,6 +673,15 @@ def _lifecycle_package_file(draft: Any, relative: str) -> bytes:
     return raw
 
 
+def materialize_lifecycle_dependencies(draft: LifecycleDraft, toolchain: Path) -> None:
+    """Provide the same pinned, pure-Python test extra to both stage environments."""
+    if draft.task_id in MARSHMALLOW_TASK_IDS:
+        raw = _lifecycle_package_file(draft, "visible/simplejson.tar.gz")
+        materialize_repository(
+            inspect_archive(raw, "repository"), toolchain / "simplejson"
+        )
+
+
 def lifecycle_stage_instruction(draft: Any, stage: str) -> bytes:
     """Return the agent instruction for one lifecycle stage.
 
@@ -802,6 +813,7 @@ def materialize_harbor_lifecycle_stage(
     tests.mkdir(mode=0o700)
     materialize_repository(files, environment / "repository")
     materialize_test_toolchain(environment / "test-toolchain")
+    materialize_lifecycle_dependencies(draft, environment / "test-toolchain")
     (destination / "instruction.md").write_bytes(instruction)
     if instruction_set is not None and instruction_delivery == CLAUDE_MD_DELIVERY:
         (destination / "instruction-set.md").write_bytes(instruction_set.text)

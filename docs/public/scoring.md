@@ -10,12 +10,12 @@ not as a validated claim about real-world engineering ability.
 
 ## How a run is scored
 
-Correctness is a gate. Check the label above the results first:
+**Adjusted overall** answers “How often did the setup deliver working code, and how good was it?” A failed required test or an agent running out of its allotted budget gives the entire run zero. Infrastructure interruptions are excluded from both the score and the pass denominator. We average eligible attempts within each repository, then give each repository equal weight. Five repeats on one repository cannot outweigh a single run on another.
 
-- **Design** measures the reviewer's assessment of the code. The v0.5 and
-  v0.6 studies report this directly, without an analyzer penalty.
-- **Overall** combines design with automatic checks. Under the current
-  formula, a clean result leaves the design score unchanged.
+- **Design** is the reviewer's rating before the penalty. Later tables keep the original study measurements and denominators.
+- **Overall** for a passing run combines design with automatic checks. In v0.5 we average both design ratings. In v0.6 only the final change was rated. In both, we average analyzer scores across all stages before applying the penalty to the run. The original design ratings did not change.
+- **v0.7:** As in v0.6, only the third change gets a design rating. We average all three analyzer scores. Compare Plain and Ponytail within each model and harness. Paired usage comparisons include only repeats where both setups passed on the same repository.
+- **Historical coverage:** v0.3 and v0.4 use the existing capped scores averaged across stages. The v0.1 pilot shows only the public DeepSeek runs with its original unweighted design ratings and no analyzer penalty. Compare setups within one study.
 
 **Scoring by study:** v0.6 · v0.5 · v0.4 · v0.3 · v0.2 · v0.1
 
@@ -102,10 +102,7 @@ None of these changes pass or fail or any score.
 
 ### Missing evidence
 
-A failed stage gets no overall score; its design and analyzer scores stay
-visible. A missing or invalid review withholds the overall score with the
-reason. Nothing missing is filled in with zero, and stages are never dropped to
-produce a total.
+A failed stage has no quality rating in the adjusted calculation. Its run still counts as zero. A missing review on a passing run is different: it withholds the total rather than creating a zero. Older stage counts remain visible even when a stronger test changed the final outcome.
 
 ## Bench scoring versions
 

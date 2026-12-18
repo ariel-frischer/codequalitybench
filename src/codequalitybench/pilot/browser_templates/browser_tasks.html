@@ -3,6 +3,19 @@
 {% set title = "Task library" %}
 {% set lede = "The repository tasks this benchmark is built on." if hide_runs else "The three repository tasks behind the current leaderboard." %}
 {% block content %}
+{% for version, number, briefs in study_groups %}
+<section class="report-section browse-collection" aria-labelledby="study-{{ number }}">
+  <div class="browse-section-heading"><div><p class="section-index">{{ briefs|length }} tasks</p><h2 id="study-{{ number }}">{{ version }} · <a href="/studies/{{ number }}">{{ briefs[0].stages|length }} changes</a></h2></div></div>
+  <ul class="browse-list">
+    {% for brief in briefs %}
+    <li class="browse-row"><div class="browse-row-main">
+      <h3 class="browse-row-title"><a href="/tasks/{{ brief.task_id }}">{{ brief.title }}</a></h3>
+      <p class="browse-row-summary">{% for stage in brief.stages %}{{ stage.title }}{% if not loop.last %} {% endif %}{% endfor %}</p>
+    </div></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
 <section class="report-section browse-collection" aria-labelledby="repository-tasks">
   <div class="browse-section-heading"><div><p class="section-index">{{ current_tasks|length }} task records</p><h2 id="repository-tasks">Repository tasks</h2></div></div>
   {% if current_tasks %}

@@ -2627,6 +2627,182 @@ LIFECYCLE_DRAFTS: Mapping[str, Mapping[str, Any]] = MappingProxyType(
     }
 )
 LIFECYCLE_TASK_IDS = frozenset(LIFECYCLE_DRAFTS)
+# Offline authoring must not add a task to CLI discovery or live dispatch.
+MARSHMALLOW_TASK_ID = "repo-medium-001-marshmallow-aliases-lifecycle-v1"
+MARSHMALLOW_V2_TASK_ID = "repo-medium-001-marshmallow-aliases-lifecycle-v2"
+MARSHMALLOW_TASK_IDS = frozenset({MARSHMALLOW_TASK_ID, MARSHMALLOW_V2_TASK_ID})
+TINYDB_PAGES_TASK_ID = "repo-medium-002-tinydb-report-pages-lifecycle-v1"
+CLICK_ALIASES_TASK_ID = "repo-medium-003-click-command-aliases-lifecycle-v1"
+RICH_FORMATTING_TASK_ID = "repo-medium-004-rich-conditional-formatting-lifecycle-v1"
+_EARLY_PILOTS: Mapping[str, Mapping[str, Any]] = MappingProxyType(
+    {
+        RICH_FORMATTING_TASK_ID: MappingProxyType(
+            {
+                "draft_id": "rich-conditional-formatting-lifecycle-v1",
+                "difficulty": "medium",
+                "manifest_digest": "sha256:a92386f3164b44ba18e3809e8b7a5bd0674adde2383635bbfa5fa3a01be9b041",
+                "predecessor_task_id": None,
+                "source": "archive",
+                "regression_tests": (
+                    "tests/test_rule_in_table.py",
+                    "tests/test_style.py",
+                    "tests/test_styled.py",
+                    "tests/test_table.py",
+                ),
+                "protected_roots": ("tests",),
+            }
+        ),
+        CLICK_ALIASES_TASK_ID: MappingProxyType(
+            {
+                "draft_id": "click-command-aliases-lifecycle-v1",
+                "difficulty": "medium",
+                "manifest_digest": "sha256:c8515e3ac44bce45f939471aaf19d2e372e59b2d0235cb503aabb86cff228530",
+                "predecessor_task_id": None,
+                "source": "archive",
+                "license_path": "LICENSE.txt",
+                # Upstream marks nested groups in chains as an unconditional xfail.
+                "regression_tests": (
+                    "--deselect=tests/test_chain.py::test_group_chaining",
+                    "tests/test_commands.py",
+                    "tests/test_chain.py",
+                    "tests/test_shell_completion.py",
+                    "tests/test_context.py",
+                    "tests/test_normalization.py",
+                    "tests/test_command_decorators.py",
+                ),
+                "protected_roots": ("tests",),
+            }
+        ),
+        TINYDB_PAGES_TASK_ID: MappingProxyType(
+            {
+                "draft_id": "tinydb-report-pages-lifecycle-v1",
+                "difficulty": "medium",
+                "manifest_digest": "sha256:138030f0eb895b44dc5d7e8cc15e7d60f99d3f7efb545028ead4a965513dcdc9",
+                "predecessor_task_id": None,
+                "source": "archive",
+                "regression_tests": LIFECYCLE_DRAFTS[TINYDB_LIFECYCLE_V8_TASK_ID][
+                    "regression_tests"
+                ],
+                "protected_roots": ("tests",),
+            }
+        ),
+    }
+    | {
+        task_id: MappingProxyType(
+            {
+                "draft_id": task_id.removeprefix("repo-medium-001-"),
+                "difficulty": "medium",
+                "manifest_digest": manifest,
+                "predecessor_task_id": predecessor,
+                "source": "archive",
+                # CQB supplies its own pytest.ini. Match the upstream runtime suite;
+                # mypy_test_cases contains static type-checking examples only.
+                "regression_tests": ("--ignore=tests/mypy_test_cases", "tests"),
+                "protected_roots": (
+                    "tests",
+                    "simplejson",
+                    "simplejson.py",
+                    "src/simplejson",
+                    "src/simplejson.py",
+                ),
+            }
+        )
+        for task_id, manifest, predecessor in (
+            (
+                MARSHMALLOW_TASK_ID,
+                "sha256:34deb80dbf1c60b7f2556dfbac796ea226351e7ea2e4a035c3d0e5090d442894",
+                None,
+            ),
+            (
+                MARSHMALLOW_V2_TASK_ID,
+                "sha256:fef372e2425ca93f57c8016d20ac8bb838fdda49017cd350291f28da5bcd6c92",
+                MARSHMALLOW_TASK_ID,
+            ),
+        )
+    }
+)
+STUDY06_TASKS = MappingProxyType(
+    {
+        "tinydb": "repo-medium-002-tinydb-report-pages-lifecycle-v2",
+        "click": "repo-medium-003-click-command-aliases-lifecycle-v2",
+        "rich": "repo-medium-004-rich-conditional-formatting-lifecycle-v2",
+        "websockets": "repo-medium-005-websockets-header-overlay-lifecycle-v1",
+        "h11": "repo-medium-006-h11-strict-trailer-lifecycle-v2",
+    }
+)
+
+
+def _study06_entry(name: str, sha: str, source: Mapping[str, Any]) -> Mapping[str, Any]:
+    return MappingProxyType(
+        {
+            **source,
+            "draft_id": STUDY06_TASKS[name].split("-", 3)[3],
+            "difficulty": "medium",
+            "manifest_digest": "sha256:" + sha,
+            "predecessor_task_id": None,
+            "stages": lifecycle_stage_names(3),
+        }
+    )
+
+
+_PRE_AUDIT_LIFECYCLES: Mapping[str, Mapping[str, Any]] = MappingProxyType(
+    {
+        **_EARLY_PILOTS,
+        STUDY06_TASKS["tinydb"]: _study06_entry(
+            "tinydb",
+            "776be9b1b0d268c510bff7ebecab35441d67326537dc878a9cb5746310138f9d",
+            _EARLY_PILOTS[TINYDB_PAGES_TASK_ID],
+        ),
+        STUDY06_TASKS["click"]: _study06_entry(
+            "click",
+            "6eaec75fc5ba8baf254696a0c598070342eafd97710318044ce3cac5703d8b05",
+            _EARLY_PILOTS[CLICK_ALIASES_TASK_ID],
+        ),
+        STUDY06_TASKS["rich"]: _study06_entry(
+            "rich",
+            "ae051d0ccc9eee70dc1ea926fd614ce8560140bd759af34d784c2f4e0a17983c",
+            _EARLY_PILOTS[RICH_FORMATTING_TASK_ID],
+        ),
+        STUDY06_TASKS["websockets"]: _study06_entry(
+            "websockets",
+            "6ba7e0c65436f26783d158792734f7d1662788d32eb280ab4cea345e36a28310",
+            {
+                **LIFECYCLE_DRAFTS[WEBSOCKETS_LIFECYCLE_V5_TASK_ID],
+                "regression_tests": (
+                    "tests/test_datastructures.py",
+                    "tests/test_headers.py",
+                    "tests/test_http11.py",
+                ),
+            },
+        ),
+        "repo-medium-005-websockets-header-overlay-lifecycle-v2": MappingProxyType(
+            {
+                **LIFECYCLE_DRAFTS[WEBSOCKETS_LIFECYCLE_V5_TASK_ID],
+                "draft_id": "websockets-header-overlay-lifecycle-v2",
+                "difficulty": "medium",
+                "manifest_digest": "sha256:c110ae960f3307bb83e0e367b1236ba968082fe06b84305459b3d9a45423324e",
+                "predecessor_task_id": STUDY06_TASKS["websockets"],
+                "stages": lifecycle_stage_names(3),
+                "regression_tests": (
+                    "tests/test_datastructures.py",
+                    "tests/test_headers.py",
+                    "tests/test_http11.py",
+                ),
+            }
+        ),
+        STUDY06_TASKS["h11"]: _study06_entry(
+            "h11",
+            "81cdbc56c4edf81b723403ff3f54ae09768481c196486eba45dd5815a0a6882d",
+            {
+                "source": "archive",
+                "license_path": "LICENSE.txt",
+                "protected_roots": ("h11/tests",),
+                "regression_tests": ("h11/tests",),
+            },
+        ),
+    }
+)
+
 # Public tasks whose Harbor build and agent run use the static no-network Docker
 # environment (offline-build marker, no egress-control sidecar).
 STATIC_NO_NETWORK_TASK_IDS = frozenset(
@@ -2634,9 +2810,39 @@ STATIC_NO_NETWORK_TASK_IDS = frozenset(
 )
 
 
+_AUDITED_MANIFESTS = {
+    "tinydb": "ee39e6e1eaeeea028162080d38da5e8b71bb8764e5e07346d4dcedb11db88f77",
+    "click": "59c8b27b2b08af1197b192da8645718a333d341ebeb841bb60e256691045efcc",
+    "rich": "8bf01a7e9d40e24afdf6dae276959c3f35fe5f0efbaa325f1b46da0f9c3930aa",
+    "websockets": "05b56affaf180095275ef5adb794df9412a0a877e474ee9e499a858e404fbb71",
+    "h11": "962d61b7924fa74f85dc99200b21126e1d6b0bde758a79eb333dc9c39a0d09fb",
+}
+
+
+def _audited_lifecycles() -> dict[str, Mapping[str, Any]]:
+    entries = {}
+    for name, sha in _AUDITED_MANIFESTS.items():
+        stem = STUDY06_TASKS[name].rsplit("-v", 1)[0]
+        predecessor = f"{stem}-v2"
+        entries[f"{stem}-v3"] = MappingProxyType(
+            {
+                **_PRE_AUDIT_LIFECYCLES[predecessor],
+                "draft_id": stem.split("-", 3)[3] + "-v3",
+                "manifest_digest": "sha256:" + sha,
+                "predecessor_task_id": predecessor,
+            }
+        )
+    return entries
+
+
+AUTHORING_ONLY_LIFECYCLES: Mapping[str, Mapping[str, Any]] = MappingProxyType(
+    {**_PRE_AUDIT_LIFECYCLES, **_audited_lifecycles()}
+)
+
+
 def lifecycle_stages(task_id: str) -> tuple[str, ...]:
     """The ordered stage names a registered lifecycle draft declares."""
-    entry = LIFECYCLE_DRAFTS.get(task_id)
+    entry = LIFECYCLE_DRAFTS.get(task_id) or AUTHORING_ONLY_LIFECYCLES.get(task_id)
     if entry is None:
         raise ValueError("unknown lifecycle draft task")
     stages = tuple(entry.get("stages", LIFECYCLE_BASE_STAGES))
@@ -2733,7 +2939,7 @@ def _lifecycle_source(
         raise ValueError("lifecycle draft archive digest mismatch")
     files = inspect_archive(archive, str(upstream.get("archive_prefix")))
     license_bytes = (package / "visible/LICENSE.upstream").read_bytes()
-    if files.get("LICENSE") != license_bytes:
+    if files.get(entry.get("license_path", "LICENSE")) != license_bytes:
         raise ValueError("lifecycle draft license does not match source")
     return files, str(upstream["commit"])
 
@@ -2743,7 +2949,7 @@ def load_lifecycle_draft(repository: Path, task_id: str) -> LifecycleDraft:
 
     Reads bytes only; no upstream, evaluator, reference or sealed code runs.
     """
-    entry = LIFECYCLE_DRAFTS.get(task_id)
+    entry = LIFECYCLE_DRAFTS.get(task_id) or AUTHORING_ONLY_LIFECYCLES.get(task_id)
     if entry is None:
         raise ValueError("unknown lifecycle draft task")
     package = repository / "benchmarks/repository-task-drafts" / entry["draft_id"]

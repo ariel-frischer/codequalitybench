@@ -155,6 +155,54 @@ _REVIEWED_DRAFT_SOURCE_COPIES: dict[str, tuple[str, str, int]] = {
     ),
 }
 _REVIEWED_DRAFT_ARCHIVES: dict[str, tuple[str, int]] = {
+    "benchmarks/repository-task-drafts/rich-conditional-formatting-lifecycle-v2/visible/upstream.tar.gz": (
+        "sha256:b5e80bc998a2adac4311620a9a65fb66b6ea2610d37a238adbc649dcb741d489",
+        15_065_250,
+    ),
+    "benchmarks/repository-task-drafts/click-command-aliases-lifecycle-v2/visible/upstream.tar.gz": (
+        "sha256:04b8b1ab6ee5312036be45b73e8a206560f1c8c65348aa2812c233707fdf2d93",
+        399_975,
+    ),
+    "benchmarks/repository-task-drafts/tinydb-report-pages-lifecycle-v2/visible/upstream.tar.gz": (
+        "sha256:2a8db4fc3ec5880e84dfbaad06cd19baa281154206476a6a32c72c1cedd5b262",
+        151_380,
+    ),
+    "benchmarks/repository-task-drafts/websockets-header-overlay-lifecycle-v1/visible/upstream.tar.gz": (
+        "sha256:925dad31573da47660f1393481a682780f4ed4570f3e72eccc1d36ac0d06702a",
+        529_580,
+    ),
+    "benchmarks/repository-task-drafts/h11-strict-trailer-lifecycle-v2/visible/upstream.tar.gz": (
+        "sha256:a6348be54f62a3d19912d8bd393606cf854d36ea79519056137ca4320fca9239",
+        107_826,
+    ),
+    "benchmarks/repository-task-drafts/rich-conditional-formatting-lifecycle-v1/visible/upstream.tar.gz": (
+        "sha256:b5e80bc998a2adac4311620a9a65fb66b6ea2610d37a238adbc649dcb741d489",
+        15_065_250,
+    ),
+    "benchmarks/repository-task-drafts/click-command-aliases-lifecycle-v1/visible/upstream.tar.gz": (
+        "sha256:04b8b1ab6ee5312036be45b73e8a206560f1c8c65348aa2812c233707fdf2d93",
+        399_975,
+    ),
+    "benchmarks/repository-task-drafts/tinydb-report-pages-lifecycle-v1/visible/upstream.tar.gz": (
+        "sha256:2a8db4fc3ec5880e84dfbaad06cd19baa281154206476a6a32c72c1cedd5b262",
+        151_380,
+    ),
+    "benchmarks/repository-task-drafts/marshmallow-aliases-lifecycle-v2/visible/upstream.tar.gz": (
+        "sha256:21707b5295bdc029610690095ba6fbc8aebb2b8fc2a3c2abba849c5356f61780",
+        97_458,
+    ),
+    "benchmarks/repository-task-drafts/marshmallow-aliases-lifecycle-v2/visible/simplejson.tar.gz": (
+        "sha256:214a17300966da42c4a0a902c210370a5cf361dd29c517669e741fbc75e0c61b",
+        21_748,
+    ),
+    "benchmarks/repository-task-drafts/marshmallow-aliases-lifecycle-v1/visible/upstream.tar.gz": (
+        "sha256:21707b5295bdc029610690095ba6fbc8aebb2b8fc2a3c2abba849c5356f61780",
+        97_458,
+    ),
+    "benchmarks/repository-task-drafts/marshmallow-aliases-lifecycle-v1/visible/simplejson.tar.gz": (
+        "sha256:214a17300966da42c4a0a902c210370a5cf361dd29c517669e741fbc75e0c61b",
+        21_748,
+    ),
     # Boltons v5 is the pinned upstream commit minus the agent-config paths under
     # `.omp/`, removed so the task carries no agent instruction file. Registration
     # preserves exact bytes only.

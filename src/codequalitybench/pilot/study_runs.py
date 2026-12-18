@@ -13,11 +13,14 @@ tests or the reference solution: those would give away what a task rewards.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
+from collections import defaultdict
 from collections.abc import Mapping
 from decimal import Decimal
 from pathlib import Path
+from statistics import mean
 from typing import Any
 
 from codequalitybench.pilot.benchmark_report_scoring import (
@@ -63,6 +66,96 @@ _HUNK = re.compile(r"@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@")
 
 class RunsError(ValueError):
     """Run data cannot be exported or shown."""
+
+
+def apply_study_checks(run: dict[str, Any], stages: list[dict[str, Any]]) -> None:
+    """Project only the numeric checks from a bound offline rescore."""
+    if (
+        not stages
+        or len(stages) != run["stage_count"]
+        or run["stages_passed"] != run["stage_count"]
+    ):
+        raise RunsError("incomplete analyzer backfill")
+    for stage, saved in zip(run["stages"], stages, strict=True):
+        if (
+            saved["diff"]
+            != "sha256:" + hashlib.sha256(stage["diff"].encode()).hexdigest()
+        ):
+            raise RunsError("analyzer evidence belongs to another change")
+        grade = saved["grade"]
+        score = grade["overall"]
+        if score is None or not 0 <= score <= 100:
+            raise RunsError("unavailable analyzer score")
+        stage["checks"] = score
+        stage["analyzers"] = [
+            {"name": label, "score": value}
+            for key, label in _ANALYZER_LABELS.items()
+            if (value := grade["categories"][key]["score"]) is not None
+        ]
+    # v0.6 has one terminal design review, but the checks cover every change.
+    run["checks"] = mean(stage["checks"] for stage in run["stages"])
+    run["overall"] = max(
+        0.0, run["design"] - float(ANALYZER_PENALTY_SHARE) * (100 - run["checks"])
+    )
+    run["outcome"] = "passed"
+
+
+def adjusted_scores(registry: Path, study: Mapping[str, Any]) -> dict[str, Any] | None:
+    """Average attempts within each repository before averaging repositories."""
+    if not study.get("runs"):
+        return None
+    slug = study["runs"]["slug"]
+    try:
+        runs = load_index(registry, slug)["runs"]
+    except LookupError:
+        return None
+    legacy = slug == "v0-1"
+    groups: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    passed: dict[str, int] = defaultdict(int)
+    excluded = 0
+    for run in runs:
+        outcome = run.get("outcome")
+        if outcome == "infrastructure":
+            excluded += 1
+            continue
+        ok = (
+            run["stages_passed"] == run["stage_count"]
+            if outcome is None
+            else outcome == "passed"
+        )
+        if outcome not in (None, "passed", "failed", "budget") or (
+            ok and run["stages_passed"] != run["stage_count"]
+        ):
+            raise RunsError("unknown study outcome")
+        score = run["design"] if legacy else run["overall"]
+        if ok and score is None:
+            # An older export with no analyzer backfill cannot supply a total.
+            return None
+        setup = run["setup"]
+        passed[setup] += int(ok)
+        groups[setup][run["task"]].append(float(score) if ok else 0.0)
+    if not groups or len({frozenset(tasks) for tasks in groups.values()}) != 1:
+        return None
+    rows: list[dict[str, Any]] = [
+        {
+            "name": name,
+            "score": mean(mean(values) for values in tasks.values()),
+            "passed": passed[name],
+            "total": sum(map(len, tasks.values())),
+        }
+        for name, tasks in groups.items()
+    ]
+    for row in rows:
+        row["group"] = row["name"].split()[0] if slug == "v0-7" else ""
+    for row in rows:
+        row["leader"] = row["score"] == max(
+            other["score"] for other in rows if other["group"] == row["group"]
+        )
+    return {
+        "rows": sorted(rows, key=lambda row: (row["group"], -row["score"])),
+        "excluded": excluded,
+        "legacy": legacy,
+    }
 
 
 def _read(path: Path) -> Any:
@@ -241,13 +334,26 @@ def export_runs(manifest_path: Path, registry_dir: Path) -> Path:
     if plain is not None and not set(plain) <= set(_QUALITY_LABELS):
         raise RunsError("plain_average must name known qualities")
     runs = [_run(entry, analyzer_scores, plain) for entry in manifest["runs"]]
+    return write_runs(registry_dir, slug, runs, manifest.get("note"))
+
+
+def write_runs(
+    registry_dir: Path, slug: str, runs: list[dict], note: str | None
+) -> Path:
+    """Write projected run data only, never raw review packets."""
+    if not is_page_slug(slug) or not all(is_page_slug(run["id"]) for run in runs):
+        raise RunsError("invalid study or run slug")
     if len({run["id"] for run in runs}) != len(runs):
         raise RunsError("run ids must be unique")
     documents = {f"{run['id']}.json": run for run in runs}
     documents["index.json"] = {
         "schema_version": INDEX_SCHEMA,
-        "note": manifest.get("note"),
-        "runs": [{field: run[field] for field in _SUMMARY_FIELDS} for run in runs],
+        "note": note,
+        "runs": [
+            {field: run[field] for field in _SUMMARY_FIELDS}
+            | ({"outcome": run["outcome"]} if "outcome" in run else {})
+            for run in runs
+        ],
     }
     texts = {
         name: json.dumps(document, indent=1, ensure_ascii=False) + "\n"

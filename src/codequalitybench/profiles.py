@@ -43,6 +43,7 @@ _FUTURE_MODEL_MAX_OUTPUT_TOKENS = {
     "gpt-5.6-terra": 128_000,
     "gpt-6-astra": 128_000,
     "gpt-6.2-astra": 128_000,
+    "gpt-6.3-astra": 128_000,
     "gpt-6-luna": 128_000,
     "gpt-6-sol": 128_000,
     "gpt-6.1-sol": 128_000,
